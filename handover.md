@@ -1147,6 +1147,27 @@ Bing NJ/PA 쿼리(`pennsylvania's 1.5% per month ... does nj have a similar stat
 
 **4. 판정 일정** — 11-16 보강분(템플릿 10·온보딩) + 이번 감사 8개 + 신규 6개 주: **12-07~14**에 GSC 커버리지(최종 크롤 날짜와 색인 복귀)로. 신규 주 페이지는 9월 이후 전부 "발견됨-미색인"이라 Google보다 Bing/GA로 먼저 볼 것.
 
+### 2026-12-01 세션 — 첫 재색인 신호 + 탈색인 블로그·템플릿 보강
+
+**1. 데이터 (전주 대비)**
+- **GSC 3개월 클릭 65 → 71, 노출 8,906 → 8,750.** 일 노출은 11-21 59 → 11-27 141로 회복. kill fee 계산기 12(566노출, 11.74위 — 노출 최대), NY 11, CA 10, retainer 9, **OH 5**(4주 연속), DE 3, IN·GA 2.
+- **첫 재색인 신호(중요)**: `email-templates/sending-nda`가 크롤링됨-미색인 목록에서 **빠졌고 GSC 139노출 7.32위**. 11-16 보강 → 11-18 재크롤 → 재색인. **"보강 + 재크롤 = 색인 복귀"가 처음 확인됨.** `blog/how-to-set-your-freelance-hourly-rate`도 목록에서 빠짐.
+- **Coverage**: 크롤링됨-미색인 32 → **33**. 새로 빠진 것: `freelance-work-life-balance`(07-21 크롤), **주 페이지 KY(07-20)·WA(07-16)·MN(07-16)·PA(07-11)** — 전부 **7월 크롤본 기준**이라 10~11월 감사 내용은 아직 Google이 못 봄(sitemap lastmod는 최신). 발견됨-미색인 13 → 15(onboarding-checklist·contract-red-flags가 '크롤됨'에서 '발견됨'으로 이동 — 의미 불명, 관찰만). 신규 6개 주는 아직 어느 목록에도 없음.
+- **Bing 페이지 노출 891 → 927, 클릭 40 → 41.** sending-nda 21노출 1클릭.
+- **GA4 (11-02~11-29)**: MAU 286이지만 **direct 222(봇 추정, Singapore 33)** 제외 시 google 29(세션 41)·bing 27. Invoice Generator 64조회는 direct 유입 동반 — 판단 제외. **제휴 → 구간 A 유지.**
+
+**2. 탈색인 페이지 보강 (수익 축 우선)**
+- `how-to-handle-late-payments-as-a-freelancer` → **"Day-by-Day Plan + State Law Levers"로 재구성**: 독촉 달력 표(−3/0/+7/+14/+30/+45일 → 해당 템플릿 링크), **주법 레버 4종**(배액배상 freelancer law: NY·IL·CA + Minneapolis·Seattle·Columbus / demand letter로 변호사비: TX·LA·MS·OR / 자동 변호사비: ID·HI·AK·ND 이송 / 1.5%가 초과되는 주: AR·LA·VT·TN·MN·KY·AK·ND, 18% 정확히: GA·FL·TX / 인보이스만 기재 이율: OH·ND 불가, SD 18%까지 유효) — 주 시리즈 22개 페이지로 링크. FAQ 4 + 스키마. **flex 레이아웃에서 표가 article-wrap을 568px로 밀어내는 버그 발견 → `.article-wrap{width:100%;min-width:0}` 추가로 해결**(다른 구형 블로그에 표를 넣을 때도 같은 처리 필요).
+- `how-to-write-a-freelance-nda`: 고객 NDA에서 반박할 조항 6개 + 대체 문구(숨은 non-compete, 무제한 정의, 영구 기한, IP 양도 끼워넣기, 일방 구제, 포트폴리오 예외), effective date(Bing 쿼리), sending-nda 템플릿 연결. FAQ 4.
+- `how-to-send-a-freelance-quote`: fixed vs capped vs estimate(Bing "written fee quote, fixed or capped"), 유효기간·후속 연락 일정, 결제조건은 견적서에도. FAQ 3.
+- `how-to-get-freelance-retainer-clients`: 일시중지·변경·해지 조항(Bing "pause campaign without paying full retainer"), 첫 리테이너 고객 찾는 곳(Bing "small web studios first 10 retainer clients"), 기존 FAQ 6개에 스키마 신설(+2).
+- `freelance-payment-terms-guide`: **법이 정하는 30일 기본 지급기한**(NY·IL·CA·Seattle·Minneapolis·Columbus), **정부기관 지급 시계**(CO 45일 월1%·WA 30일 월1%·OH 30일 7%·SC 30근무일 15%·IL 90일 월1%). FAQ +2, 스키마 신설.
+- `freelance-contract-red-flags`: 돈 새는 결제 조항(pay-when-paid, 만족 시 지급, 연체료 포기, set-off, 준거법). FAQ 3 + 스키마.
+- 템플릿 `out-of-office`(Bing 1위 쿼리 2개), `ending-client-relationship`(Bing "offer phone call handover"): 변형 4개씩 + 체크리스트 + FAQ.
+- Bing 쿼리 직답 FAQ: IN("does indiana have a freelance worker protection act" 5노출), NC("is 8% interest legal in NC"), CO("enforceable late fee clause").
+
+**3. 신규·감사 없음 (의도적)** — 50개 주 완성 직후이고, 첫 재색인 신호가 "보강" 쪽에서 나와 이번 주는 탈색인 페이지 보강에 집중. 초기 작성 주 10개(KS·MS·ID·NE·NH·ME·RI·MT·CT·UT)는 위젯 데이터 점검 결과 상한 논리가 1차 출처 기준으로 일관(MS 0.8·KS/NE/MT 1.25·CT 1.0) — 전체 재감사는 우선순위 낮춤.
+
 ---
 
 ## 다음 세션 시작할 때 체크리스트
@@ -1161,10 +1182,10 @@ Bing NJ/PA 쿼리(`pennsylvania's 1.5% per month ... does nj have a similar stat
 
 ## 현재 열려있는 이슈 (다음에 확인할 것)
 
-- **(2026-11-23, 최우선) Google 탈색인이 재크롤 후에도 진행 중(32건)** — 보강한 sending-nda·감사한 Arkansas도 재크롤 직후 제외. 12-07~14 데이터로 (a) 11-16 이후 보강분이 재색인되는지 (b) 일반 조언 블로그(시급·제안서·결제조건·서비스 티어·포트폴리오)가 계속 빠지는지 확인. **(b)가 계속되면 일반 조언 페이지를 '결제/연체/계약 실무' 축으로 병합·재작성하는 안을 사용자에게 제안**(삭제·noindex는 사용자 승인 없이 하지 말 것).
+- **(2026-11-23 → 12-01 갱신) Google 탈색인**: 33건이지만 **sending-nda가 보강 후 재색인됨(첫 사례)**. 12-07~14에 11-16·12-01 보강분의 최종 크롤 날짜 변화와 색인 복귀 수를 셀 것. 일반 조언 블로그가 계속 빠지면 '결제/연체/계약 실무' 축으로 병합·재작성하는 안을 사용자에게 제안(삭제·noindex는 승인 없이 금지).
 - **(2026-11-23) 분기/주간 갱신 항목 추가**: TN formula rate(주간, 2026-10 11.00%) — TN 페이지·허브·위젯(m 0.9, daily cap 11)·AR/KY/MS 비교표. ND usury rate(월간, 2026-11 9.393%) — ND 페이지·허브·위젯(m 0.75, cap 9.4). FL(분기)·OH(연간)는 기존 항목.
 - **(2026-11-23) GA4 direct 급증(11-20~22) = 봇 추정** — MAU 판단 시 direct 제외하고 organic(google+bing+duckduckgo)만 볼 것.
-- **(2026-11-16, 최우선) 크롤링됨-미색인 24건 — 보강 현황**: 11-16에 템플릿 **10개 보강 완료**(sending-contract·deadline-extension-request·sending-nda·declining-project·quote-email·invoice-email·invoice-follow-up·final-payment-demand·project-proposal-email·late-payment-notice) + onboarding-checklist. final-payment-demand에는 **demand letter로 변호사비가 열리는 주(TX §38.001·LA 9:2781·MS §11-53-81·OR 20.082·ID §12-120)** 버전을 넣어 주 시리즈와 상호 링크. **남은 대기열**: 블로그 `how-to-send-a-freelance-quote`·`how-to-write-a-freelance-nda`·`how-to-handle-late-payments-as-a-freelancer`·`how-to-create-a-freelance-portfolio`·`how-to-get-freelance-retainer-clients`·`freelance-contract-red-flags`, 템플릿 new-client-welcome·project-kickoff·testimonial-request·referral-request·cold-outreach·out-of-office·ending-client-relationship. **보강 패턴**: 실제 Bing 쿼리 기반 상황 변형 3~5개 + '무엇을 쓸지' 체크리스트 + FAQ + FAQPage + title/description. **판정: 12-07~14**에 11-16 보강분의 최종 크롤 날짜가 6월에서 바뀌고 색인 복귀하는지.
+- **(2026-12-01 갱신) 탈색인 보강 현황**: 완료 — 템플릿 12개(sending-contract·deadline-extension·sending-nda·declining-project·quote-email·invoice-email·invoice-follow-up·final-payment-demand·project-proposal-email·late-payment-notice·out-of-office·ending-client-relationship), 블로그 7개(onboarding-checklist·handle-late-payments·freelance-nda·send-quote·retainer-clients·payment-terms-guide·contract-red-flags). **남은 대기열**: 템플릿 new-client-welcome·project-kickoff·testimonial-request·referral-request·cold-outreach, 블로그 `how-to-create-a-freelance-portfolio`·`freelance-work-life-balance`·`how-to-write-a-freelance-proposal`·`freelance-service-tiers-scope`(수익 축과 멀어 후순위). **보강 패턴은 유효(sending-nda 재색인으로 확인)**: 실제 Bing 쿼리 기반 변형 + 체크리스트 + FAQ 스키마 + title/description, 블로그는 주 시리즈 데이터(주법 레버)를 연결해 차별화.
 - **(2026-11-16) 템플릿 복사 버튼은 이제 `copyTpl(btn)`(변형용) + `copyTemplate()`(메인, `templateContent`의 closest로 버튼 탐색)** 구조. 새 템플릿 페이지를 만들 때 `replace('Subject:'...)` 같은 대소문자 의존 코드를 쓰지 말 것(.subject-line span이 CSS uppercase).
 - **(2026-11-09) 감사 효과 첫 신호**: Ohio가 11-02 감사 직후 첫 클릭. 11-16~23에 OH·FL·MN·MA·CO·WA의 GSC 순위/클릭 변화를 같이 볼 것(감사가 '품질 신호'로 작동하는지 — 크롤링됨-미색인 8건이 줄어드는지도).
 - **(2026-11-02) 판정 대기**: ① `sell-overdue-invoice-collection-agency-factoring`(11-02) → 11-23~30에 Bing/GA 진입 확인 ② FL·OH·MN 감사 정정분 → Ohio(GSC 273노출 8.8위 0클릭)가 클릭을 받기 시작하는지 ③ tax guide Bing 첫 클릭이 지속되는지(지속되면 meta 재작성 방식을 다른 Bing 0클릭 페이지 — `freelance-rate-negotiation-guide` 32노출 4.4위, `sending-scope-of-work` 41노출 2.3위 — 에 적용).
