@@ -1,6 +1,6 @@
 # GetSoloTools 인수인계 문서 (handover.md)
 
-**최종 갱신**: 2026-10-26 (**감사 2차 GA·MI·WI·IN·AZ·PA 완료** — 6개 전부에서 오류 발견(IN 시효·LLC 규칙, WI 수수료, PA 필라델피아 조례 과장, 허브의 '필라델피아 2020 프리랜서 조례' 허위). **kill fee가 GSC 최대 클릭원으로 부상** → 계산기 보강. 신규 주 추가 없음. 상세는 "2026-10-26 세션")
+**최종 갱신**: 2026-12-08 (**탈색인 대기열 블로그 4개 보강으로 대기열 종료** + 가격 가이드(GSC 576노출 10.7위) 보강 + **신규 `email-templates/rush-fee.html`** + Bing/Google 질문형 쿼리 FAQ 11개 + ND 12월 이율 갱신. Michigan 재색인(감사 후 두 번째 복귀 사례), Texas 신규 탈색인. 상세는 "2026-12-08 세션")
 **갱신 방식이 v12까지와 다름**: 이제부터 이 문서는 새 채팅에 붙여넣는 방식이 아니라, **저장소에 직접 보관하고 계속 업데이트**하는 방식으로 운영한다. 새 세션에서는 이 파일(`handover.md`)을 clone 직후 가장 먼저 읽을 것.
 
 ---
@@ -1168,6 +1168,41 @@ Bing NJ/PA 쿼리(`pennsylvania's 1.5% per month ... does nj have a similar stat
 
 **3. 신규·감사 없음 (의도적)** — 50개 주 완성 직후이고, 첫 재색인 신호가 "보강" 쪽에서 나와 이번 주는 탈색인 페이지 보강에 집중. 초기 작성 주 10개(KS·MS·ID·NE·NH·ME·RI·MT·CT·UT)는 위젯 데이터 점검 결과 상한 논리가 1차 출처 기준으로 일관(MS 0.8·KS/NE/MT 1.25·CT 1.0) — 전체 재감사는 우선순위 낮춤.
 
+### 2026-12-08 세션 — 탈색인 대기열 종료 + 가격 가이드 보강 + rush fee 템플릿 신규
+
+**1. 데이터 (전주 대비)**
+- **GSC 3개월 클릭 71 → 68, 노출 8,438 → 8,499.** 최근 주(11-29~12-05) **클릭 0**이지만 주 노출은 768 → 947로 증가(12-03 일 235). kill fee 계산기 12(749노출 11.33위), CA 10(621·8.15위), NY 9, retainer 8, OH 5. **`how-to-price-a-freelance-project` 576노출 10.71위 0클릭**(이번 보강 대상). Google AI식 질문 쿼리가 4~8위로 잡힘: "which invoicing apps support calculating late payment fees?"(19노출 4.4위), "if you receive a monthly retainer… suspend if you provide services outside the retainer"(22노출 5.1위), "how to estimate total project cost including freelancer.com fees?"(28노출 7.5위), "what protections exist for freelancers against non-payment?"(9노출 7.9위), "budgeting tips for freelancers"(41노출 4.4위).
+- **Coverage**: 크롤링됨-미색인 33 → 33. **Michigan 빠짐(= 재색인, 11-17 크롤본. 10-26 감사 → 재크롤 → 복귀. sending-nda에 이은 두 번째 복귀 사례)**, **Texas 새로 들어옴(07-22 크롤본 — 10-19 감사 내용은 Google이 아직 못 봄)**. 발견됨-미색인 15 → 18: **신규 주 AK·ND·WY가 '발견됨'으로 처음 잡힘**(HI·SD·VT는 아직 어느 목록에도 없음). **11-16·12-01 보강분은 아직 재크롤 안 됨** — 템플릿 15개 최종 크롤 06-25, 블로그도 전부 보강 이전 날짜. 즉 보강 효과는 아직 판정 불가.
+- **Bing 페이지 노출 927 → 953, 클릭 41 → 45.** common mistakes 222/34(1.13위), tax guide 215/2(5.14위), kill-fee-clause 48/1, sending-scope-of-work 41/0(2.2위), hourly-rate 39/0(4.0위), sending-nda 26/1. NY 3 → 8노출.
+- **GA4 (11-10~12-07)**: MAU 368이지만 **direct 314(Singapore 83) = 봇 추정 지속**. organic: bing 30명, google 18명(세션 26). **제휴 → 구간 A 유지.**
+
+**2. 보강 — 탈색인 대기열 블로그 4개(대기열 종료)**
+- `how-to-write-a-freelance-proposal`: **Terms 섹션 6개 헤딩 + 샘플 문구**(Fee·Payment terms·Revisions·Cancellation·Confidentiality/portfolio·Validity/acceptance — Bing "quotation terms payment terms revisions confidentiality cancellation headings"), 제안서/견적/SOW/계약 비교표, **"서명된 제안서는 계약인가"**(offer·acceptance·definite terms — 단정 회피), 제안서 수정 요청 대응(Bing "responding to client request to revise proposal"). FAQ +3. title 변경.
+- `freelance-service-tiers-scope`: **티어별 결제조건**(Basic 100% 선불 / Standard 50-50 / Premium 마일스톤) + 티어별 취소(kill fee) + **중간 업그레이드 = 차액 change order**. FAQ +2. 닫히지 않은 `<p>` 1개 수정.
+- `how-to-create-a-freelance-portfolio`: **"고객 작업을 포트폴리오에 써도 되나"** — 17 U.S.C. § 101(work made for hire는 특정 범주 + 양측 서명 서면) / § 204(a)(양도는 서면), NDA 포트폴리오 예외 조항 문구, 익명 케이스스터디. 첫 고객 전 준비 체크리스트(계약·견적·인보이스 연결). FAQ 4 + 스키마 신설. title 변경.
+- `freelance-work-life-balance`: **"계약서에 넣는 경계"** — 업무시간/응답시간·rush fee·휴가 통지 조항 문구, 피드백 기한·수정 횟수·리테이너 용량, "돈도 경계"(고정 급여·휴가를 요율에 반영·연체 대응·세금 적립). FAQ 4 + 스키마 신설. title 변경.
+
+**3. 보강 — 노출 큰 색인 페이지**
+- `how-to-price-a-freelance-project`(GSC 576노출 10.7위): **하이브리드(고정가+시간제)**(Bing "what does a fixed fee deliverable plus hourly rate mean" 1위), **rush fee 표(+20–25% / +50% / +75–100%, 관행이지 법정 아님)** + 고정가+주말 시간제 계산 예시, **플랫폼 수수료 역산 공식(net ÷ (1−fee))** — Freelancer.com 수수료는 **1차 출처(freelancer.com/feesandcharges, 2026-12 확인)**: 프리랜서 고정가 10% 또는 $5 중 큰 값·시간제 10% / 고객 고정가 3% 또는 $3·시간제 3%. Upwork는 수수료가 자주 바뀌어 수치 미기재(공식만). FAQ 5 + 스키마 신설. title/description 변경. **기존 `<p>` 미닫힘 수정, 두 번째 래퍼 div(inline style)에 width:100%·min-width:0 추가 — 안 하면 모바일 568px로 넘침.**
+- `freelance-tax-guide-for-beginners`(Bing 215노출 5.1위): **"Freelance Income Tax Tips for Beginners: 10-Point Checklist"** 섹션(Bing "freelance income tax tips for beginners" 변형 다수). 수치는 기존 검증분만 사용(25–30%, $400, 4개 납부일, safe harbor 100/110%(AGI $150k), $5×300sqft, QBI 20% 영구화). FAQ +1, TOC 추가.
+- 템플릿 5개(project-completion·project-update·proposal-follow-up·rate-increase·revision-request-response)에 **FAQPage 스키마 신설**(보이는 FAQ는 있었는데 스키마가 없었음), payment-received 스키마 질문 문자열 불일치 수정.
+
+**4. 신규 — `email-templates/rush-fee.html` (공격적 확장 유지)**
+- 근거: GSC "calculating total cost … flat project fees plus hourly rush"(8노출 7.4위), 가격 가이드 보강과 같은 축. **경쟁 확인**: "rush fee how much" 블로그는 포화(freelancermap·millo·solidgigs·memtime·clicktime), **템플릿 전용 페이지는 상위권에 없음**(solidgigs 스크립트 3개가 최대) → 템플릿 포맷으로 회피.
+- 메인(두 날짜·두 가격) + 변형 5개(반발 대응 / 마감 직전 변경은 남은 작업에만 rush / 서면 확정 / 상습 rush 고객 → 리테이너·조기 브리프 / rush 거절). 요율 사다리, 체크리스트, 실수, FAQ 6. 전부 `copyTpl(this)`/`copyTemplate()` 구조, 복사 6개 모두 클릭 테스트 통과.
+- 연결: templates index 카드(Proposals & Quotes), sitemap, quote-email·deadline-extension-request·가격 가이드·work-life 글에서 링크.
+
+**5. Bing/Google 질문형 쿼리 직답 FAQ (각 주 페이지 기존 감사 내용에서만 도출)**
+- GA("계약에 이자 없으면 1.5% 자동인가" → 아니오, § 7-4-16은 상한, 기본 7%), PA("서비스에 연체료 부과 가능?"), AZ("상한 법률·정액 연체료" → § 44-1201 + Dobson Bay 2017), MN("분할상환에 1.5%/월?" → forbearance라 8% 상한), CA("$50 정액 연체료 유효?" → § 1671(b)), NY("24% 합법?" → 법인 민사 usury 항변 불가, 형사 25%), IN("연체 시 이자 청구 가능?" → 8% 기본), retainer("범위 밖 요청 시 리테이너 중단?" → 아니오, change order), FIF 가이드("non-payment 보호 수단", "다른 주도 NY 따라했나").
+- **정정**: GA meta description "18% annually … by default" → **허위**(기본은 7%, 18%는 § 7-4-16 상한) 수정. **AR·LA·AL의 계산기 FAQ가 "standard 1.5%"라고 적혀 있었는데 실제 계산기는 1.4%·1%·($2,000+만 1.5%)** → 문구 정정.
+- **ND 12월 이율 갱신**: 9.393%(Nov) → **9.500%(Dec 2026, ND DFI 고시)** — ND 페이지 8곳, 허브 표·카드, negotiate 위젯 r, daily 위젯 cap 9.5, SD 비교표. **TN formula rate는 공식 발표 페이지에서 10-14 이후(11.00%) 확인 실패** → 변경 없음.
+
+**6. 판정 일정**
+- **12-15~22**: 템플릿 15개·블로그 11개(11-16·12-01·12-08 보강분)의 **최종 크롤 날짜가 바뀌는지**와 색인 복귀 수. 지금까지 복귀 2건(sending-nda, Michigan)은 둘 다 "보강/감사 → 재크롤 → 복귀" 순서였음.
+- **12-22~29**: `how-to-price-a-freelance-project` title 변경 후 GSC 순위(10.7위)·CTR, 가격 쿼리 클릭 발생 여부.
+- **2027-01-05 전후**: `rush-fee` 4주 판정(Bing 진입 우선).
+- 도구 메모: 컨테이너가 교체되면 검증 스크립트가 사라짐 — 이번 세션은 `/home/claude/tools/`(lib.py: rep·add_faqs·set_faq_ld·set_dates·set_title_desc·sitemap_lastmod / val.py: JSON-LD·FAQ 개수·질문 일치·cta 규칙·태그 균형 / pw.py: Playwright 375px 넘침·JS 오류·CTA 색·복사 버튼 클립보드)로 재작성. 저장소에는 넣지 않음(Pages로 공개되므로).
+
 ---
 
 ## 다음 세션 시작할 때 체크리스트
@@ -1182,6 +1217,8 @@ Bing NJ/PA 쿼리(`pennsylvania's 1.5% per month ... does nj have a similar stat
 
 ## 현재 열려있는 이슈 (다음에 확인할 것)
 
+- **(2026-12-08 갱신) Google 탈색인**: 크롤링됨-미색인 33(MI 복귀, TX 신규). 복귀 2건(sending-nda·Michigan) 모두 재크롤 후. **12-15~22에 보강분 26개의 최종 크롤 날짜 변화와 복귀 수를 셀 것.** 탈색인 보강 대기열은 12-08로 **종료**(템플릿 17·블로그 11). 다음은 재크롤 대기이므로, 다음 주 작업은 신규 확장·노출 큰 색인 페이지 보강 쪽으로 무게를 둘 것. 일반 조언 블로그가 재크롤 후에도 빠지면 병합·재작성 안을 사용자에게 제안(삭제·noindex는 승인 없이 금지).
+- **(2026-12-08) 정기 갱신**: ND usury 2026-12 = 9.500%(다음: 2027-01 고시 확인, 5곳 — ND 페이지·허브 표/카드·negotiate 위젯·daily 위젯 cap·SD 비교표). TN formula rate는 11.00%(10-14 확인) 유지 중 — tn.gov/tdfi 뉴스에서 최신 주간 발표 확인. **FL(2027-01-01 분기)·OH(2027 연간)는 1월 첫 세션에 갱신.**
 - **(2026-11-23 → 12-01 갱신) Google 탈색인**: 33건이지만 **sending-nda가 보강 후 재색인됨(첫 사례)**. 12-07~14에 11-16·12-01 보강분의 최종 크롤 날짜 변화와 색인 복귀 수를 셀 것. 일반 조언 블로그가 계속 빠지면 '결제/연체/계약 실무' 축으로 병합·재작성하는 안을 사용자에게 제안(삭제·noindex는 승인 없이 금지).
 - **(2026-11-23) 분기/주간 갱신 항목 추가**: TN formula rate(주간, 2026-10 11.00%) — TN 페이지·허브·위젯(m 0.9, daily cap 11)·AR/KY/MS 비교표. ND usury rate(월간, 2026-11 9.393%) — ND 페이지·허브·위젯(m 0.75, cap 9.4). FL(분기)·OH(연간)는 기존 항목.
 - **(2026-11-23) GA4 direct 급증(11-20~22) = 봇 추정** — MAU 판단 시 direct 제외하고 organic(google+bing+duckduckgo)만 볼 것.

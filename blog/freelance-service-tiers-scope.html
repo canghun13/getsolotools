@@ -85,6 +85,15 @@
     .footer-copy { font-size: 0.78rem; color: #aaa; }
     @media (max-width: 700px) { .checker-row { grid-template-columns: 1fr; } }
     @media (max-width: 500px) { .compare-table { font-size: 0.8rem; } }
+    .article-wrap { width: 100%; min-width: 0; }
+    .table-scroll { overflow-x: auto; max-width: 100%; margin: 0 0 20px; }
+    .table-scroll table { border-collapse: collapse; width: 100%; min-width: 540px; font-size: 0.9rem; background: #fff; }
+    .table-scroll th, .table-scroll td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+    .table-scroll th { background: #f3f3f0; font-weight: 600; }
+    .scroll-hint { display: none; font-size: 0.78rem; color: var(--muted); margin: 0 0 6px; }
+    @media (max-width: 600px) { .scroll-hint { display: block; } }
+    .clause { background: #fff; border: 1px solid var(--border); border-left: 4px solid var(--blog); border-radius: 8px; padding: 16px 20px; margin: 0 0 20px; font-size: 0.93rem; line-height: 1.75; color: #333; }
+    .clause strong { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 6px; }
   </style>
 <script type="application/ld+json">
 {
@@ -94,7 +103,7 @@
   "description": "What actually goes in each tier, how many revisions each gets, the effective-hourly trap that makes Premium pay worse than Basic, and what to say when a Standard client asks for Premium work.",
   "url": "https://getsolotools.com/blog/freelance-service-tiers-scope.html",
   "datePublished": "2026-08-31",
-  "dateModified": "2026-08-31",
+  "dateModified": "2026-12-08",
   "author": { "@type": "Organization", "name": "GetSoloTools", "url": "https://getsolotools.com" },
   "publisher": { "@type": "Organization", "name": "GetSoloTools", "url": "https://getsolotools.com" }
 }
@@ -107,28 +116,59 @@
     {
       "@type": "Question",
       "name": "What should go in a Basic, Standard and Premium freelance package?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Basic is the smallest version of the job that still works on its own — a client who buys only Basic should get a usable result, not a teaser. Standard is Basic plus the additions clients ask for most often, which is why it is normally the tier you actually want people to buy. Premium is the done-for-you version: widest scope, fastest turnaround, most revisions, and usually some form of ongoing support. The mistake to avoid is defining tiers by effort rather than by deliverable. If the only difference between Standard and Premium is that Premium takes you longer, clients cannot see the difference and will default to the cheapest option."
-    } },
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Basic is the smallest version of the job that still works on its own — a client who buys only Basic should get a usable result, not a teaser. Standard is Basic plus the additions clients ask for most often, which is why it's normally the tier you actually want people to buy. Premium is the done-for-you version: widest scope, fastest turnaround, most revisions, and usually some form of ongoing support. The mistake to avoid is defining tiers by effort rather than by deliverable. If the only difference between Standard and Premium is that Premium takes you longer, clients can't see the difference and will default to the cheapest option."
+      }
+    },
     {
       "@type": "Question",
       "name": "How many revisions should each tier include?",
-      "acceptedAnswer": { "@type": "Answer", "text": "A common structure is one round at Basic, two or three at Standard, and a defined higher number at Premium — but the important part is that the number is finite at every tier, including Premium. Unlimited revisions at the top tier is the single most reliable way to make your best-paying package your worst-paying work, because the clients who buy it are the ones with the most opinions. If you want Premium to feel generous, use a longer revision window or faster turnaround on each round rather than an uncapped count."
-    } },
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A common structure is one round at Basic, two or three at Standard, and a defined higher number at Premium — but the important part is that the number is finite at every tier, including Premium. Unlimited revisions at the top tier is the single most reliable way to make your best-paying package your worst-paying work, because the clients who buy it are the ones with the most opinions. If you want Premium to feel generous, use a longer revision window or faster turnaround on each round rather than an uncapped count."
+      }
+    },
     {
       "@type": "Question",
       "name": "How should I price three tiers relative to each other?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Set the middle tier first, because that is the one most clients choose and it should reflect the work you actually want. From there a common spacing is Basic at roughly 50 to 60 percent of Standard and Premium at roughly 175 to 200 percent of Standard. The spacing matters less than the check most people skip: divide each tier's price by the hours it honestly takes, including revisions and admin. If Premium works out to a lower hourly rate than Basic, the ladder is upside down and every sale of your best package quietly costs you money."
-    } },
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Set the middle tier first, because that's the one most clients choose and it should reflect the work you actually want. From there a common spacing is Basic at roughly 50–60% of Standard and Premium at roughly 175–200% of Standard. The spacing matters less than the check most people skip: divide each tier's price by the hours it honestly takes, including revisions and admin. If Premium works out to a lower hourly rate than Basic, the ladder is upside down and every sale of your best package quietly costs you money."
+      }
+    },
     {
       "@type": "Question",
       "name": "What do I say when a Standard client asks for Premium work?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Treat it as a change order rather than a favour or a confrontation. Name the item, say which tier it belongs to, give the price to add it, and offer the choice: add it now at that price, or keep the current scope. This works because the tier document already said so before the project started, so you are pointing at an agreed boundary rather than inventing one under pressure. The failure mode is absorbing the first request silently, which teaches the client that tier lines are decorative and guarantees a second request."
-    } },
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Treat it as a change order rather than a favour or a confrontation. Name the item, say which tier it belongs to, give the price to add it, and offer the choice: add it now at that price, or keep the current scope. This works because the tier document already said so before the project started, so you're pointing at an agreed boundary rather than inventing one under pressure. The failure mode is absorbing the first request silently, which teaches the client that tier lines are decorative and guarantees a second request."
+      }
+    },
     {
       "@type": "Question",
       "name": "Is tiered pricing better than custom quotes for freelancers?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Tiers work best for repeatable work where the deliverable is roughly the same shape every time — logo packages, website builds of a known size, monthly content, recurring maintenance. They save you scoping time and let buyers self-select without a sales call. Custom quoting stays better for genuinely bespoke projects, work where discovery changes the shape of the job, and anything priced on the value of the outcome rather than the deliverable. Many freelancers run both: tiers for the standard offering, custom quotes above the top tier."
-    } }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tiers work best for repeatable work where the deliverable is roughly the same shape every time — logo packages, website builds of a known size, monthly content, recurring maintenance. They save you scoping time and let buyers self-select without a sales call. Custom quoting stays better for genuinely bespoke projects, work where discovery changes the shape of the job, and anything priced on the value of the outcome rather than the deliverable. Many freelancers run both: tiers for the standard offering, custom quotes above the top tier."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should each pricing tier have different payment terms?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It's a good idea. Larger packages carry more non-payment risk, so a common pattern is 100% upfront for Basic, a 50% deposit with the balance on delivery for Standard, and a deposit plus milestone payments for Premium."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I charge a client who upgrades to a higher tier mid-project?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Treat it as a change order: charge the difference between the two tier prices (plus any rework), confirm the new deliverables and dates in writing, and invoice the difference at the time of the upgrade or with the next milestone."
+      }
+    }
   ]
 }
 </script>
@@ -139,7 +179,7 @@
     <a href="/blog/index.html" class="back-link">← Back to Blog</a>
     <span class="article-tag">Pricing</span>
     <h1>Basic, Standard, Premium: How to Draw the Scope Lines Between Freelance Tiers</h1>
-    <p class="article-meta">August 31, 2026 · 10 min read</p>
+    <p class="article-meta">August 31, 2026 · Updated Dec 8, 2026 · 12 min read</p>
 
     <div class="article-body">
       <p>There is plenty written about <em>why</em> three tiers work — anchoring, the Goldilocks effect, the middle option winning both comparisons. That part is settled and you can read it anywhere.</p>
@@ -257,6 +297,30 @@
       </ul>
       <p>A common resolution is running both: tiers for the standard offering, and custom quoting above the top tier. Saying "projects beyond Premium are quoted individually" costs nothing and keeps the ladder honest. For retainer arrangements the same logic applies with an extra wrinkle — see <a href="/blog/how-to-get-freelance-retainer-clients.html">how to get freelance retainer clients</a>, and note that unpaid retainers behave differently from unpaid projects if it comes to that.</p>
 
+      <h2>Payment Terms Per Tier</h2>
+      <p>Tiers usually get different deliverables but identical payment terms, which is backwards: the risk of non-payment grows with the size of the package. Matching the terms to the tier is the simplest way to stop your biggest sale from being your biggest exposure.</p>
+      <div class="scroll-hint">↔ Scroll sideways to see all columns</div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Tier</th><th>Typical payment structure</th><th>Why</th></tr></thead>
+          <tbody>
+            <tr><td>Basic</td><td>100% upfront</td><td>Small amount, short job — chasing a small invoice costs more than it's worth</td></tr>
+            <tr><td>Standard</td><td>50% deposit, 50% on delivery</td><td>The common default; your exposure is half the fee at most</td></tr>
+            <tr><td>Premium</td><td>Deposit + milestone payments (e.g. 40 / 30 / 30)</td><td>Longer timeline and larger fee — no single invoice should carry most of the risk</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Write the cancellation term per tier as well. A cancelled Premium project has usually consumed far more of your calendar than a cancelled Basic one, so a flat "deposit is non-refundable" may not cover it — a kill fee based on work completed (the <a href="/kill-fee-calculator.html">kill fee calculator</a> sizes it) is fairer to both sides. For the milestone split on larger packages, the <a href="/milestone-calculator.html">milestone payment calculator</a> shows how much is unpaid at each stage.</p>
+
+      <h2>Upgrading a Client Mid-Project</h2>
+      <p>When a Standard client agrees to move up to Premium partway through, treat it as a change order, not a new conversation about price:</p>
+      <ul>
+        <li><strong>Price the difference, not the whole tier.</strong> The upgrade costs the Premium price minus the Standard price, plus anything already delivered that has to be redone.</li>
+        <li><strong>Put it in writing:</strong> the new tier, the added deliverables, the new delivery date and the amount.</li>
+        <li><strong>Invoice the difference</strong> at the point of upgrade (or add it to the next milestone) rather than leaving it all to the final invoice.</li>
+        <li><strong>Reset the revision count</strong> only if the upgrade says so — otherwise a client can buy their way into unlimited rounds.</li>
+      </ul>
+
       <div class="cta-box">
         <p>Turn your tier definitions into a scope of work you can attach to the agreement — deliverables, revisions, exclusions and change-order terms. Free, no sign-up.</p>
         <a href="/scope-of-work.html" class="cta-btn">Open Scope of Work Generator →</a>
@@ -282,6 +346,14 @@
       <details>
         <summary>Is tiered pricing better than custom quotes for freelancers?</summary>
         <p>Tiers work best for repeatable work where the deliverable is roughly the same shape every time — logo packages, website builds of a known size, monthly content, recurring maintenance. They save you scoping time and let buyers self-select without a sales call. Custom quoting stays better for genuinely bespoke projects, work where discovery changes the shape of the job, and anything priced on the value of the outcome rather than the deliverable. Many freelancers run both: tiers for the standard offering, custom quotes above the top tier.</p>
+      </details>
+      <details>
+        <summary>Should each pricing tier have different payment terms?</summary>
+        <p>It's a good idea. Larger packages carry more non-payment risk, so a common pattern is 100% upfront for Basic, a 50% deposit with the balance on delivery for Standard, and a deposit plus milestone payments for Premium.</p>
+      </details>
+      <details>
+        <summary>How do I charge a client who upgrades to a higher tier mid-project?</summary>
+        <p>Treat it as a change order: charge the difference between the two tier prices (plus any rework), confirm the new deliverables and dates in writing, and invoice the difference at the time of the upgrade or with the next milestone.</p>
       </details>
 
       <p style="margin-top:32px;">The prices are the easy part. Write down what each tier does and doesn't include, cap the revisions everywhere, and check that your best package isn't your worst-paid one — and the ladder holds on its own.</p>

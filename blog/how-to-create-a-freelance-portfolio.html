@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>How to Create a Freelance Portfolio That Gets You Hired – GetSoloTools</title>
-  <meta name="description" content="Your portfolio is your most powerful sales tool. Here's exactly how to build one that wins clients — even if you're just starting out." />
+  <title>How to Create a Freelance Portfolio (+ Can You Show Client Work?) – GetSoloTools</title>
+  <meta name="description" content="How to build a freelance portfolio that wins clients — what to include with no client work, how to structure case studies, and whether you can show client work under an NDA or work-for-hire contract." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -38,6 +38,14 @@
     .footer-links a:hover { color: var(--ink); }
     .footer-links .footer-blog { color: var(--blog); font-weight: 600; }
     .footer-copy { font-size: 0.78rem; color: #aaa; }
+    .article-wrap { width: 100%; min-width: 0; }
+    .faq-section { margin-top: 48px; border-top: 1px solid var(--border); padding-top: 32px; }
+    .faq-section h2 { font-family: 'DM Serif Display', serif; font-size: 1.4rem; margin-bottom: 24px; }
+    details { border-bottom: 1px solid var(--border); padding: 16px 0; }
+    details summary { font-weight: 600; font-size: 0.98rem; cursor: pointer; list-style: none; }
+    details p { margin: 12px 0 0; font-size: 0.93rem; line-height: 1.75; color: #444; }
+    .clause { background: #fff; border: 1px solid var(--border); border-left: 4px solid var(--blog); border-radius: 8px; padding: 16px 20px; margin: 0 0 20px; font-size: 0.93rem; line-height: 1.75; color: #333; }
+    .clause strong { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 6px; }
   </style>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5592663499707350"
        crossorigin="anonymous"></script>
@@ -46,11 +54,11 @@
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "How to Create a Freelance Portfolio That Gets You Hired",
-  "description": "Your portfolio is your most powerful sales tool. Here's exactly how to build one that wins clients — even if you're just starting out.",
+  "headline": "How to Create a Freelance Portfolio That Gets You Hired (and Can You Show Client Work?)",
+  "description": "How to build a freelance portfolio that wins clients — what to include with no client work, how to structure case studies, and whether you can show client work under an NDA or work-for-hire contract.",
   "url": "https://getsolotools.com/blog/how-to-create-a-freelance-portfolio.html",
   "datePublished": "2026-05-07",
-  "dateModified": "2026-05-07",
+  "dateModified": "2026-12-08",
   "author": {
     "@type": "Organization",
     "name": "GetSoloTools",
@@ -63,6 +71,46 @@
   }
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I show client work in my portfolio if I signed an NDA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only if the NDA allows it or the client agrees. Many NDAs define confidential information broadly enough to cover the deliverables, so ask in writing before publishing. If the client says no, write an anonymized case study — industry, problem, process and a relative result — without names, screenshots or confidential figures."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who owns the copyright to work I created as a freelancer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In the US, you do unless you've transferred it in a signed written agreement, or the work qualifies as a \"work made for hire\" under one of the specific categories in 17 U.S.C. § 101 with a signed written agreement. Most freelance contracts assign the rights to the client on payment, which is why a portfolio clause matters."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What should a freelance portfolio include if I have no clients yet?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Three to five self-initiated or practice projects in the niche you want to work in, each written up as a short case study: the problem, your approach and the outcome. Add your services, a starting price and a clear way to contact you."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many pieces should be in a freelance portfolio?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Usually three to eight of your strongest, most relevant pieces. A smaller portfolio of excellent work in one niche converts better than a large mixed one, because every weaker piece lowers the overall impression."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
   <script src="/nav.js"></script>
@@ -70,7 +118,7 @@
     <a href="/blog/index.html" class="back-link">← Back to Blog</a>
     <span class="article-tag">Portfolio</span>
     <h1>How to Create a Freelance Portfolio That Gets You Hired</h1>
-    <p class="article-meta">May 7, 2026 · 6 min read</p>
+    <p class="article-meta">May 7, 2026 · Updated Dec 8, 2026 · 9 min read</p>
     <div class="article-body">
       <p>Your portfolio is doing the selling when you're not in the room. It's the first thing clients look at before they decide whether to reach out — and most freelance portfolios fail because they focus on the wrong things.</p>
       <p>Here's how to build one that actually converts.</p>
@@ -142,9 +190,47 @@
       <p>Failing to show results is the second most common mistake. "I designed this website" tells clients nothing. "I redesigned this website and the client saw a 40% increase in contact form submissions" tells them everything they need to know.</p>
       <p>Finally, don't neglect your about page. Clients hire people, not portfolios. A short, genuine bio that explains who you are, what you do, and why you do it creates a human connection that pure case studies can't.</p>
 
+      <h2>Can You Put Client Work in Your Portfolio?</h2>
+      <p>This is the question that stops most freelancers from showing their best work, and the answer depends on two documents: who owns the copyright, and what the confidentiality terms say.</p>
+      <p><strong>Ownership.</strong> Under US copyright law, work you create as an independent contractor belongs to you unless it's transferred in writing. A "work made for hire" clause only makes the client the author automatically if the work falls into one of the specific categories listed in the Copyright Act (17 U.S.C. § 101) and both of you sign a written agreement saying so; otherwise ownership moves only through a signed written assignment (17 U.S.C. § 204(a)). Most freelance contracts assign the rights to the client on final payment — which means that after you're paid, showing the work is technically using the client's property.</p>
+      <p><strong>Confidentiality.</strong> Even if you keep the copyright, an NDA or confidentiality clause can stop you from showing the work, naming the client, or describing the results. Many client NDAs define "confidential information" broadly enough to cover the deliverables themselves.</p>
+      <p>The fix is one sentence in your contract, agreed before the project starts:</p>
+      <div class="clause"><strong>Portfolio clause</strong>Contractor may display the final deliverables, and describe the project in general terms, in Contractor's portfolio and marketing materials after the work has been publicly released by Client, provided no confidential information is disclosed. Client may request in writing that specific items be excluded.</div>
+      <p>If you've already signed an NDA without that exception, ask before you publish. A short email — "Once this launches, may I show the homepage design in my portfolio, without any internal figures?" — usually gets a yes. If the answer is no, you can still write an anonymized case study: the industry, the problem, your process and a result expressed in relative terms ("cut checkout steps from six to three"), with no names, screenshots or confidential numbers. <a href="/blog/how-to-write-a-freelance-nda.html">How to write (and push back on) a freelance NDA</a> covers the portfolio exception and the other clauses worth negotiating.</p>
+
+      <h2>A Portfolio Readiness Checklist Before Your First Client</h2>
+      <ul>
+        <li><strong>3–5 pieces</strong> in the niche you want to be hired for — personal or practice projects count if they solve a realistic problem.</li>
+        <li><strong>One case study per piece:</strong> the problem, what you did, and a result or a clear before-and-after.</li>
+        <li><strong>Your services and a starting price</strong> ("logo packages from $X") so serious clients self-qualify.</li>
+        <li><strong>A clear next step:</strong> a contact form or <a href="/client-intake-form.html">intake form</a> rather than just an email address.</li>
+        <li><strong>The paperwork ready before the first "yes":</strong> a <a href="/contract-generator.html">contract</a> with a portfolio clause, a <a href="/quote.html">quote</a> you can send the same day, and an <a href="/">invoice</a> template with your payment terms.</li>
+        <li><strong>A testimonial plan:</strong> ask every early client at delivery — the <a href="/email-templates/testimonial-request.html">testimonial request template</a> makes it a two-minute email.</li>
+      </ul>
+
       <div class="cta-box">
         <p>Once clients start reaching out, make sure you're ready with professional invoices and contracts. GetSoloTools has free tools for both.</p>
         <a href="/client-proposal.html" class="cta-btn">Client Proposal Generator →</a>&nbsp;&nbsp;<a href="/client-intake-form.html" class="cta-btn" style="background:#fff;color:#2d5be3;border:1.5px solid #2d5be3;">Client Intake Form →</a>
+      </div>
+
+      <div class="faq-section">
+        <h2>Frequently Asked Questions</h2>
+        <details>
+          <summary>Can I show client work in my portfolio if I signed an NDA?</summary>
+          <p>Only if the NDA allows it or the client agrees. Many NDAs define confidential information broadly enough to cover the deliverables, so ask in writing before publishing. If the client says no, write an anonymized case study — industry, problem, process and a relative result — without names, screenshots or confidential figures.</p>
+        </details>
+        <details>
+          <summary>Who owns the copyright to work I created as a freelancer?</summary>
+          <p>In the US, you do unless you've transferred it in a signed written agreement, or the work qualifies as a "work made for hire" under one of the specific categories in 17 U.S.C. § 101 with a signed written agreement. Most freelance contracts assign the rights to the client on payment, which is why a portfolio clause matters.</p>
+        </details>
+        <details>
+          <summary>What should a freelance portfolio include if I have no clients yet?</summary>
+          <p>Three to five self-initiated or practice projects in the niche you want to work in, each written up as a short case study: the problem, your approach and the outcome. Add your services, a starting price and a clear way to contact you.</p>
+        </details>
+        <details>
+          <summary>How many pieces should be in a freelance portfolio?</summary>
+          <p>Usually three to eight of your strongest, most relevant pieces. A smaller portfolio of excellent work in one niche converts better than a large mixed one, because every weaker piece lowers the overall impression.</p>
+        </details>
       </div>
     </div>
   </div>
