@@ -1,6 +1,6 @@
 # GetSoloTools 인수인계 문서 (handover.md)
 
-**최종 갱신**: 2026-12-08 (**탈색인 대기열 블로그 4개 보강으로 대기열 종료** + 가격 가이드(GSC 576노출 10.7위) 보강 + **신규 `email-templates/rush-fee.html`** + Bing/Google 질문형 쿼리 FAQ 11개 + ND 12월 이율 갱신. Michigan 재색인(감사 후 두 번째 복귀 사례), Texas 신규 탈색인. 상세는 "2026-12-08 세션")
+**최종 갱신**: 2026-12-15 (**남은 단일 버전 템플릿 6개 전부 보강 → 템플릿 25개 모두 변형 버전 보유** + 신규 탈색인 `freelance-rate-negotiation-guide` 보강 + sending-nda 변형 2개 추가. **크롤링됨-미색인 33 → 38(9월 크롤본 6개 신규 탈락)**, `how-to-send-a-freelance-quote` 복귀(12-01 보강분, 세 번째 복귀 사례), GSC "크롤링됨-미색인" **유효성 검사 시작됨** 표시. 상세는 "2026-12-15 세션")
 **갱신 방식이 v12까지와 다름**: 이제부터 이 문서는 새 채팅에 붙여넣는 방식이 아니라, **저장소에 직접 보관하고 계속 업데이트**하는 방식으로 운영한다. 새 세션에서는 이 파일(`handover.md`)을 clone 직후 가장 먼저 읽을 것.
 
 ---
@@ -1203,6 +1203,37 @@ Bing NJ/PA 쿼리(`pennsylvania's 1.5% per month ... does nj have a similar stat
 - **2027-01-05 전후**: `rush-fee` 4주 판정(Bing 진입 우선).
 - 도구 메모: 컨테이너가 교체되면 검증 스크립트가 사라짐 — 이번 세션은 `/home/claude/tools/`(lib.py: rep·add_faqs·set_faq_ld·set_dates·set_title_desc·sitemap_lastmod / val.py: JSON-LD·FAQ 개수·질문 일치·cta 규칙·태그 균형 / pw.py: Playwright 375px 넘침·JS 오류·CTA 색·복사 버튼 클립보드)로 재작성. 저장소에는 넣지 않음(Pages로 공개되므로).
 
+### 2026-12-15 세션 — 탈락 대응 + 템플릿 보강 완결
+
+**1. 데이터 (이번 주는 GSC 실적 zip 없음 — 커버리지·Bing·GA4만)**
+- **Coverage**: 색인 생성됨 88 → **84**(12-08), 미색인 56 → 61. 크롤링됨-미색인 **33 → 38**: 새로 빠진 6개 = `freelance-rate-negotiation-guide`(09-14 크롤), `is-a-daily-late-fee-legal`(09-14), `is-it-worth-suing-a-client-unpaid-invoice`(09-14), AZ(09-27), NC(09-28), `email-templates/project-completion`(07-31). **전부 9월 이전 크롤본 기준 평가** — 이 페이지들의 10~12월 수정본은 Google이 아직 못 봄. **복귀 1개: `how-to-send-a-freelance-quote`(12-01 보강) — sending-nda·Michigan에 이은 세 번째**. 나머지 항목은 최종 크롤 날짜 변화 없음(11-16·12-01·12-08 보강분 대부분 미재크롤). 발견됨-미색인 18 그대로(rush-fee는 아직 어느 목록에도 없음).
+- **GSC 요약표에 "크롤링됨 - 현재 색인이 생성되지 않음: 유효성 검사 시작됨"** 표시(발견됨은 "통과"). 사용자가 Search Console에서 수정 확인(유효성 검사)을 누른 것으로 보임 → **38개가 재크롤 대기열에 들어감. 보강분이 평가받을 계기.** (색인 요청 금지 원칙은 Claude가 하지 않는다는 뜻 — 사용자 조치는 기록만.)
+- 노출(커버리지 차트 기준) 주간: 11-28~12-04 956 → 12-05~12-11 **744**. 색인 감소와 같이 움직임.
+- **Bing 페이지 노출 953 → 928, 클릭 45 → 44(보합).** tax guide 215(4.9위로 소폭 상승), common mistakes 210/33, **sending-nda 26 → 44노출·2클릭(성장)** — 새 Bing 쿼리 10여 개가 "서명한 NDA 회신/서명본 요청/서명 후 자료 송부" 의도. rate-negotiation 28 → 18.
+- **GA4 (11-17~12-14)**: MAU 398, direct 345(Singapore 105·Paris 15) = 봇 추정 지속. organic bing 29·google 14명, **t.co 리퍼럴 7명 신규**(출처 불명, 판단 보류). "Can You Sell an Overdue Invoice?" 조회 11 → 18(이탈률 1.0, 소스 미확인). **제휴 → 구간 A 유지.**
+
+**2. 판단**
+- 새로 빠진 6개 중 4개(AZ·NC·daily·worth-suing)는 **이미 11~12월에 감사·FAQ 보강을 마친 상태**라 추가 수정 없이 재크롤 대기(유효성 검사로 곧 재평가). 손대지 않은 2개(rate-negotiation, project-completion)만 보강.
+- 같은 이유로 **아직 단일 버전이던 템플릿 5개도 선제 보강**(9월 이전 크롤본 탈락 패턴이 템플릿으로 번지기 전에).
+- **신규 페이지는 이번 주 없음**: Bing 신규 수요(서명 NDA 회신)는 Google에 복귀한 `sending-nda`에 변형으로 흡수하는 게 분할보다 유리(카니발 방지, 복귀 페이지 강화). 30/60/90일 연체 시퀀스는 invoice-follow-up에 이미 있음. 확장 전략은 유지 — 재크롤 결과를 보고 다음 주 확장 대상 재선정.
+
+**3. 보강 내역**
+- 템플릿 6개 — 각 4~5개 변형 + 섹션 1개 + FAQ 2개 + title/description 변경, `copyTpl` 추가, FAQPage 재생성:
+  - `project-completion`: 수락 기간(간주 수락) / 결제 후 원본 전달 / 무응답 후속 / 인계+지원 기간. 섹션 "Acceptance and Final Payment: What Your Contract Should Say". (Bing "when to send project completion email")
+  - `payment-received`: 부분 결제 / 늦게 들어온 결제(연체료 면제 or 별도 청구) / 계약금 입금→착수 / 금액 불일치. 섹션 "Should You Send a Receipt When a Client Pays by Bank Transfer?" (Bing "should you send a receipt…money transfer", "payment finally received")
+  - `project-update`: 마일스톤 완료+인보이스 / 일정 지연 / 고객 대기 / 범위 변경 요청. 섹션 "Project Status Update Email Format". (Bing "project status update email format")
+  - `proposal-follow-up`: 가치 추가 / 유효기간 / 종료 / 타 업체 선정 후. 섹션 "A Simple Follow-Up Schedule".
+  - `rate-increase`: 계약상 연례 인상 / 신규 프로젝트만 / 2주 전 리마인더 / 장기 고객 단계적 / 반발 대응. 섹션 "Put the Next Increase in the Contract Now". (Bing "freelance annual rate increase reminder email" 10위)
+  - `revision-request-response`: 포함 횟수 초과 / 모호한 피드백 / 마지막 포함 라운드 / 방향 전환=신규 작업. 섹션 "Revision vs New Request".
+- `sending-nda`: 변형 2개 추가("Returning your signed NDA", "Asking for the countersigned copy and sharing materials"). **Google 복귀 페이지라 title은 그대로 유지**(바이트 동일 확인).
+- `freelance-rate-negotiation-guide`: "When the Budget Is Fixed, Negotiate the Terms"(할인 대신 요구할 6가지 표 — 계약금·Net 15·마일스톤·연체료/kill fee·수정 횟수·추천), "Replying to a Lowball Offer by Email"(스크립트), "Renegotiating After You've Agreed a Rate or a Range"(Bing "negotiate freelance contract day rate after agreed range"). FAQ +3. title/description 변경.
+- **이로써 템플릿 25개 전부 변형 버전 + FAQPage 스키마 보유.** 검증: val.py 전부 OK, 복사 버튼 39개 클릭·클립보드 확인, 375px 넘침 없음.
+
+**4. 판정 일정**
+- **12-22**: 유효성 검사 진행 상황 — 38개 중 최종 크롤 날짜가 바뀐 수, 복귀 수. 특히 AZ·NC·daily·worth-suing(감사 완료분)이 재크롤 후 돌아오는지.
+- **12-22~29**: 가격 가이드 title 변경 효과(이번 주 GSC 실적 없음 → 다음 실적 파일로 판정).
+- **2027-01-05 전후**: rush-fee 4주 판정. 1월 첫 세션: FL(분기)·OH(연간)·ND(1월 고시) 이율 갱신, TN 최신 주간 발표 확인.
+
 ---
 
 ## 다음 세션 시작할 때 체크리스트
@@ -1217,6 +1248,7 @@ Bing NJ/PA 쿼리(`pennsylvania's 1.5% per month ... does nj have a similar stat
 
 ## 현재 열려있는 이슈 (다음에 확인할 것)
 
+- **(2026-12-15 갱신) Google 탈색인**: 크롤링됨-미색인 38(9월 크롤본 6개 신규 탈락, quote 가이드 복귀). **유효성 검사 시작됨** — 12-22에 재크롤 날짜 변화·복귀 수 판정. 템플릿 25개·탈락 블로그 전부 보강 완료 상태라, 다음 주부터는 재크롤 결과를 보며 신규 확장 비중을 다시 높일 것.
 - **(2026-12-08 갱신) Google 탈색인**: 크롤링됨-미색인 33(MI 복귀, TX 신규). 복귀 2건(sending-nda·Michigan) 모두 재크롤 후. **12-15~22에 보강분 26개의 최종 크롤 날짜 변화와 복귀 수를 셀 것.** 탈색인 보강 대기열은 12-08로 **종료**(템플릿 17·블로그 11). 다음은 재크롤 대기이므로, 다음 주 작업은 신규 확장·노출 큰 색인 페이지 보강 쪽으로 무게를 둘 것. 일반 조언 블로그가 재크롤 후에도 빠지면 병합·재작성 안을 사용자에게 제안(삭제·noindex는 승인 없이 금지).
 - **(2026-12-08) 정기 갱신**: ND usury 2026-12 = 9.500%(다음: 2027-01 고시 확인, 5곳 — ND 페이지·허브 표/카드·negotiate 위젯·daily 위젯 cap·SD 비교표). TN formula rate는 11.00%(10-14 확인) 유지 중 — tn.gov/tdfi 뉴스에서 최신 주간 발표 확인. **FL(2027-01-01 분기)·OH(2027 연간)는 1월 첫 세션에 갱신.**
 - **(2026-11-23 → 12-01 갱신) Google 탈색인**: 33건이지만 **sending-nda가 보강 후 재색인됨(첫 사례)**. 12-07~14에 11-16·12-01 보강분의 최종 크롤 날짜 변화와 색인 복귀 수를 셀 것. 일반 조언 블로그가 계속 빠지면 '결제/연체/계약 실무' 축으로 병합·재작성하는 안을 사용자에게 제안(삭제·noindex는 승인 없이 금지).
