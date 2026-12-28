@@ -62,6 +62,16 @@
     .mini-calc-field input { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.95rem; font-family: 'DM Sans', sans-serif; }
     .mini-calc-result { font-size: 1rem; padding-top: 12px; border-top: 1px solid var(--border); }
     @media (max-width: 500px) { .mini-calc-row { grid-template-columns: 1fr; } .compare-table { font-size: 0.8rem; } }
+  
+    .mini-calc-field { min-width: 0; }
+    .mini-calc-field input { box-sizing: border-box; min-width: 0; background: #fff; }
+    .lf-check { margin-top: 12px; padding: 10px 14px; background: #edfaf3; border-radius: 6px; font-size: 0.86rem; line-height: 1.6; color: #333; }
+    .lf-check.lf-warn { background: #fffbeb; }
+    .lf-line { display: flex; gap: 12px; align-items: flex-start; margin-top: 12px; font-size: 0.86rem; line-height: 1.6; color: #444; }
+    .lf-line span { flex: 1; min-width: 0; }
+    .lf-line button { flex-shrink: 0; padding: 7px 12px; border: 1px solid var(--border); border-radius: 6px; background: #fff; color: #2d5be3; font: 600 0.8rem 'DM Sans', sans-serif; cursor: pointer; }
+    .lf-check a { color: #2d5be3; }
+    @media (max-width: 500px) { .mini-calc { padding: 20px 18px; } .mini-calc .mini-calc-row { grid-template-columns: 1fr 1fr; gap: 10px; } .mini-calc-row:nth-of-type(1) .mini-calc-field:first-child, .mini-calc-row:nth-of-type(2) .mini-calc-field:last-child { grid-column: 1 / -1; } .lf-line { flex-direction: column; } }
   </style>
 <script type="application/ld+json">
 {
@@ -71,7 +81,7 @@
   "description": "Utah law lets parties agree any rate on a services contract, the default is 10% a year rather than a month, and small claims is $20,000 through 2029 before rising to $25,000.",
   "url": "https://getsolotools.com/blog/late-fee-laws-freelancers-utah.html",
   "datePublished": "2026-09-22",
-  "dateModified": "2026-11-09",
+  "dateModified": "2026-12-28",
   "author": { "@type": "Organization", "name": "GetSoloTools", "url": "https://getsolotools.com" },
   "publisher": { "@type": "Organization", "name": "GetSoloTools", "url": "https://getsolotools.com" }
 }
@@ -84,22 +94,34 @@
     {
       "@type": "Question",
       "name": "Is there a free Utah late fee calculator?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Yes — use the quick calculator above for an instant estimate at the standard 1.5% monthly rate. For grace periods, flat fees and a downloadable PDF, use GetSoloTools' full late fee calculator." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — use the quick calculator above for an instant estimate at the standard 1.5% monthly rate. For grace periods, flat fees and a downloadable PDF, use GetSoloTools' full late fee calculator."
+      }
     },
     {
       "@type": "Question",
       "name": "What late fee rate is enforceable in Utah?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Utah Code § 15-1-1 lets the parties to a lawful contract agree on any rate of interest, and since the 2019 amendment it expressly covers contracts for services and written, verbal or implied contracts. So a rate you and your client agree to in writing, including the common 1.5% per month, is not capped by a Utah usury ceiling. That does not make any number enforceable: a charge large enough to read as punishment rather than compensation can still fail as an unenforceable penalty, which is the practical limit on very aggressive rates." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Utah Code § 15-1-1 lets the parties to a lawful contract agree on any rate of interest, and since the 2019 amendment it expressly covers contracts for services and written, verbal or implied contracts. So a rate you and your client agree to in writing, including the common 1.5% per month, is not capped by a Utah usury ceiling. That does not make any number enforceable: a charge large enough to read as punishment rather than compensation can still fail as an unenforceable penalty, which is the practical limit on very aggressive rates."
+      }
     },
     {
       "@type": "Question",
       "name": "What interest applies in Utah if my contract doesn't state a rate?",
-      "acceptedAnswer": { "@type": "Answer", "text": "10% a year under Utah Code § 15-1-1(2), which since 2019 expressly applies to contracts for services and to claims for breach of contract. Note that it is 10% per annum, not per month. A contractor who claims 10% monthly on an invoice or lien where the contract named no rate is overstating the amount owed twelve-fold, since that works out to 120% a year." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "10% a year under Utah Code § 15-1-1(2), which since 2019 expressly applies to contracts for services and to claims for breach of contract. Note that it is 10% per annum, not per month. A contractor who claims 10% monthly on an invoice or lien where the contract named no rate is overstating the amount owed twelve-fold, since that works out to 120% a year."
+      }
     },
     {
       "@type": "Question",
       "name": "What is the small claims limit in Utah?",
-      "acceptedAnswer": { "@type": "Answer", "text": "$20,000 for claims filed from January 1, 2025 through December 31, 2029, under Utah Code § 78A-8-102, including attorney fees but excluding court costs and interest. It rises to $25,000 on January 1, 2030. Older sources, including some city court websites, still show the previous $15,000 figure, which applied only through the end of 2024. Small claims cases are heard in Justice Court, and unlike some states Utah permits attorneys in small claims." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "$20,000 for claims filed from January 1, 2025 through December 31, 2029, under Utah Code § 78A-8-102, including attorney fees but excluding court costs and interest. It rises to $25,000 on January 1, 2030. Older sources, including some city court websites, still show the previous $15,000 figure, which applied only through the end of 2024. Small claims cases are heard in Justice Court, and unlike some states Utah permits attorneys in small claims."
+      }
     }
   ]
 }
@@ -111,47 +133,48 @@
     <a href="/blog/index.html" class="back-link">← Back to Blog</a>
     <span class="article-tag">Getting Paid</span>
     <h1>Late Fee Laws for Freelancers in Utah</h1>
-    <p class="article-meta">September 22, 2026 · Updated Nov 9, 2026 · 7 min read</p>
+    <p class="article-meta">September 22, 2026 · Updated Dec 28, 2026 · 7 min read</p>
 
     <div class="article-body">
       <p>Utah is one of the most freelancer-friendly states in this series on late fees, and it's unusually explicit about it: since 2019 the interest statute names contracts for services directly. There's no usury ceiling on a rate you agree to, a 10% default if you didn't, and one of the higher small claims limits in the country — on a schedule that rises again in 2030. Here's what Utah freelancers need to know.</p>
 
-      <div class="mini-calc" id="miniCalc">
+      <div class="mini-calc" id="miniCalc" data-state="UT">
         <h2>Utah Late Fee Calculator</h2>
-        <p class="mini-calc-sub">Quick estimate at the standard 1.5%/month rate. For grace periods, flat fees, and a PDF invoice, use the <a href="/late-payment-fee.html">full late fee calculator</a>.</p>
+        <p class="mini-calc-sub">Quick estimate at the standard 1.5%/month rate. For compounding, grace periods and a PDF invoice, use the <a href="/late-payment-fee.html" style="color:var(--accent);">full late fee calculator</a>.</p>
         <div class="mini-calc-row">
           <div class="mini-calc-field">
-            <label for="mcUTAmount">Invoice amount ($)</label>
-            <input type="number" id="mcUTAmount" value="1000" min="0" step="0.01">
+            <label for="lfAmount">Invoice amount ($)</label>
+            <input type="number" id="lfAmount" value="1000" min="0" step="0.01">
           </div>
           <div class="mini-calc-field">
-            <label for="mcUTDays">Days overdue</label>
-            <input type="number" id="mcUTDays" value="30" min="0" step="1">
+            <label for="lfDue">Invoice due date</label>
+            <input type="date" id="lfDue">
           </div>
           <div class="mini-calc-field">
-            <label for="mcUTRate">Monthly rate (%)</label>
-            <input type="number" id="mcUTRate" value="1.5" min="0" step="0.1">
+            <label for="lfAsOf">Calculate up to</label>
+            <input type="date" id="lfAsOf">
           </div>
         </div>
-        <div class="mini-calc-result" id="mcUTResult">Late fee: <strong>$0.00</strong> · Total owed: <strong>$0.00</strong></div>
+        <div class="mini-calc-row">
+          <div class="mini-calc-field">
+            <label for="lfDays">Days overdue</label>
+            <input type="number" id="lfDays" value="30" min="0" step="1">
+          </div>
+          <div class="mini-calc-field">
+            <label for="lfRate">Monthly rate (%)</label>
+            <input type="number" id="lfRate" value="1.5" min="0" step="0.01">
+          </div>
+          <div class="mini-calc-field">
+            <label for="lfFlat">Flat late fee ($, optional)</label>
+            <input type="number" id="lfFlat" value="0" min="0" step="1">
+          </div>
+        </div>
+        <div class="mini-calc-result" id="lfResult">Late fee: <strong>$15.00</strong> · Total owed: <strong>$1,015.00</strong></div>
+        <div class="lf-check" id="lfCheck">Utah Code § 15-1-1 lets parties agree any rate, expressly including contracts for services; 10%/yr default if none agreed.</div>
+        <div class="lf-line"><span id="lfLine">Late fee: 30 days past due, 1.5% per month on $1,000.00 = $15.00. Total now due: $1,015.00.</span><button type="button" id="lfCopy">Copy line</button></div>
       </div>
-      <script>
-      (function() {
-        function calc() {
-          var amt = parseFloat(document.getElementById('mcUTAmount').value) || 0;
-          var days = parseFloat(document.getElementById('mcUTDays').value) || 0;
-          var rate = parseFloat(document.getElementById('mcUTRate').value) || 0;
-          var dailyRate = (rate / 100) / 30;
-          var fee = amt * dailyRate * days;
-          var total = amt + fee;
-          document.getElementById('mcUTResult').innerHTML = 'Late fee: <strong>$' + fee.toFixed(2) + '</strong> · Total owed: <strong>$' + total.toFixed(2) + '</strong>';
-        }
-        ['mcUTAmount', 'mcUTDays', 'mcUTRate'].forEach(function(id) {
-          document.getElementById(id).addEventListener('input', calc);
-        });
-        calc();
-      })();
-      </script>
+      <script src="/state-rules.js" defer></script>
+      <script src="/late-fee-calc.js" defer></script>
 
       <h2>Utah Lets You Agree Any Rate — and Says So for Service Contracts</h2>
       <p>Under <strong>Utah Code § 15-1-1(1)</strong>, the parties to a lawful contract may agree on <strong>any rate of interest</strong>. What makes Utah distinctive is the wording added in the 2019 amendment: the statute now expressly covers <strong>written, verbal, or implied contracts, including a contract for services</strong>, as well as claims for breach of contract. Many states leave freelancers to argue by analogy from loan-focused usury statutes. Utah removes the question.</p>

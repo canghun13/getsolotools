@@ -63,6 +63,15 @@
     .mini-calc-field input { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.95rem; font-family: 'DM Sans', sans-serif; }
     .mini-calc-result { font-size: 1rem; padding-top: 12px; border-top: 1px solid var(--border); }
     @media (max-width: 500px) { .mini-calc-row { grid-template-columns: 1fr; } .compare-table { font-size: 0.8rem; } }
+    .mini-calc-field { min-width: 0; }
+    .mini-calc-field input { box-sizing: border-box; min-width: 0; background: #fff; }
+    .lf-check { margin-top: 12px; padding: 10px 14px; background: #edfaf3; border-radius: 6px; font-size: 0.86rem; line-height: 1.6; color: #333; }
+    .lf-check.lf-warn { background: #fffbeb; }
+    .lf-line { display: flex; gap: 12px; align-items: flex-start; margin-top: 12px; font-size: 0.86rem; line-height: 1.6; color: #444; }
+    .lf-line span { flex: 1; min-width: 0; }
+    .lf-line button { flex-shrink: 0; padding: 7px 12px; border: 1px solid var(--border); border-radius: 6px; background: #fff; color: #2d5be3; font: 600 0.8rem 'DM Sans', sans-serif; cursor: pointer; }
+    .lf-check a { color: #2d5be3; }
+    @media (max-width: 500px) { .mini-calc { padding: 20px 18px; } .mini-calc .mini-calc-row { grid-template-columns: 1fr 1fr; gap: 10px; } .mini-calc-row:nth-of-type(1) .mini-calc-field:first-child, .mini-calc-row:nth-of-type(2) .mini-calc-field:last-child { grid-column: 1 / -1; } .lf-line { flex-direction: column; } }
   </style>
 <script type="application/ld+json">
 {
@@ -72,7 +81,7 @@
   "description": "Mississippi sets 8% a year on accounts, caps contract interest at 10%, allows a one-time 4% late charge after 15 days, and lets you recover attorney fees on an open account after a 30-day written demand.",
   "url": "https://getsolotools.com/blog/late-fee-laws-freelancers-mississippi.html",
   "datePublished": "2026-09-28",
-  "dateModified": "2026-11-23",
+  "dateModified": "2026-12-28",
   "author": {
     "@type": "Organization",
     "name": "GetSoloTools",
@@ -148,47 +157,48 @@
     <a href="/blog/index.html" class="back-link">← Back to Blog</a>
     <span class="article-tag">Getting Paid</span>
     <h1>Late Fee Laws for Freelancers &amp; Small Businesses in Mississippi</h1>
-    <p class="article-meta">September 28, 2026 · Updated Nov 23, 2026 · 8 min read</p>
+    <p class="article-meta">September 28, 2026 · Updated Dec 28, 2026 · 8 min read</p>
 
     <div class="article-body">
       <p>Mississippi is one of the stricter states in this series on how much you can charge for late payment — the national-standard 1.5% a month doesn't fit here. But it also has one of the most useful collection rules anywhere: a properly written 30-day demand on an open account can make the client pay your attorney's fees. Here's what Mississippi freelancers and small businesses need to know.</p>
 
-      <div class="mini-calc" id="miniCalc">
+      <div class="mini-calc" id="miniCalc" data-state="MS">
         <h2>Mississippi Late Fee Calculator</h2>
-        <p class="mini-calc-sub">Quick estimate at 0.8%/month — just under Mississippi's 10% a year contract ceiling. For grace periods, flat fees, and a PDF invoice, use the <a href="/late-payment-fee.html">full late fee calculator</a>.</p>
+        <p class="mini-calc-sub">Quick estimate at 0.8%/month — just under Mississippi's 10% a year contract ceiling. For compounding, grace periods and a PDF invoice, use the <a href="/late-payment-fee.html" style="color:var(--accent);">full late fee calculator</a>.</p>
         <div class="mini-calc-row">
           <div class="mini-calc-field">
-            <label for="mcMSAmount">Invoice amount ($)</label>
-            <input type="number" id="mcMSAmount" value="1000" min="0" step="0.01">
+            <label for="lfAmount">Invoice amount ($)</label>
+            <input type="number" id="lfAmount" value="1000" min="0" step="0.01">
           </div>
           <div class="mini-calc-field">
-            <label for="mcMSDays">Days overdue</label>
-            <input type="number" id="mcMSDays" value="30" min="0" step="1">
+            <label for="lfDue">Invoice due date</label>
+            <input type="date" id="lfDue">
           </div>
           <div class="mini-calc-field">
-            <label for="mcMSRate">Monthly rate (%)</label>
-            <input type="number" id="mcMSRate" value="0.8" min="0" step="0.05">
+            <label for="lfAsOf">Calculate up to</label>
+            <input type="date" id="lfAsOf">
           </div>
         </div>
-        <div class="mini-calc-result" id="mcMSResult">Late fee: <strong>$0.00</strong> · Total owed: <strong>$0.00</strong></div>
+        <div class="mini-calc-row">
+          <div class="mini-calc-field">
+            <label for="lfDays">Days overdue</label>
+            <input type="number" id="lfDays" value="30" min="0" step="1">
+          </div>
+          <div class="mini-calc-field">
+            <label for="lfRate">Monthly rate (%)</label>
+            <input type="number" id="lfRate" value="0.8" min="0" step="0.01">
+          </div>
+          <div class="mini-calc-field">
+            <label for="lfFlat">Flat late fee ($, optional)</label>
+            <input type="number" id="lfFlat" value="0" min="0" step="1">
+          </div>
+        </div>
+        <div class="mini-calc-result" id="lfResult">Late fee: <strong>$8.00</strong> · Total owed: <strong>$1,008.00</strong></div>
+        <div class="lf-check" id="lfCheck">Contract ceiling is the greater of 10%/yr or Fed discount rate + 5 pts (Miss. Code § 75-17-1(2)); a one-time 4% late charge after 15 days is separately allowed (§ 75-17-27).</div>
+        <div class="lf-line"><span id="lfLine">Late fee: 30 days past due, 0.8% per month on $1,000.00 = $8.00. Total now due: $1,008.00.</span><button type="button" id="lfCopy">Copy line</button></div>
       </div>
-      <script>
-      (function() {
-        function calc() {
-          var amt = parseFloat(document.getElementById('mcMSAmount').value) || 0;
-          var days = parseFloat(document.getElementById('mcMSDays').value) || 0;
-          var rate = parseFloat(document.getElementById('mcMSRate').value) || 0;
-          var dailyRate = (rate / 100) / 30;
-          var fee = amt * dailyRate * days;
-          var total = amt + fee;
-          document.getElementById('mcMSResult').innerHTML = 'Late fee: <strong>$' + fee.toFixed(2) + '</strong> · Total owed: <strong>$' + total.toFixed(2) + '</strong>';
-        }
-        ['mcMSAmount', 'mcMSDays', 'mcMSRate'].forEach(function(id) {
-          document.getElementById(id).addEventListener('input', calc);
-        });
-        calc();
-      })();
-      </script>
+      <script src="/state-rules.js" defer></script>
+      <script src="/late-fee-calc.js" defer></script>
 
       <h2>The Default Rate Names Invoices Directly: 8% a Year</h2>
       <p><strong>Miss. Code § 75-17-1(1)</strong> sets the legal rate of interest at <strong>8% per annum on all notes, accounts and contracts</strong>. Most states' default-rate statutes talk about loans and judgments and leave freelancers to argue that an invoice qualifies. Mississippi's says "accounts" in the first sentence. If your contract is silent, 8% a year is the number to cite in a demand letter.</p>

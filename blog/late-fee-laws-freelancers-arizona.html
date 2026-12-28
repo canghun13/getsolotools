@@ -52,6 +52,15 @@
     .mini-calc-field input { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.95rem; font-family: 'DM Sans', sans-serif; }
     .mini-calc-result { font-size: 1rem; padding-top: 12px; border-top: 1px solid var(--border); }
     @media (max-width: 500px) { .mini-calc-row { grid-template-columns: 1fr; } }
+    .mini-calc-field { min-width: 0; }
+    .mini-calc-field input { box-sizing: border-box; min-width: 0; background: #fff; }
+    .lf-check { margin-top: 12px; padding: 10px 14px; background: #edfaf3; border-radius: 6px; font-size: 0.86rem; line-height: 1.6; color: #333; }
+    .lf-check.lf-warn { background: #fffbeb; }
+    .lf-line { display: flex; gap: 12px; align-items: flex-start; margin-top: 12px; font-size: 0.86rem; line-height: 1.6; color: #444; }
+    .lf-line span { flex: 1; min-width: 0; }
+    .lf-line button { flex-shrink: 0; padding: 7px 12px; border: 1px solid var(--border); border-radius: 6px; background: #fff; color: #2d5be3; font: 600 0.8rem 'DM Sans', sans-serif; cursor: pointer; }
+    .lf-check a { color: #2d5be3; }
+    @media (max-width: 500px) { .mini-calc { padding: 20px 18px; } .mini-calc .mini-calc-row { grid-template-columns: 1fr 1fr; gap: 10px; } .mini-calc-row:nth-of-type(1) .mini-calc-field:first-child, .mini-calc-row:nth-of-type(2) .mini-calc-field:last-child { grid-column: 1 / -1; } .lf-line { flex-direction: column; } }
   </style>
 <script type="application/ld+json">
 {
@@ -61,7 +70,7 @@
   "description": "Free Arizona late fee calculator, plus what AZ freelancers need to know about the uncapped commercial interest rate, the low $3,500 small claims limit, and Justice Court for bigger disputes.",
   "url": "https://getsolotools.com/blog/late-fee-laws-freelancers-arizona.html",
   "datePublished": "2026-07-16",
-  "dateModified": "2026-12-08",
+  "dateModified": "2026-12-28",
   "author": {
     "@type": "Organization",
     "name": "GetSoloTools",
@@ -129,47 +138,48 @@
     <a href="/blog/index.html" class="back-link">← Back to Blog</a>
     <span class="article-tag">Getting Paid</span>
     <h1>Late Fee Laws for Freelancers in Arizona</h1>
-    <p class="article-meta">July 16, 2026 · Updated Dec 8, 2026 · 7 min read</p>
+    <p class="article-meta">July 16, 2026 · Updated Dec 28, 2026 · 7 min read</p>
 
     <div class="article-body">
       <p>Arizona is one of the more permissive states for freelancers setting their own late fee rate — any rate you and your client agree to in writing is enforceable, with no statutory ceiling. The catch is on the collection side: Arizona's small claims court caps out at just $3,500, low enough that many freelance invoices won't qualify. Here's what Arizona freelancers need to know about late fees and getting paid.</p>
 
-      <div class="mini-calc" id="miniCalc">
+      <div class="mini-calc" id="miniCalc" data-state="AZ">
         <h2>Arizona Late Fee Calculator</h2>
-        <p class="mini-calc-sub">Quick estimate at the standard 1.5%/month rate. For grace periods, flat fees, and a PDF invoice, use the <a href="/late-payment-fee.html" style="color:var(--accent);">full late fee calculator</a>.</p>
+        <p class="mini-calc-sub">Quick estimate at the standard 1.5%/month rate. For compounding, grace periods and a PDF invoice, use the <a href="/late-payment-fee.html" style="color:var(--accent);">full late fee calculator</a>.</p>
         <div class="mini-calc-row">
           <div class="mini-calc-field">
-            <label for="mcAZAmount">Invoice amount ($)</label>
-            <input type="number" id="mcAZAmount" value="1000" min="0" step="0.01">
+            <label for="lfAmount">Invoice amount ($)</label>
+            <input type="number" id="lfAmount" value="1000" min="0" step="0.01">
           </div>
           <div class="mini-calc-field">
-            <label for="mcAZDays">Days overdue</label>
-            <input type="number" id="mcAZDays" value="30" min="0" step="1">
+            <label for="lfDue">Invoice due date</label>
+            <input type="date" id="lfDue">
           </div>
           <div class="mini-calc-field">
-            <label for="mcAZRate">Monthly rate (%)</label>
-            <input type="number" id="mcAZRate" value="1.5" min="0" step="0.1">
+            <label for="lfAsOf">Calculate up to</label>
+            <input type="date" id="lfAsOf">
           </div>
         </div>
-        <div class="mini-calc-result" id="mcAZResult">Late fee: <strong>$0.00</strong> · Total owed: <strong>$0.00</strong></div>
+        <div class="mini-calc-row">
+          <div class="mini-calc-field">
+            <label for="lfDays">Days overdue</label>
+            <input type="number" id="lfDays" value="30" min="0" step="1">
+          </div>
+          <div class="mini-calc-field">
+            <label for="lfRate">Monthly rate (%)</label>
+            <input type="number" id="lfRate" value="1.5" min="0" step="0.01">
+          </div>
+          <div class="mini-calc-field">
+            <label for="lfFlat">Flat late fee ($, optional)</label>
+            <input type="number" id="lfFlat" value="0" min="0" step="1">
+          </div>
+        </div>
+        <div class="mini-calc-result" id="lfResult">Late fee: <strong>$15.00</strong> · Total owed: <strong>$1,015.00</strong></div>
+        <div class="lf-check" id="lfCheck">No statutory cap on a written rate (A.R.S. §44-1201).</div>
+        <div class="lf-line"><span id="lfLine">Late fee: 30 days past due, 1.5% per month on $1,000.00 = $15.00. Total now due: $1,015.00.</span><button type="button" id="lfCopy">Copy line</button></div>
       </div>
-      <script>
-      (function() {
-        function calc() {
-          var amt = parseFloat(document.getElementById('mcAZAmount').value) || 0;
-          var days = parseFloat(document.getElementById('mcAZDays').value) || 0;
-          var rate = parseFloat(document.getElementById('mcAZRate').value) || 0;
-          var dailyRate = (rate / 100) / 30;
-          var fee = amt * dailyRate * days;
-          var total = amt + fee;
-          document.getElementById('mcAZResult').innerHTML = 'Late fee: <strong>$' + fee.toFixed(2) + '</strong> · Total owed: <strong>$' + total.toFixed(2) + '</strong>';
-        }
-        ['mcAZAmount', 'mcAZDays', 'mcAZRate'].forEach(function(id) {
-          document.getElementById(id).addEventListener('input', calc);
-        });
-        calc();
-      })();
-      </script>
+      <script src="/state-rules.js" defer></script>
+      <script src="/late-fee-calc.js" defer></script>
 
       <h2>Arizona's Interest Rate: 10% Default, No Cap With a Written Agreement</h2>
 <p>Under A.R.S. § 44-1201, Arizona's default legal rate — the rate that applies to a debt or judgment when no rate was agreed to — is <strong>10% per year</strong>. But the same statute lets parties agree to <em>any</em> rate of interest in writing, with no usury ceiling for a properly documented commercial agreement. That makes Arizona one of the more freelancer-friendly states for setting your own terms: as long as your rate is written into your contract before work begins, there's no state-imposed cap to worry about.</p>

@@ -59,6 +59,15 @@
     .mini-calc-field input { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.95rem; font-family: 'DM Sans', sans-serif; }
     .mini-calc-result { font-size: 1rem; padding-top: 12px; border-top: 1px solid var(--border); }
     @media (max-width: 500px) { .mini-calc-row { grid-template-columns: 1fr; } .compare-table { font-size: 0.8rem; } }
+    .mini-calc-field { min-width: 0; }
+    .mini-calc-field input { box-sizing: border-box; min-width: 0; background: #fff; }
+    .lf-check { margin-top: 12px; padding: 10px 14px; background: #edfaf3; border-radius: 6px; font-size: 0.86rem; line-height: 1.6; color: #333; }
+    .lf-check.lf-warn { background: #fffbeb; }
+    .lf-line { display: flex; gap: 12px; align-items: flex-start; margin-top: 12px; font-size: 0.86rem; line-height: 1.6; color: #444; }
+    .lf-line span { flex: 1; min-width: 0; }
+    .lf-line button { flex-shrink: 0; padding: 7px 12px; border: 1px solid var(--border); border-radius: 6px; background: #fff; color: #2d5be3; font: 600 0.8rem 'DM Sans', sans-serif; cursor: pointer; }
+    .lf-check a { color: #2d5be3; }
+    @media (max-width: 500px) { .mini-calc { padding: 20px 18px; } .mini-calc .mini-calc-row { grid-template-columns: 1fr 1fr; gap: 10px; } .mini-calc-row:nth-of-type(1) .mini-calc-field:first-child, .mini-calc-row:nth-of-type(2) .mini-calc-field:last-child { grid-column: 1 / -1; } .lf-line { flex-direction: column; } }
   </style>
 <script type="application/ld+json">
 {
@@ -68,7 +77,7 @@
   "description": "Free Louisiana late fee calculator, plus what LA freelancers need to know about the state's unique civil-law system, the 12% conventional interest cap, and the $5,000 Small Claims Division with no right to appeal.",
   "url": "https://getsolotools.com/blog/late-fee-laws-freelancers-louisiana.html",
   "datePublished": "2026-07-20",
-  "dateModified": "2026-12-08",
+  "dateModified": "2026-12-28",
   "author": { "@type": "Organization", "name": "GetSoloTools", "url": "https://getsolotools.com" },
   "publisher": { "@type": "Organization", "name": "GetSoloTools", "url": "https://getsolotools.com" }
 }
@@ -128,47 +137,48 @@
     <a href="/blog/index.html" class="back-link">← Back to Blog</a>
     <span class="article-tag">Getting Paid</span>
     <h1>Late Fee Laws for Freelancers in Louisiana</h1>
-    <p class="article-meta">July 20, 2026 · Updated Dec 8, 2026 · 7 min read</p>
+    <p class="article-meta">July 20, 2026 · Updated Dec 28, 2026 · 7 min read</p>
 
     <div class="article-body">
       <p>Louisiana runs on a different legal system than every other state — a civil-law tradition inherited from its French and Spanish history, not the common law that governs the other 49. That difference shows up directly in how late fees, interest rates, and even the word "statute of limitations" work. Here's what Louisiana freelancers need to know, from the 12% interest cap to a small claims process that gives up your right to appeal.</p>
 
-      <div class="mini-calc" id="miniCalc">
+      <div class="mini-calc" id="miniCalc" data-state="LA">
         <h2>Louisiana Late Fee Calculator</h2>
-        <p class="mini-calc-sub">Quick estimate at a 1%/month rate (Louisiana's 12%/year conventional interest cap). For grace periods, flat fees, and a PDF invoice, use the <a href="/late-payment-fee.html" style="color:var(--accent);">full late fee calculator</a>.</p>
+        <p class="mini-calc-sub">Quick estimate at a 1%/month rate (Louisiana's 12%/year conventional interest cap). For compounding, grace periods and a PDF invoice, use the <a href="/late-payment-fee.html" style="color:var(--accent);">full late fee calculator</a>.</p>
         <div class="mini-calc-row">
           <div class="mini-calc-field">
-            <label for="mcLAAmount">Invoice amount ($)</label>
-            <input type="number" id="mcLAAmount" value="1000" min="0" step="0.01">
+            <label for="lfAmount">Invoice amount ($)</label>
+            <input type="number" id="lfAmount" value="1000" min="0" step="0.01">
           </div>
           <div class="mini-calc-field">
-            <label for="mcLADays">Days overdue</label>
-            <input type="number" id="mcLADays" value="30" min="0" step="1">
+            <label for="lfDue">Invoice due date</label>
+            <input type="date" id="lfDue">
           </div>
           <div class="mini-calc-field">
-            <label for="mcLARate">Monthly rate (%)</label>
-            <input type="number" id="mcLARate" value="1" min="0" step="0.1">
+            <label for="lfAsOf">Calculate up to</label>
+            <input type="date" id="lfAsOf">
           </div>
         </div>
-        <div class="mini-calc-result" id="mcLAResult">Late fee: <strong>$0.00</strong> · Total owed: <strong>$0.00</strong></div>
+        <div class="mini-calc-row">
+          <div class="mini-calc-field">
+            <label for="lfDays">Days overdue</label>
+            <input type="number" id="lfDays" value="30" min="0" step="1">
+          </div>
+          <div class="mini-calc-field">
+            <label for="lfRate">Monthly rate (%)</label>
+            <input type="number" id="lfRate" value="1" min="0" step="0.01">
+          </div>
+          <div class="mini-calc-field">
+            <label for="lfFlat">Flat late fee ($, optional)</label>
+            <input type="number" id="lfFlat" value="0" min="0" step="1">
+          </div>
+        </div>
+        <div class="mini-calc-result" id="lfResult">Late fee: <strong>$10.00</strong> · Total owed: <strong>$1,010.00</strong></div>
+        <div class="lf-check" id="lfCheck">Conventional interest capped at 12%/yr, in writing (La. R.S. 9:3500).</div>
+        <div class="lf-line"><span id="lfLine">Late fee: 30 days past due, 1% per month on $1,000.00 = $10.00. Total now due: $1,010.00.</span><button type="button" id="lfCopy">Copy line</button></div>
       </div>
-      <script>
-      (function() {
-        function calc() {
-          var amt = parseFloat(document.getElementById('mcLAAmount').value) || 0;
-          var days = parseFloat(document.getElementById('mcLADays').value) || 0;
-          var rate = parseFloat(document.getElementById('mcLARate').value) || 0;
-          var dailyRate = (rate / 100) / 30;
-          var fee = amt * dailyRate * days;
-          var total = amt + fee;
-          document.getElementById('mcLAResult').innerHTML = 'Late fee: <strong>$' + fee.toFixed(2) + '</strong> · Total owed: <strong>$' + total.toFixed(2) + '</strong>';
-        }
-        ['mcLAAmount', 'mcLADays', 'mcLARate'].forEach(function(id) {
-          document.getElementById(id).addEventListener('input', calc);
-        });
-        calc();
-      })();
-      </script>
+      <script src="/state-rules.js" defer></script>
+      <script src="/late-fee-calc.js" defer></script>
 
       <h2>Louisiana's 12% Cap Is Lower Than the Rate Most Freelancers Charge</h2>
       <p>This is the detail that trips up freelancers who work with Louisiana clients using a template contract written for other states: under La. R.S. 9:3500(C), Louisiana's <strong>conventional interest rate</strong> — the rate parties agree to by contract — cannot exceed <strong>12% per year</strong>, and it must be fixed in writing, since testimony alone can't prove a verbal interest agreement in court. The 1.5% monthly (18% annually) rate that's standard practically everywhere else in this series would exceed Louisiana's cap. The safe, enforceable equivalent in Louisiana is 1% per month (12% annually) — still a meaningful deterrent against late payment, just calibrated to the state's ceiling. (La. R.S. 9:3509 lets a debtor agree to more than the conventional maximum on a loan made for business, commercial or agricultural purposes, but whether an unpaid service invoice counts as a business "loan" isn't settled — 1% per month avoids the question.) Separately, <strong>judicial interest</strong> (the rate on money judgments after litigation) is set annually under La. R.S. 13:4202 and is 7.50% for 2026 — a different number entirely from your contract rate, and one that only applies after you've already gone to court.</p>

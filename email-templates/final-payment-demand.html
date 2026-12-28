@@ -66,7 +66,7 @@
     "description": "A final payment demand email template for unpaid freelance invoices, plus a version that meets fee-shifting statutes in Texas, Louisiana, Mississippi and Oregon so you can recover attorney fees.",
     "url": "https://getsolotools.com/email-templates/final-payment-demand.html",
     "datePublished": "2026-06-25",
-    "dateModified": "2026-11-16",
+    "dateModified": "2026-12-28",
     "author": {
       "@type": "Organization",
       "name": "GetSoloTools",
@@ -277,6 +277,7 @@ Sincerely,
     <div class="related">
       <h2>Related Tools</h2>
       <div class="related-links">
+        <a href="/payment-plan-calculator.html">Payment Plan Calculator + Agreement</a>
         <a href="/late-payment-fee.html">Late Payment Fee Calculator</a>
         <a href="/contract-generator.html">Contract Generator</a>
       </div>
@@ -303,7 +304,7 @@ Sincerely,
   <script>
     function copyTpl(btn) {
       var box = btn.closest('.template-box');
-      var subject = box.querySelector('.subject-line').innerText.replace('Subject:', '').trim();
+      var subject = box.querySelector('.subject-line').innerText.replace(/^\s*subject:\s*/i, '').trim();
       var body = box.querySelector('.template-body').innerText.trim();
       var full = 'Subject: ' + subject + '\n\n' + body;
       var done = function () {

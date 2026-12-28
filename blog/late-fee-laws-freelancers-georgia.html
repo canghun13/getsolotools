@@ -52,6 +52,15 @@
     .mini-calc-field input { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.95rem; font-family: 'DM Sans', sans-serif; }
     .mini-calc-result { font-size: 1rem; padding-top: 12px; border-top: 1px solid var(--border); }
     @media (max-width: 500px) { .mini-calc-row { grid-template-columns: 1fr; } }
+    .mini-calc-field { min-width: 0; }
+    .mini-calc-field input { box-sizing: border-box; min-width: 0; background: #fff; }
+    .lf-check { margin-top: 12px; padding: 10px 14px; background: #edfaf3; border-radius: 6px; font-size: 0.86rem; line-height: 1.6; color: #333; }
+    .lf-check.lf-warn { background: #fffbeb; }
+    .lf-line { display: flex; gap: 12px; align-items: flex-start; margin-top: 12px; font-size: 0.86rem; line-height: 1.6; color: #444; }
+    .lf-line span { flex: 1; min-width: 0; }
+    .lf-line button { flex-shrink: 0; padding: 7px 12px; border: 1px solid var(--border); border-radius: 6px; background: #fff; color: #2d5be3; font: 600 0.8rem 'DM Sans', sans-serif; cursor: pointer; }
+    .lf-check a { color: #2d5be3; }
+    @media (max-width: 500px) { .mini-calc { padding: 20px 18px; } .mini-calc .mini-calc-row { grid-template-columns: 1fr 1fr; gap: 10px; } .mini-calc-row:nth-of-type(1) .mini-calc-field:first-child, .mini-calc-row:nth-of-type(2) .mini-calc-field:last-child { grid-column: 1 / -1; } .lf-line { flex-direction: column; } }
   </style>
 
 <script type="application/ld+json">
@@ -62,7 +71,7 @@
   "description": "Free Georgia late fee calculator, plus what Atlanta and statewide freelancers need to know — Georgia caps interest on an overdue commercial account at 1.5% a month (O.C.G.A. § 7-4-16), and the default rate with no contract rate is 7% a year.",
   "url": "https://getsolotools.com/blog/late-fee-laws-freelancers-georgia.html",
   "datePublished": "2026-05-27",
-  "dateModified": "2026-12-08",
+  "dateModified": "2026-12-28",
   "author": {
     "@type": "Organization",
     "name": "GetSoloTools",
@@ -130,47 +139,48 @@
     <a href="/blog/index.html" class="back-link">← Back to Blog</a>
     <span class="article-tag">Getting Paid</span>
     <h1>Late Fee Laws for Freelancers in Georgia</h1>
-    <p class="article-meta">May 27, 2026 · Updated Dec 8, 2026 · 6 min read</p>
+    <p class="article-meta">May 27, 2026 · Updated Dec 28, 2026 · 6 min read</p>
 
     <div class="article-body">
       <p>Georgia has a more specific legal framework for interest on unpaid commercial debts than many states, which actually works in freelancers' favor. The state's legal interest rate applies as a default when no rate is specified in writing, and parties can agree to higher rates for business transactions. Here's what Georgia freelancers need to know about structuring and enforcing late fees.</p>
 
-            <div class="mini-calc" id="miniCalc">
+            <div class="mini-calc" id="miniCalc" data-state="GA">
         <h2>Georgia Late Fee Calculator</h2>
-        <p class="mini-calc-sub">Quick estimate at the standard 1.5%/month rate. For grace periods, flat fees, and a PDF invoice, use the <a href="/late-payment-fee.html" style="color:var(--accent);">full late fee calculator</a>.</p>
+        <p class="mini-calc-sub">Quick estimate at the standard 1.5%/month rate. For compounding, grace periods and a PDF invoice, use the <a href="/late-payment-fee.html" style="color:var(--accent);">full late fee calculator</a>.</p>
         <div class="mini-calc-row">
           <div class="mini-calc-field">
-            <label for="mcGAAmount">Invoice amount ($)</label>
-            <input type="number" id="mcGAAmount" value="1000" min="0" step="0.01">
+            <label for="lfAmount">Invoice amount ($)</label>
+            <input type="number" id="lfAmount" value="1000" min="0" step="0.01">
           </div>
           <div class="mini-calc-field">
-            <label for="mcGADays">Days overdue</label>
-            <input type="number" id="mcGADays" value="30" min="0" step="1">
+            <label for="lfDue">Invoice due date</label>
+            <input type="date" id="lfDue">
           </div>
           <div class="mini-calc-field">
-            <label for="mcGARate">Monthly rate (%)</label>
-            <input type="number" id="mcGARate" value="1.5" min="0" step="0.1">
+            <label for="lfAsOf">Calculate up to</label>
+            <input type="date" id="lfAsOf">
           </div>
         </div>
-        <div class="mini-calc-result" id="mcGAResult">Late fee: <strong>$0.00</strong> · Total owed: <strong>$0.00</strong></div>
+        <div class="mini-calc-row">
+          <div class="mini-calc-field">
+            <label for="lfDays">Days overdue</label>
+            <input type="number" id="lfDays" value="30" min="0" step="1">
+          </div>
+          <div class="mini-calc-field">
+            <label for="lfRate">Monthly rate (%)</label>
+            <input type="number" id="lfRate" value="1.5" min="0" step="0.01">
+          </div>
+          <div class="mini-calc-field">
+            <label for="lfFlat">Flat late fee ($, optional)</label>
+            <input type="number" id="lfFlat" value="0" min="0" step="1">
+          </div>
+        </div>
+        <div class="mini-calc-result" id="lfResult">Late fee: <strong>$15.00</strong> · Total owed: <strong>$1,015.00</strong></div>
+        <div class="lf-check" id="lfCheck">O.C.G.A. § 7-4-16 caps interest on a commercial account (goods or services) at 1.5%/month on amounts past due 30+ days.</div>
+        <div class="lf-line"><span id="lfLine">Late fee: 30 days past due, 1.5% per month on $1,000.00 = $15.00. Total now due: $1,015.00.</span><button type="button" id="lfCopy">Copy line</button></div>
       </div>
-      <script>
-      (function() {
-        function calc() {
-          var amt = parseFloat(document.getElementById('mcGAAmount').value) || 0;
-          var days = parseFloat(document.getElementById('mcGADays').value) || 0;
-          var rate = parseFloat(document.getElementById('mcGARate').value) || 0;
-          var dailyRate = (rate / 100) / 30;
-          var fee = amt * dailyRate * days;
-          var total = amt + fee;
-          document.getElementById('mcGAResult').innerHTML = 'Late fee: <strong>$' + fee.toFixed(2) + '</strong> · Total owed: <strong>$' + total.toFixed(2) + '</strong>';
-        }
-        ['mcGAAmount', 'mcGADays', 'mcGARate'].forEach(function(id) {
-          document.getElementById(id).addEventListener('input', calc);
-        });
-        calc();
-      })();
-      </script>
+      <script src="/state-rules.js" defer></script>
+      <script src="/late-fee-calc.js" defer></script>
 
 <h2>Georgia's Legal Interest Rate</h2>
       <p>Under Georgia law (O.C.G.A. § 7-4-2), the legal rate of interest is <strong>7% per year</strong> when no other rate is specified in a contract. For commercial transactions — which includes most freelance work — parties can contractually agree to a higher rate. In practice, this means if you don't specify a late fee rate in your contract, Georgia courts will apply 7% annually as a default on overdue amounts.</p>

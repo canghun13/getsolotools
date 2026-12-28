@@ -63,6 +63,16 @@
     .mini-calc-field input { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.95rem; font-family: 'DM Sans', sans-serif; }
     .mini-calc-result { font-size: 1rem; padding-top: 12px; border-top: 1px solid var(--border); }
     @media (max-width: 500px) { .mini-calc-row { grid-template-columns: 1fr; } .compare-table { font-size: 0.8rem; } }
+  
+    .mini-calc-field { min-width: 0; }
+    .mini-calc-field input { box-sizing: border-box; min-width: 0; background: #fff; }
+    .lf-check { margin-top: 12px; padding: 10px 14px; background: #edfaf3; border-radius: 6px; font-size: 0.86rem; line-height: 1.6; color: #333; }
+    .lf-check.lf-warn { background: #fffbeb; }
+    .lf-line { display: flex; gap: 12px; align-items: flex-start; margin-top: 12px; font-size: 0.86rem; line-height: 1.6; color: #444; }
+    .lf-line span { flex: 1; min-width: 0; }
+    .lf-line button { flex-shrink: 0; padding: 7px 12px; border: 1px solid var(--border); border-radius: 6px; background: #fff; color: #2d5be3; font: 600 0.8rem 'DM Sans', sans-serif; cursor: pointer; }
+    .lf-check a { color: #2d5be3; }
+    @media (max-width: 500px) { .mini-calc { padding: 20px 18px; } .mini-calc .mini-calc-row { grid-template-columns: 1fr 1fr; gap: 10px; } .mini-calc-row:nth-of-type(1) .mini-calc-field:first-child, .mini-calc-row:nth-of-type(2) .mini-calc-field:last-child { grid-column: 1 / -1; } .lf-line { flex-direction: column; } }
   </style>
 <script type="application/ld+json">
 {
@@ -72,7 +82,7 @@
   "description": "Vermont's legal rate is 12% a year, corporations and income-producing business loans may agree to more, small claims hears claims up to $10,000, judgments carry 12% interest, and contract claims have a 6-year limitations period.",
   "url": "https://getsolotools.com/blog/late-fee-laws-freelancers-vermont.html",
   "datePublished": "2026-11-23",
-  "dateModified": "2026-11-23",
+  "dateModified": "2026-12-28",
   "author": {
     "@type": "Organization",
     "name": "GetSoloTools",
@@ -132,45 +142,48 @@
     <a href="/blog/index.html" class="back-link">← Back to Blog</a>
     <span class="article-tag">Getting Paid</span>
     <h1>Late Fee Laws for Freelancers &amp; Small Businesses in Vermont</h1>
-    <p class="article-meta">November 23, 2026 · 7 min read</p>
+    <p class="article-meta">November 23, 2026 · Updated Dec 28, 2026 · 7 min read</p>
 
     <div class="article-body">
       <p>Vermont's legal rate of interest is 12% a year — among the highest statutory rates in the country — and the same 12% applies to judgments. That's good news when a contract is silent, but it also works as a ceiling for many transactions, with exceptions for corporations and business financing. Here's what Vermont freelancers need to know.</p>
 
-      <div class="mini-calc" id="miniCalc">
+      <div class="mini-calc" id="miniCalc" data-state="VT">
         <h2>Vermont Late Fee Calculator</h2>
-        <p class="mini-calc-sub">Quick estimate at 1%/month — Vermont's 12% legal rate. For grace periods, flat fees, and a PDF invoice, use the <a href="/late-payment-fee.html">full late fee calculator</a>.</p>
+        <p class="mini-calc-sub">Quick estimate at 1%/month — Vermont's 12% legal rate. For compounding, grace periods and a PDF invoice, use the <a href="/late-payment-fee.html" style="color:var(--accent);">full late fee calculator</a>.</p>
         <div class="mini-calc-row">
           <div class="mini-calc-field">
-            <label for="mcVTAmount">Invoice amount ($)</label>
-            <input type="number" id="mcVTAmount" value="1000" min="0" step="0.01">
+            <label for="lfAmount">Invoice amount ($)</label>
+            <input type="number" id="lfAmount" value="1000" min="0" step="0.01">
           </div>
           <div class="mini-calc-field">
-            <label for="mcVTDays">Days overdue</label>
-            <input type="number" id="mcVTDays" value="30" min="0" step="1">
+            <label for="lfDue">Invoice due date</label>
+            <input type="date" id="lfDue">
           </div>
           <div class="mini-calc-field">
-            <label for="mcVTRate">Monthly rate (%)</label>
-            <input type="number" id="mcVTRate" value="1.0" min="0" step="0.05">
+            <label for="lfAsOf">Calculate up to</label>
+            <input type="date" id="lfAsOf">
           </div>
         </div>
-        <div class="mini-calc-result" id="mcVTResult">Late fee: <strong>$0.00</strong> · Total owed: <strong>$0.00</strong></div>
+        <div class="mini-calc-row">
+          <div class="mini-calc-field">
+            <label for="lfDays">Days overdue</label>
+            <input type="number" id="lfDays" value="30" min="0" step="1">
+          </div>
+          <div class="mini-calc-field">
+            <label for="lfRate">Monthly rate (%)</label>
+            <input type="number" id="lfRate" value="1" min="0" step="0.01">
+          </div>
+          <div class="mini-calc-field">
+            <label for="lfFlat">Flat late fee ($, optional)</label>
+            <input type="number" id="lfFlat" value="0" min="0" step="1">
+          </div>
+        </div>
+        <div class="mini-calc-result" id="lfResult">Late fee: <strong>$10.00</strong> · Total owed: <strong>$1,010.00</strong></div>
+        <div class="lf-check" id="lfCheck">12%/yr legal rate (9 V.S.A. § 41a); corporations and business financing may agree to more (§ 46).</div>
+        <div class="lf-line"><span id="lfLine">Late fee: 30 days past due, 1% per month on $1,000.00 = $10.00. Total now due: $1,010.00.</span><button type="button" id="lfCopy">Copy line</button></div>
       </div>
-      <script>
-      (function() {
-        function calc() {
-          var amt = parseFloat(document.getElementById('mcVTAmount').value) || 0;
-          var days = parseFloat(document.getElementById('mcVTDays').value) || 0;
-          var rate = parseFloat(document.getElementById('mcVTRate').value) || 0;
-          var fee = amt * ((rate / 100) / 30) * days;
-          document.getElementById('mcVTResult').innerHTML = 'Late fee: <strong>$' + fee.toFixed(2) + '</strong> · Total owed: <strong>$' + (amt + fee).toFixed(2) + '</strong>';
-        }
-        ['mcVTAmount', 'mcVTDays', 'mcVTRate'].forEach(function(id) {
-          document.getElementById(id).addEventListener('input', calc);
-        });
-        calc();
-      })();
-      </script>
+      <script src="/state-rules.js" defer></script>
+      <script src="/late-fee-calc.js" defer></script>
 
       <h2>Vermont's 12% Legal Rate</h2>
       <p>Under <strong>9 V.S.A. § 41a(a)</strong>, the rate of interest is <strong>12% a year</strong> except as specifically provided by law. With no agreed rate, that's what an unpaid balance earns — roughly double the default in many states. Judgments also carry <strong>12% a year</strong> (12 V.S.A. § 2903).</p>

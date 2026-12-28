@@ -59,6 +59,15 @@
     .mini-calc-field input { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.95rem; font-family: 'DM Sans', sans-serif; }
     .mini-calc-result { font-size: 1rem; padding-top: 12px; border-top: 1px solid var(--border); }
     @media (max-width: 500px) { .mini-calc-row { grid-template-columns: 1fr; } .compare-table { font-size: 0.8rem; } }
+    .mini-calc-field { min-width: 0; }
+    .mini-calc-field input { box-sizing: border-box; min-width: 0; background: #fff; }
+    .lf-check { margin-top: 12px; padding: 10px 14px; background: #edfaf3; border-radius: 6px; font-size: 0.86rem; line-height: 1.6; color: #333; }
+    .lf-check.lf-warn { background: #fffbeb; }
+    .lf-line { display: flex; gap: 12px; align-items: flex-start; margin-top: 12px; font-size: 0.86rem; line-height: 1.6; color: #444; }
+    .lf-line span { flex: 1; min-width: 0; }
+    .lf-line button { flex-shrink: 0; padding: 7px 12px; border: 1px solid var(--border); border-radius: 6px; background: #fff; color: #2d5be3; font: 600 0.8rem 'DM Sans', sans-serif; cursor: pointer; }
+    .lf-check a { color: #2d5be3; }
+    @media (max-width: 500px) { .mini-calc { padding: 20px 18px; } .mini-calc .mini-calc-row { grid-template-columns: 1fr 1fr; gap: 10px; } .mini-calc-row:nth-of-type(1) .mini-calc-field:first-child, .mini-calc-row:nth-of-type(2) .mini-calc-field:last-child { grid-column: 1 / -1; } .lf-line { flex-direction: column; } }
   </style>
 <script type="application/ld+json">
 {
@@ -68,7 +77,7 @@
   "description": "Free Kentucky late fee calculator, plus what KY freelancers need to know about the 8% default interest rate, the nation's lowest $2,500 small claims cap, and a 10-year window to file on written contracts.",
   "url": "https://getsolotools.com/blog/late-fee-laws-freelancers-kentucky.html",
   "datePublished": "2026-07-20",
-  "dateModified": "2026-11-23",
+  "dateModified": "2026-12-28",
   "author": { "@type": "Organization", "name": "GetSoloTools", "url": "https://getsolotools.com" },
   "publisher": { "@type": "Organization", "name": "GetSoloTools", "url": "https://getsolotools.com" }
 }
@@ -83,7 +92,7 @@
       "name": "Is there a free Kentucky late fee calculator?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes — use the quick calculator above for an instant estimate at the standard 1.5% monthly rate, or GetSoloTools' full late fee calculator for grace periods, flat fees, compounding, and a downloadable PDF."
+        "text": "Yes — use the quick calculator above for an instant estimate at 0.65% per month (under the cap for contracts of $15,000 or less), or GetSoloTools' full late fee calculator for grace periods, flat fees, compounding, and a downloadable PDF."
       }
     },
     {
@@ -120,47 +129,48 @@
     <a href="/blog/index.html" class="back-link">← Back to Blog</a>
     <span class="article-tag">Getting Paid</span>
     <h1>Late Fee Laws for Freelancers in Kentucky</h1>
-    <p class="article-meta">July 20, 2026 · Updated Nov 23, 2026 · 7 min read</p>
+    <p class="article-meta">July 20, 2026 · Updated Dec 28, 2026 · 7 min read</p>
 
     <div class="article-body">
       <p>Kentucky freelancers deal with one of the most lopsided court systems in the country: a $2,500 small claims cap — the lowest in the nation — paired with one of the longest filing windows anywhere, up to 10 years on a written contract. Here's what Kentucky freelancers need to know about late fees, from the state's 8% default rate to which court actually hears your case.</p>
 
-      <div class="mini-calc" id="miniCalc">
+      <div class="mini-calc" id="miniCalc" data-state="KY">
         <h2>Kentucky Late Fee Calculator</h2>
-        <p class="mini-calc-sub">Quick estimate at the standard 1.5%/month rate. For grace periods, flat fees, and a PDF invoice, use the <a href="/late-payment-fee.html" style="color:var(--accent);">full late fee calculator</a>.</p>
+        <p class="mini-calc-sub">Quick estimate at 0.65%/month — under Kentucky's floating cap for contracts of $15,000 or less (Fed discount rate + 4 points, 8.25% in December 2026). For compounding, grace periods and a PDF invoice, use the <a href="/late-payment-fee.html" style="color:var(--accent);">full late fee calculator</a>.</p>
         <div class="mini-calc-row">
           <div class="mini-calc-field">
-            <label for="mcKYAmount">Invoice amount ($)</label>
-            <input type="number" id="mcKYAmount" value="1000" min="0" step="0.01">
+            <label for="lfAmount">Invoice amount ($)</label>
+            <input type="number" id="lfAmount" value="1000" min="0" step="0.01">
           </div>
           <div class="mini-calc-field">
-            <label for="mcKYDays">Days overdue</label>
-            <input type="number" id="mcKYDays" value="30" min="0" step="1">
+            <label for="lfDue">Invoice due date</label>
+            <input type="date" id="lfDue">
           </div>
           <div class="mini-calc-field">
-            <label for="mcKYRate">Monthly rate (%)</label>
-            <input type="number" id="mcKYRate" value="1.5" min="0" step="0.1">
+            <label for="lfAsOf">Calculate up to</label>
+            <input type="date" id="lfAsOf">
           </div>
         </div>
-        <div class="mini-calc-result" id="mcKYResult">Late fee: <strong>$0.00</strong> · Total owed: <strong>$0.00</strong></div>
+        <div class="mini-calc-row">
+          <div class="mini-calc-field">
+            <label for="lfDays">Days overdue</label>
+            <input type="number" id="lfDays" value="30" min="0" step="1">
+          </div>
+          <div class="mini-calc-field">
+            <label for="lfRate">Monthly rate (%)</label>
+            <input type="number" id="lfRate" value="0.65" min="0" step="0.01">
+          </div>
+          <div class="mini-calc-field">
+            <label for="lfFlat">Flat late fee ($, optional)</label>
+            <input type="number" id="lfFlat" value="0" min="0" step="1">
+          </div>
+        </div>
+        <div class="mini-calc-result" id="lfResult">Late fee: <strong>$6.50</strong> · Total owed: <strong>$1,006.50</strong></div>
+        <div class="lf-check" id="lfCheck">Contracts of $15,000 or less: the lower of 19%/yr or the Fed discount rate + 4 points (KRS 360.010), 8.25% at the December 2026 rate. No cap above $15,000, and corporations cannot plead usury (KRS 360.025).</div>
+        <div class="lf-line"><span id="lfLine">Late fee: 30 days past due, 0.65% per month on $1,000.00 = $6.50. Total now due: $1,006.50.</span><button type="button" id="lfCopy">Copy line</button></div>
       </div>
-      <script>
-      (function() {
-        function calc() {
-          var amt = parseFloat(document.getElementById('mcKYAmount').value) || 0;
-          var days = parseFloat(document.getElementById('mcKYDays').value) || 0;
-          var rate = parseFloat(document.getElementById('mcKYRate').value) || 0;
-          var dailyRate = (rate / 100) / 30;
-          var fee = amt * dailyRate * days;
-          var total = amt + fee;
-          document.getElementById('mcKYResult').innerHTML = 'Late fee: <strong>$' + fee.toFixed(2) + '</strong> · Total owed: <strong>$' + total.toFixed(2) + '</strong>';
-        }
-        ['mcKYAmount', 'mcKYDays', 'mcKYRate'].forEach(function(id) {
-          document.getElementById(id).addEventListener('input', calc);
-        });
-        calc();
-      })();
-      </script>
+      <script src="/state-rules.js" defer></script>
+      <script src="/late-fee-calc.js" defer></script>
 
       <h2>Kentucky's 8% Default Rate, and the $15,000 Line That Changes Everything</h2>
       <p>KRS 360.010 sets Kentucky's legal interest rate at <strong>8% per year</strong> when a contract doesn't specify its own rate. Parties can agree in writing to more, but how much depends on the size of the obligation. For a written contract or obligation with an original principal of <strong>$15,000 or less</strong>, the rate can't exceed the <em>lower</em> of 19% a year or 4 percentage points above the Federal Reserve's 90-day commercial paper discount rate. Because the discount rate has sat in the low-to-mid single digits for years, that cap usually lands far below 19% — often in the 8–9% range — which means the common 1.5% per month (18% a year) can be over the line on a typical freelance invoice. Above $15,000, any written rate is allowed.</p>
@@ -211,7 +221,7 @@
       <div style="border-top:1px solid #e5e5e2;">
         <details style="border-bottom:1px solid #e5e5e2;padding:1rem 0;">
           <summary style="font-weight:600;font-size:1rem;cursor:pointer;color:#1a1a1a;list-style:none;display:flex;justify-content:space-between;align-items:center;">Is there a free Kentucky late fee calculator? <span style="color:#2d5be3;font-size:1.2rem;">+</span></summary>
-          <p style="margin:0.75rem 0 0;font-size:0.95rem;line-height:1.75;color:#444;">Yes — use the quick calculator above for an instant estimate at the standard 1.5% monthly rate, or GetSoloTools' full late fee calculator for grace periods, flat fees, compounding, and a downloadable PDF.</p>
+          <p style="margin:0.75rem 0 0;font-size:0.95rem;line-height:1.75;color:#444;">Yes — use the quick calculator above for an instant estimate at 0.65% per month (under the cap for contracts of $15,000 or less), or GetSoloTools' full late fee calculator for grace periods, flat fees, compounding, and a downloadable PDF.</p>
         </details>
         <details style="border-bottom:1px solid #e5e5e2;padding:1rem 0;">
           <summary style="font-weight:600;font-size:1rem;cursor:pointer;color:#1a1a1a;list-style:none;display:flex;justify-content:space-between;align-items:center;">What late fee rate is enforceable in Kentucky? <span style="color:#2d5be3;font-size:1.2rem;">+</span></summary>

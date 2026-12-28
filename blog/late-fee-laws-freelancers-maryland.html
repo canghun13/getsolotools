@@ -59,6 +59,15 @@
     .mini-calc-field input { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.95rem; font-family: 'DM Sans', sans-serif; }
     .mini-calc-result { font-size: 1rem; padding-top: 12px; border-top: 1px solid var(--border); }
     @media (max-width: 500px) { .mini-calc-row { grid-template-columns: 1fr; } .compare-table { font-size: 0.8rem; } }
+    .mini-calc-field { min-width: 0; }
+    .mini-calc-field input { box-sizing: border-box; min-width: 0; background: #fff; }
+    .lf-check { margin-top: 12px; padding: 10px 14px; background: #edfaf3; border-radius: 6px; font-size: 0.86rem; line-height: 1.6; color: #333; }
+    .lf-check.lf-warn { background: #fffbeb; }
+    .lf-line { display: flex; gap: 12px; align-items: flex-start; margin-top: 12px; font-size: 0.86rem; line-height: 1.6; color: #444; }
+    .lf-line span { flex: 1; min-width: 0; }
+    .lf-line button { flex-shrink: 0; padding: 7px 12px; border: 1px solid var(--border); border-radius: 6px; background: #fff; color: #2d5be3; font: 600 0.8rem 'DM Sans', sans-serif; cursor: pointer; }
+    .lf-check a { color: #2d5be3; }
+    @media (max-width: 500px) { .mini-calc { padding: 20px 18px; } .mini-calc .mini-calc-row { grid-template-columns: 1fr 1fr; gap: 10px; } .mini-calc-row:nth-of-type(1) .mini-calc-field:first-child, .mini-calc-row:nth-of-type(2) .mini-calc-field:last-child { grid-column: 1 / -1; } .lf-line { flex-direction: column; } }
   </style>
 <script type="application/ld+json">
 {
@@ -68,7 +77,7 @@
   "description": "Free Maryland late fee calculator, plus what MD freelancers need to know about the 6% legal interest rate, the unusually short 3-year window to sue, and the $5,000 small claims limit.",
   "url": "https://getsolotools.com/blog/late-fee-laws-freelancers-maryland.html",
   "datePublished": "2026-07-18",
-  "dateModified": "2026-11-23",
+  "dateModified": "2026-12-28",
   "author": { "@type": "Organization", "name": "GetSoloTools", "url": "https://getsolotools.com" },
   "publisher": { "@type": "Organization", "name": "GetSoloTools", "url": "https://getsolotools.com" }
 }
@@ -81,17 +90,26 @@
     {
       "@type": "Question",
       "name": "Is there a free Maryland late fee calculator?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Yes — use the quick calculator above for an instant estimate at the standard 1.5% monthly rate, or GetSoloTools' full late fee calculator for grace periods, flat fees, compounding, and a downloadable PDF." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — use the quick calculator above for an instant estimate at the standard 1.5% monthly rate, or GetSoloTools' full late fee calculator for grace periods, flat fees, compounding, and a downloadable PDF."
+      }
     },
     {
       "@type": "Question",
       "name": "What late fee rate is enforceable in Maryland?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Maryland's constitutional legal rate is 6% per year (Md. Const. Art. III, § 57; Com. Law § 12-102), which applies when a contract doesn't specify its own rate. Freelancers can and typically do write a higher rate — commonly 1.5% per month (18% annually) — directly into their contract and invoices, since it's an agreed rate rather than the statutory fallback." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Maryland's constitutional legal rate is 6% per year (Md. Const. Art. III, § 57; Com. Law § 12-102), which applies when a contract doesn't specify its own rate. Freelancers can and typically do write a higher rate — commonly 1.5% per month (18% annually) — directly into their contract and invoices, since it's an agreed rate rather than the statutory fallback."
+      }
     },
     {
       "@type": "Question",
       "name": "How long do I have to sue over an unpaid invoice in Maryland?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Only 3 years for most contracts, written or oral (Md. Cts. & Jud. Proc. § 5-101) — one of the shortest general statutes of limitations in the country. Contracts executed under seal get 12 years instead (§ 5-102), but that formality is rare in freelance work, so don't let an unpaid Maryland invoice sit for years before acting." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only 3 years for most contracts, written or oral (Md. Cts. & Jud. Proc. § 5-101) — one of the shortest general statutes of limitations in the country. Contracts executed under seal get 12 years instead (§ 5-102), but that formality is rare in freelance work, so don't let an unpaid Maryland invoice sit for years before acting."
+      }
     }
   ]
 }
@@ -103,47 +121,48 @@
     <a href="/blog/index.html" class="back-link">← Back to Blog</a>
     <span class="article-tag">Getting Paid</span>
     <h1>Late Fee Laws for Freelancers in Maryland</h1>
-    <p class="article-meta">July 18, 2026 · Updated Nov 23, 2026 · 7 min read</p>
+    <p class="article-meta">July 18, 2026 · Updated Dec 28, 2026 · 7 min read</p>
 
     <div class="article-body">
       <p>Maryland freelancers face one of the shorter deadlines in the country to sue over an unpaid invoice — just 3 years, versus 5 or 6 years in most neighboring states. Here's what Maryland freelancers need to know about late fees, from the legal interest rate to collecting through the District Court.</p>
 
-      <div class="mini-calc" id="miniCalc">
+      <div class="mini-calc" id="miniCalc" data-state="MD">
         <h2>Maryland Late Fee Calculator</h2>
-        <p class="mini-calc-sub">Quick estimate at the standard 1.5%/month rate. For grace periods, flat fees, and a PDF invoice, use the <a href="/late-payment-fee.html" style="color:var(--accent);">full late fee calculator</a>.</p>
+        <p class="mini-calc-sub">Quick estimate at the standard 1.5%/month rate. For compounding, grace periods and a PDF invoice, use the <a href="/late-payment-fee.html" style="color:var(--accent);">full late fee calculator</a>.</p>
         <div class="mini-calc-row">
           <div class="mini-calc-field">
-            <label for="mcMDAmount">Invoice amount ($)</label>
-            <input type="number" id="mcMDAmount" value="1000" min="0" step="0.01">
+            <label for="lfAmount">Invoice amount ($)</label>
+            <input type="number" id="lfAmount" value="1000" min="0" step="0.01">
           </div>
           <div class="mini-calc-field">
-            <label for="mcMDDays">Days overdue</label>
-            <input type="number" id="mcMDDays" value="30" min="0" step="1">
+            <label for="lfDue">Invoice due date</label>
+            <input type="date" id="lfDue">
           </div>
           <div class="mini-calc-field">
-            <label for="mcMDRate">Monthly rate (%)</label>
-            <input type="number" id="mcMDRate" value="1.5" min="0" step="0.1">
+            <label for="lfAsOf">Calculate up to</label>
+            <input type="date" id="lfAsOf">
           </div>
         </div>
-        <div class="mini-calc-result" id="mcMDResult">Late fee: <strong>$0.00</strong> · Total owed: <strong>$0.00</strong></div>
+        <div class="mini-calc-row">
+          <div class="mini-calc-field">
+            <label for="lfDays">Days overdue</label>
+            <input type="number" id="lfDays" value="30" min="0" step="1">
+          </div>
+          <div class="mini-calc-field">
+            <label for="lfRate">Monthly rate (%)</label>
+            <input type="number" id="lfRate" value="1.5" min="0" step="0.01">
+          </div>
+          <div class="mini-calc-field">
+            <label for="lfFlat">Flat late fee ($, optional)</label>
+            <input type="number" id="lfFlat" value="0" min="0" step="1">
+          </div>
+        </div>
+        <div class="mini-calc-result" id="lfResult">Late fee: <strong>$15.00</strong> · Total owed: <strong>$1,015.00</strong></div>
+        <div class="lf-check" id="lfCheck">No commercial ceiling once written.</div>
+        <div class="lf-line"><span id="lfLine">Late fee: 30 days past due, 1.5% per month on $1,000.00 = $15.00. Total now due: $1,015.00.</span><button type="button" id="lfCopy">Copy line</button></div>
       </div>
-      <script>
-      (function() {
-        function calc() {
-          var amt = parseFloat(document.getElementById('mcMDAmount').value) || 0;
-          var days = parseFloat(document.getElementById('mcMDDays').value) || 0;
-          var rate = parseFloat(document.getElementById('mcMDRate').value) || 0;
-          var dailyRate = (rate / 100) / 30;
-          var fee = amt * dailyRate * days;
-          var total = amt + fee;
-          document.getElementById('mcMDResult').innerHTML = 'Late fee: <strong>$' + fee.toFixed(2) + '</strong> · Total owed: <strong>$' + total.toFixed(2) + '</strong>';
-        }
-        ['mcMDAmount', 'mcMDDays', 'mcMDRate'].forEach(function(id) {
-          document.getElementById(id).addEventListener('input', calc);
-        });
-        calc();
-      })();
-      </script>
+      <script src="/state-rules.js" defer></script>
+      <script src="/late-fee-calc.js" defer></script>
 
       <h2>Maryland's 6% Legal Rate — and a Short Clock to Collect</h2>
       <p>Maryland's constitution fixes the legal rate of interest at <strong>6% per year</strong> unless the General Assembly provides otherwise (Md. Const. Art. III, § 57; Com. Law § 12-102). That's the rate that applies by default when a contract doesn't specify its own — most Maryland freelancers instead write <strong>1.5% per month (18% annually)</strong> directly into their contract and invoices, which courts treat as the agreed rate rather than the statutory fallback, as long as it's disclosed in writing and reasonable.</p>

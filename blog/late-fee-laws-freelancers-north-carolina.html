@@ -52,6 +52,15 @@
     .mini-calc-field input { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.95rem; font-family: 'DM Sans', sans-serif; }
     .mini-calc-result { font-size: 1rem; padding-top: 12px; border-top: 1px solid var(--border); }
     @media (max-width: 500px) { .mini-calc-row { grid-template-columns: 1fr; } }
+    .mini-calc-field { min-width: 0; }
+    .mini-calc-field input { box-sizing: border-box; min-width: 0; background: #fff; }
+    .lf-check { margin-top: 12px; padding: 10px 14px; background: #edfaf3; border-radius: 6px; font-size: 0.86rem; line-height: 1.6; color: #333; }
+    .lf-check.lf-warn { background: #fffbeb; }
+    .lf-line { display: flex; gap: 12px; align-items: flex-start; margin-top: 12px; font-size: 0.86rem; line-height: 1.6; color: #444; }
+    .lf-line span { flex: 1; min-width: 0; }
+    .lf-line button { flex-shrink: 0; padding: 7px 12px; border: 1px solid var(--border); border-radius: 6px; background: #fff; color: #2d5be3; font: 600 0.8rem 'DM Sans', sans-serif; cursor: pointer; }
+    .lf-check a { color: #2d5be3; }
+    @media (max-width: 500px) { .mini-calc { padding: 20px 18px; } .mini-calc .mini-calc-row { grid-template-columns: 1fr 1fr; gap: 10px; } .mini-calc-row:nth-of-type(1) .mini-calc-field:first-child, .mini-calc-row:nth-of-type(2) .mini-calc-field:last-child { grid-column: 1 / -1; } .lf-line { flex-direction: column; } }
   </style>
 <script type="application/ld+json">
 {
@@ -61,7 +70,7 @@
   "description": "Free North Carolina late fee calculator, plus what NC freelancers need to know about the 8% legal interest rate, the short 3-year window to sue, and the $10,000 small claims limit.",
   "url": "https://getsolotools.com/blog/late-fee-laws-freelancers-north-carolina.html",
   "datePublished": "2026-07-16",
-  "dateModified": "2026-12-01",
+  "dateModified": "2026-12-28",
   "author": {
     "@type": "Organization",
     "name": "GetSoloTools",
@@ -129,47 +138,48 @@
     <a href="/blog/index.html" class="back-link">← Back to Blog</a>
     <span class="article-tag">Getting Paid</span>
     <h1>Late Fee Laws for Freelancers in North Carolina</h1>
-    <p class="article-meta">July 16, 2026 · Updated Dec 1, 2026 · 7 min read</p>
+    <p class="article-meta">July 16, 2026 · Updated Dec 28, 2026 · 7 min read</p>
 
     <div class="article-body">
       <p>North Carolina sets its default interest rate at 8% annually and gives freelancers a $10,000 small claims court — one of the more generous limits in the country. The tradeoff is a short statute of limitations: written contract claims must be filed within three years, well below the 4-6 year window many other states allow. Here's what North Carolina freelancers need to know about charging and collecting late fees.</p>
 
-      <div class="mini-calc" id="miniCalc">
+      <div class="mini-calc" id="miniCalc" data-state="NC">
         <h2>North Carolina Late Fee Calculator</h2>
-        <p class="mini-calc-sub">Quick estimate at the standard 1.5%/month rate. For grace periods, flat fees, and a PDF invoice, use the <a href="/late-payment-fee.html" style="color:var(--accent);">full late fee calculator</a>.</p>
+        <p class="mini-calc-sub">Quick estimate at the standard 1.5%/month rate. For compounding, grace periods and a PDF invoice, use the <a href="/late-payment-fee.html" style="color:var(--accent);">full late fee calculator</a>.</p>
         <div class="mini-calc-row">
           <div class="mini-calc-field">
-            <label for="mcNCAmount">Invoice amount ($)</label>
-            <input type="number" id="mcNCAmount" value="1000" min="0" step="0.01">
+            <label for="lfAmount">Invoice amount ($)</label>
+            <input type="number" id="lfAmount" value="1000" min="0" step="0.01">
           </div>
           <div class="mini-calc-field">
-            <label for="mcNCDays">Days overdue</label>
-            <input type="number" id="mcNCDays" value="30" min="0" step="1">
+            <label for="lfDue">Invoice due date</label>
+            <input type="date" id="lfDue">
           </div>
           <div class="mini-calc-field">
-            <label for="mcNCRate">Monthly rate (%)</label>
-            <input type="number" id="mcNCRate" value="1.5" min="0" step="0.1">
+            <label for="lfAsOf">Calculate up to</label>
+            <input type="date" id="lfAsOf">
           </div>
         </div>
-        <div class="mini-calc-result" id="mcNCResult">Late fee: <strong>$0.00</strong> · Total owed: <strong>$0.00</strong></div>
+        <div class="mini-calc-row">
+          <div class="mini-calc-field">
+            <label for="lfDays">Days overdue</label>
+            <input type="number" id="lfDays" value="30" min="0" step="1">
+          </div>
+          <div class="mini-calc-field">
+            <label for="lfRate">Monthly rate (%)</label>
+            <input type="number" id="lfRate" value="1.5" min="0" step="0.01">
+          </div>
+          <div class="mini-calc-field">
+            <label for="lfFlat">Flat late fee ($, optional)</label>
+            <input type="number" id="lfFlat" value="0" min="0" step="1">
+          </div>
+        </div>
+        <div class="mini-calc-result" id="lfResult">Late fee: <strong>$15.00</strong> · Total owed: <strong>$1,015.00</strong></div>
+        <div class="lf-check" id="lfCheck">No commercial ceiling once written.</div>
+        <div class="lf-line"><span id="lfLine">Late fee: 30 days past due, 1.5% per month on $1,000.00 = $15.00. Total now due: $1,015.00.</span><button type="button" id="lfCopy">Copy line</button></div>
       </div>
-      <script>
-      (function() {
-        function calc() {
-          var amt = parseFloat(document.getElementById('mcNCAmount').value) || 0;
-          var days = parseFloat(document.getElementById('mcNCDays').value) || 0;
-          var rate = parseFloat(document.getElementById('mcNCRate').value) || 0;
-          var dailyRate = (rate / 100) / 30;
-          var fee = amt * dailyRate * days;
-          var total = amt + fee;
-          document.getElementById('mcNCResult').innerHTML = 'Late fee: <strong>$' + fee.toFixed(2) + '</strong> · Total owed: <strong>$' + total.toFixed(2) + '</strong>';
-        }
-        ['mcNCAmount', 'mcNCDays', 'mcNCRate'].forEach(function(id) {
-          document.getElementById(id).addEventListener('input', calc);
-        });
-        calc();
-      })();
-      </script>
+      <script src="/state-rules.js" defer></script>
+      <script src="/late-fee-calc.js" defer></script>
 
       <h2>North Carolina's 8% Legal Interest Rate</h2>
 <p>Under N.C. Gen. Stat. § 24-1 and § 24-5, the <strong>legal interest rate is 8% per year</strong> — this is both the rate that applies when a contract doesn't specify one, and the default post-judgment rate. Parties can agree to a different rate in writing, and most freelancers billing businesses use 1.5% per month (18% annually), stated in the contract and on the invoice before work begins. One limit to know: North Carolina caps interest on <em>loans</em> of $25,000 or less at 16% a year (N.C.G.S. § 24-1.1(a)(1)), while larger loans can carry any agreed rate. An ordinary service invoice isn't a loan, but if you turn an overdue balance under $25,000 into a written payment plan or note, keep that rate at 16% or less.</p>

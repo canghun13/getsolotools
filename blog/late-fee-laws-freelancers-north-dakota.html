@@ -63,6 +63,15 @@
     .mini-calc-field input { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.95rem; font-family: 'DM Sans', sans-serif; }
     .mini-calc-result { font-size: 1rem; padding-top: 12px; border-top: 1px solid var(--border); }
     @media (max-width: 500px) { .mini-calc-row { grid-template-columns: 1fr; } .compare-table { font-size: 0.8rem; } }
+    .mini-calc-field { min-width: 0; }
+    .mini-calc-field input { box-sizing: border-box; min-width: 0; background: #fff; }
+    .lf-check { margin-top: 12px; padding: 10px 14px; background: #edfaf3; border-radius: 6px; font-size: 0.86rem; line-height: 1.6; color: #333; }
+    .lf-check.lf-warn { background: #fffbeb; }
+    .lf-line { display: flex; gap: 12px; align-items: flex-start; margin-top: 12px; font-size: 0.86rem; line-height: 1.6; color: #444; }
+    .lf-line span { flex: 1; min-width: 0; }
+    .lf-line button { flex-shrink: 0; padding: 7px 12px; border: 1px solid var(--border); border-radius: 6px; background: #fff; color: #2d5be3; font: 600 0.8rem 'DM Sans', sans-serif; cursor: pointer; }
+    .lf-check a { color: #2d5be3; }
+    @media (max-width: 500px) { .mini-calc { padding: 20px 18px; } .mini-calc .mini-calc-row { grid-template-columns: 1fr 1fr; gap: 10px; } .mini-calc-row:nth-of-type(1) .mini-calc-field:first-child, .mini-calc-row:nth-of-type(2) .mini-calc-field:last-child { grid-column: 1 / -1; } .lf-line { flex-direction: column; } }
   </style>
 <script type="application/ld+json">
 {
@@ -72,7 +81,7 @@
   "description": "North Dakota applies 6% when no rate is agreed, caps interest at the six-month Treasury average plus 5.5 points (9.500% for December 2026) except for corporations, LLCs, partnerships and loans over $35,000, requires late penalties to be agreed in signed documents, and hears small claims to $15,000.",
   "url": "https://getsolotools.com/blog/late-fee-laws-freelancers-north-dakota.html",
   "datePublished": "2026-11-23",
-  "dateModified": "2026-12-08",
+  "dateModified": "2026-12-28",
   "author": {
     "@type": "Organization",
     "name": "GetSoloTools",
@@ -132,45 +141,48 @@
     <a href="/blog/index.html" class="back-link">← Back to Blog</a>
     <span class="article-tag">Getting Paid</span>
     <h1>Late Fee Laws for Freelancers &amp; Small Businesses in North Dakota</h1>
-    <p class="article-meta">November 23, 2026 · Updated Dec 8, 2026 · 7 min read</p>
+    <p class="article-meta">November 23, 2026 · Updated Dec 28, 2026 · 7 min read</p>
 
     <div class="article-body">
       <p>North Dakota looks restrictive at first — a 6% default and a usury ceiling that tracks Treasury bills — but most freelance clients are outside the ceiling entirely, because it doesn't apply to corporations, LLCs or partnerships. North Dakota also has an unusual rule that rewards you if a client drags a small claims case into district court. Here's what North Dakota freelancers need to know.</p>
 
-      <div class="mini-calc" id="miniCalc">
+      <div class="mini-calc" id="miniCalc" data-state="ND">
         <h2>North Dakota Late Fee Calculator</h2>
-        <p class="mini-calc-sub">Quick estimate at 0.75%/month (9% a year) — under North Dakota's usury ceiling for clients who aren't exempt. For grace periods, flat fees, and a PDF invoice, use the <a href="/late-payment-fee.html">full late fee calculator</a>.</p>
+        <p class="mini-calc-sub">Quick estimate at 0.75%/month (9% a year) — under North Dakota's usury ceiling for clients who aren't exempt. For compounding, grace periods and a PDF invoice, use the <a href="/late-payment-fee.html" style="color:var(--accent);">full late fee calculator</a>.</p>
         <div class="mini-calc-row">
           <div class="mini-calc-field">
-            <label for="mcNDAmount">Invoice amount ($)</label>
-            <input type="number" id="mcNDAmount" value="1000" min="0" step="0.01">
+            <label for="lfAmount">Invoice amount ($)</label>
+            <input type="number" id="lfAmount" value="1000" min="0" step="0.01">
           </div>
           <div class="mini-calc-field">
-            <label for="mcNDDays">Days overdue</label>
-            <input type="number" id="mcNDDays" value="30" min="0" step="1">
+            <label for="lfDue">Invoice due date</label>
+            <input type="date" id="lfDue">
           </div>
           <div class="mini-calc-field">
-            <label for="mcNDRate">Monthly rate (%)</label>
-            <input type="number" id="mcNDRate" value="0.75" min="0" step="0.05">
+            <label for="lfAsOf">Calculate up to</label>
+            <input type="date" id="lfAsOf">
           </div>
         </div>
-        <div class="mini-calc-result" id="mcNDResult">Late fee: <strong>$0.00</strong> · Total owed: <strong>$0.00</strong></div>
+        <div class="mini-calc-row">
+          <div class="mini-calc-field">
+            <label for="lfDays">Days overdue</label>
+            <input type="number" id="lfDays" value="30" min="0" step="1">
+          </div>
+          <div class="mini-calc-field">
+            <label for="lfRate">Monthly rate (%)</label>
+            <input type="number" id="lfRate" value="0.75" min="0" step="0.01">
+          </div>
+          <div class="mini-calc-field">
+            <label for="lfFlat">Flat late fee ($, optional)</label>
+            <input type="number" id="lfFlat" value="0" min="0" step="1">
+          </div>
+        </div>
+        <div class="mini-calc-result" id="lfResult">Late fee: <strong>$7.50</strong> · Total owed: <strong>$1,007.50</strong></div>
+        <div class="lf-check" id="lfCheck">T-bill + 5.5 (9.500% Dec 2026, NDCC 47-14-09); corporations, LLCs and partnerships are exempt.</div>
+        <div class="lf-line"><span id="lfLine">Late fee: 30 days past due, 0.75% per month on $1,000.00 = $7.50. Total now due: $1,007.50.</span><button type="button" id="lfCopy">Copy line</button></div>
       </div>
-      <script>
-      (function() {
-        function calc() {
-          var amt = parseFloat(document.getElementById('mcNDAmount').value) || 0;
-          var days = parseFloat(document.getElementById('mcNDDays').value) || 0;
-          var rate = parseFloat(document.getElementById('mcNDRate').value) || 0;
-          var fee = amt * ((rate / 100) / 30) * days;
-          document.getElementById('mcNDResult').innerHTML = 'Late fee: <strong>$' + fee.toFixed(2) + '</strong> · Total owed: <strong>$' + (amt + fee).toFixed(2) + '</strong>';
-        }
-        ['mcNDAmount', 'mcNDDays', 'mcNDRate'].forEach(function(id) {
-          document.getElementById(id).addEventListener('input', calc);
-        });
-        calc();
-      })();
-      </script>
+      <script src="/state-rules.js" defer></script>
+      <script src="/late-fee-calc.js" defer></script>
 
       <h2>The 6% Default — and Late Penalties Must Be Agreed</h2>
       <p>Under <strong>NDCC § 47-14-05</strong>, interest on any legal debt is <strong>6% a year</strong> unless the parties agree in writing to a different rate, and a contract bears the same rate after maturity as before. The same section adds a rule worth noting: a <strong>late payment penalty may be imposed only if</strong> the amount or the method of calculating it was agreed in documents the debtor signed. A late fee that appears only on your invoice won't hold up.</p>

@@ -59,6 +59,16 @@
     .mini-calc-field input { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.95rem; font-family: 'DM Sans', sans-serif; }
     .mini-calc-result { font-size: 1rem; padding-top: 12px; border-top: 1px solid var(--border); }
     @media (max-width: 500px) { .mini-calc-row { grid-template-columns: 1fr; } .compare-table { font-size: 0.8rem; } }
+  
+    .mini-calc-field { min-width: 0; }
+    .mini-calc-field input { box-sizing: border-box; min-width: 0; background: #fff; }
+    .lf-check { margin-top: 12px; padding: 10px 14px; background: #edfaf3; border-radius: 6px; font-size: 0.86rem; line-height: 1.6; color: #333; }
+    .lf-check.lf-warn { background: #fffbeb; }
+    .lf-line { display: flex; gap: 12px; align-items: flex-start; margin-top: 12px; font-size: 0.86rem; line-height: 1.6; color: #444; }
+    .lf-line span { flex: 1; min-width: 0; }
+    .lf-line button { flex-shrink: 0; padding: 7px 12px; border: 1px solid var(--border); border-radius: 6px; background: #fff; color: #2d5be3; font: 600 0.8rem 'DM Sans', sans-serif; cursor: pointer; }
+    .lf-check a { color: #2d5be3; }
+    @media (max-width: 500px) { .mini-calc { padding: 20px 18px; } .mini-calc .mini-calc-row { grid-template-columns: 1fr 1fr; gap: 10px; } .mini-calc-row:nth-of-type(1) .mini-calc-field:first-child, .mini-calc-row:nth-of-type(2) .mini-calc-field:last-child { grid-column: 1 / -1; } .lf-line { flex-direction: column; } }
   </style>
 <script type="application/ld+json">
 {
@@ -68,7 +78,7 @@
   "description": "Free West Virginia late fee calculator, plus what WV freelancers need to know about the 6% default rate, the new $20,000 small claims limit, and a 10-year window to sue on written contracts.",
   "url": "https://getsolotools.com/blog/late-fee-laws-freelancers-west-virginia.html",
   "datePublished": "2026-07-27",
-  "dateModified": "2026-11-23",
+  "dateModified": "2026-12-28",
   "author": { "@type": "Organization", "name": "GetSoloTools", "url": "https://getsolotools.com" },
   "publisher": { "@type": "Organization", "name": "GetSoloTools", "url": "https://getsolotools.com" }
 }
@@ -81,17 +91,26 @@
     {
       "@type": "Question",
       "name": "Is there a free West Virginia late fee calculator?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Yes — use the quick calculator above for an instant estimate at the standard 1.5% monthly rate, or GetSoloTools' full late fee calculator for grace periods, flat fees, compounding, and a downloadable PDF." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — use the quick calculator above for an instant estimate at the standard 1.5% monthly rate, or GetSoloTools' full late fee calculator for grace periods, flat fees, compounding, and a downloadable PDF."
+      }
     },
     {
       "@type": "Question",
       "name": "What late fee rate is enforceable in West Virginia?",
-      "acceptedAnswer": { "@type": "Answer", "text": "West Virginia's legal rate is 6% per year if a contract is silent, and W. Va. Code §47-6-5 caps written agreements at 8% per year for most loans. However, §47-6-11 exempts installment sales and loans for business purposes from this usury ceiling — and a freelance invoice to a business client is generally a business-purpose transaction. Put your rate in writing and frame it as a business-to-business invoice term to rely on this exemption; a freelancer billing an individual consumer client should be more cautious about exceeding 8%." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "West Virginia's legal rate is 6% per year if a contract is silent, and W. Va. Code §47-6-5 caps written agreements at 8% per year for most loans. However, §47-6-11 exempts installment sales and loans for business purposes from this usury ceiling — and a freelance invoice to a business client is generally a business-purpose transaction. Put your rate in writing and frame it as a business-to-business invoice term to rely on this exemption; a freelancer billing an individual consumer client should be more cautious about exceeding 8%."
+      }
     },
     {
       "@type": "Question",
       "name": "How does West Virginia's small claims limit compare to nearby states?",
-      "acceptedAnswer": { "@type": "Answer", "text": "West Virginia's Magistrate Court limit jumped from $10,000 to $20,000 in July 2025 under HB 2761 — many older articles online still cite the outdated $10,000 figure. That puts West Virginia well above Ohio ($6,000), Virginia and Maryland ($5,000 each), and dramatically above Kentucky's unusually low $2,500 ceiling next door." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "West Virginia's Magistrate Court limit jumped from $10,000 to $20,000 in July 2025 under HB 2761 — many older articles online still cite the outdated $10,000 figure. That puts West Virginia well above Ohio ($6,000), Virginia and Maryland ($5,000 each), and dramatically above Kentucky's unusually low $2,500 ceiling next door."
+      }
     }
   ]
 }
@@ -103,47 +122,48 @@
     <a href="/blog/index.html" class="back-link">← Back to Blog</a>
     <span class="article-tag">Getting Paid</span>
     <h1>Late Fee Laws for Freelancers in West Virginia</h1>
-    <p class="article-meta">July 27, 2026 · Updated Nov 23, 2026 · 7 min read</p>
+    <p class="article-meta">July 27, 2026 · Updated Dec 28, 2026 · 7 min read</p>
 
     <div class="article-body">
       <p>West Virginia freelancers get an unusual break: a business-purpose exemption that likely frees most B2B invoices from the state's otherwise-low 6%/8% interest ceiling, plus a small claims limit that just doubled to $20,000. Here's what to know before you set a late fee clause.</p>
 
-      <div class="mini-calc" id="miniCalc">
+      <div class="mini-calc" id="miniCalc" data-state="WV">
         <h2>West Virginia Late Fee Calculator</h2>
-        <p class="mini-calc-sub">Quick estimate at the standard 1.5%/month rate. For grace periods, flat fees, and a PDF invoice, use the <a href="/late-payment-fee.html" style="color:var(--accent);">full late fee calculator</a>.</p>
+        <p class="mini-calc-sub">Quick estimate at the standard 1.5%/month rate. For compounding, grace periods and a PDF invoice, use the <a href="/late-payment-fee.html" style="color:var(--accent);">full late fee calculator</a>.</p>
         <div class="mini-calc-row">
           <div class="mini-calc-field">
-            <label for="mcWVAmount">Invoice amount ($)</label>
-            <input type="number" id="mcWVAmount" value="1000" min="0" step="0.01">
+            <label for="lfAmount">Invoice amount ($)</label>
+            <input type="number" id="lfAmount" value="1000" min="0" step="0.01">
           </div>
           <div class="mini-calc-field">
-            <label for="mcWVDays">Days overdue</label>
-            <input type="number" id="mcWVDays" value="30" min="0" step="1">
+            <label for="lfDue">Invoice due date</label>
+            <input type="date" id="lfDue">
           </div>
           <div class="mini-calc-field">
-            <label for="mcWVRate">Monthly rate (%)</label>
-            <input type="number" id="mcWVRate" value="1.5" min="0" step="0.1">
+            <label for="lfAsOf">Calculate up to</label>
+            <input type="date" id="lfAsOf">
           </div>
         </div>
-        <div class="mini-calc-result" id="mcWVResult">Late fee: <strong>$0.00</strong> · Total owed: <strong>$0.00</strong></div>
+        <div class="mini-calc-row">
+          <div class="mini-calc-field">
+            <label for="lfDays">Days overdue</label>
+            <input type="number" id="lfDays" value="30" min="0" step="1">
+          </div>
+          <div class="mini-calc-field">
+            <label for="lfRate">Monthly rate (%)</label>
+            <input type="number" id="lfRate" value="1.5" min="0" step="0.01">
+          </div>
+          <div class="mini-calc-field">
+            <label for="lfFlat">Flat late fee ($, optional)</label>
+            <input type="number" id="lfFlat" value="0" min="0" step="1">
+          </div>
+        </div>
+        <div class="mini-calc-result" id="lfResult">Late fee: <strong>$15.00</strong> · Total owed: <strong>$1,015.00</strong></div>
+        <div class="lf-check" id="lfCheck">W. Va. Code §47-6-11 exempts business-purpose transactions from the 8%/yr headline cap.</div>
+        <div class="lf-line"><span id="lfLine">Late fee: 30 days past due, 1.5% per month on $1,000.00 = $15.00. Total now due: $1,015.00.</span><button type="button" id="lfCopy">Copy line</button></div>
       </div>
-      <script>
-      (function() {
-        function calc() {
-          var amt = parseFloat(document.getElementById('mcWVAmount').value) || 0;
-          var days = parseFloat(document.getElementById('mcWVDays').value) || 0;
-          var rate = parseFloat(document.getElementById('mcWVRate').value) || 0;
-          var dailyRate = (rate / 100) / 30;
-          var fee = amt * dailyRate * days;
-          var total = amt + fee;
-          document.getElementById('mcWVResult').innerHTML = 'Late fee: <strong>$' + fee.toFixed(2) + '</strong> · Total owed: <strong>$' + total.toFixed(2) + '</strong>';
-        }
-        ['mcWVAmount', 'mcWVDays', 'mcWVRate'].forEach(function(id) {
-          document.getElementById(id).addEventListener('input', calc);
-        });
-        calc();
-      })();
-      </script>
+      <script src="/state-rules.js" defer></script>
+      <script src="/late-fee-calc.js" defer></script>
 
       <h2>The Problem: WV's Usury Cap Looks Low — Until You Read the Exemption</h2>
       <p>Under W. Va. Code §47-6-5, the legal rate of interest is <strong>6% per year</strong> when a contract doesn't specify a rate, and written agreements are generally capped at <strong>8% per year</strong> — well below the 18% (1.5%/month) that most freelancers standardize on nationally. Taken at face value, that would make West Virginia one of the more restrictive states in this series. But §47-6-11 carves out <strong>installment sales and loans made for business purposes</strong> from the usury limits entirely. A freelance invoice billed to a business client for services rendered is, in substance, a business-purpose extension of credit — which means the 6%/8% ceiling likely doesn't apply to it at all, similar to the "no cap once documented" pattern seen in Oklahoma and several other states in this series.</p>
@@ -157,7 +177,7 @@
       <div class="table-scroll"><table class="compare-table">
         <tr><th>State</th><th>Default/written rate</th><th>Small claims limit</th><th>Written-contract SOL</th></tr>
         <tr class="this-state"><td>West Virginia</td><td>6%/8%, no cap if business-purpose</td><td>$20,000</td><td>10 years</td></tr>
-        <tr><td>Ohio</td><td>7%/year statutory (2026); 8% written cap with exemptions</td><td>$6,000</td><td>6 years</td></tr>
+        <tr><td>Ohio</td><td>7%/year statutory (2026–27); 8% written cap with exemptions</td><td>$6,000</td><td>6 years</td></tr>
         <tr><td>Virginia</td><td>6%/year, auto-accrues on open accounts after 60 days</td><td>$5,000</td><td>5 years</td></tr>
         <tr><td>Maryland</td><td>6%/year constitutional rate</td><td>$5,000</td><td>3 years (shortest in the region)</td></tr>
         <tr><td>Kentucky</td><td>8%; ≤$15,000 capped at lower of 19% or discount + 4</td><td>$2,500 (tied for lowest)</td><td>10–15 years</td></tr>

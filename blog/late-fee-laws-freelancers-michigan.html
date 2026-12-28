@@ -44,6 +44,23 @@
     .footer-links a:hover { color: var(--ink); }
     .footer-links .footer-blog { color: var(--blog); font-weight: 600; }
     .footer-copy { font-size: 0.78rem; color: #aaa; }
+    .mini-calc { background: #fff; border: 1px solid var(--border); border-left: 4px solid var(--blog, #2d5be3); border-radius: 8px; padding: 24px 28px; margin: 28px 0 40px; }
+    .mini-calc h2 { font-family: 'DM Serif Display', serif; font-size: 1.3rem; margin: 0 0 8px; }
+    .mini-calc-sub { font-size: 0.9rem; color: #666; margin-bottom: 16px; }
+    .mini-calc-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+    .mini-calc-field label { display: block; font-size: 0.78rem; color: var(--muted, #666); margin-bottom: 4px; font-weight: 600; }
+    .mini-calc-field input { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.95rem; font-family: 'DM Sans', sans-serif; }
+    .mini-calc-result { font-size: 1rem; padding-top: 12px; border-top: 1px solid var(--border); }
+    @media (max-width: 500px) { .mini-calc-row { grid-template-columns: 1fr; } }
+    .mini-calc-field { min-width: 0; }
+    .mini-calc-field input { box-sizing: border-box; min-width: 0; background: #fff; }
+    .lf-check { margin-top: 12px; padding: 10px 14px; background: #edfaf3; border-radius: 6px; font-size: 0.86rem; line-height: 1.6; color: #333; }
+    .lf-check.lf-warn { background: #fffbeb; }
+    .lf-line { display: flex; gap: 12px; align-items: flex-start; margin-top: 12px; font-size: 0.86rem; line-height: 1.6; color: #444; }
+    .lf-line span { flex: 1; min-width: 0; }
+    .lf-line button { flex-shrink: 0; padding: 7px 12px; border: 1px solid var(--border); border-radius: 6px; background: #fff; color: #2d5be3; font: 600 0.8rem 'DM Sans', sans-serif; cursor: pointer; }
+    .lf-check a { color: #2d5be3; }
+    @media (max-width: 500px) { .mini-calc { padding: 20px 18px; } .mini-calc .mini-calc-row { grid-template-columns: 1fr 1fr; gap: 10px; } .mini-calc-row:nth-of-type(1) .mini-calc-field:first-child, .mini-calc-row:nth-of-type(2) .mini-calc-field:last-child { grid-column: 1 / -1; } .lf-line { flex-direction: column; } }
   </style>
 <script type="application/ld+json">
 {
@@ -53,7 +70,7 @@
   "description": "Michigan has a 5% annual legal interest rate, but freelancers can charge more with a written contract. Here's what Michigan freelancers need to know about late fees, small claims court, and collecting overdue invoices.",
   "url": "https://getsolotools.com/blog/late-fee-laws-freelancers-michigan.html",
   "datePublished": "2026-06-01",
-  "dateModified": "2026-10-26",
+  "dateModified": "2026-12-28",
   "author": {
     "@type": "Organization",
     "name": "GetSoloTools",
@@ -74,12 +91,18 @@
     {
       "@type": "Question",
       "name": "What is Michigan's legal interest rate for unpaid invoices?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Michigan's default legal interest rate is 5% per year — one of the lower defaults in the country — which applies only when a contract doesn't specify its own rate. Freelancers should write a higher rate, typically 1.5% per month (18% annually), directly into their contract and invoices, since courts enforce that agreed rate instead." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Michigan's default legal interest rate is 5% per year — one of the lower defaults in the country — which applies only when a contract doesn't specify its own rate. Freelancers should write a higher rate, typically 1.5% per month (18% annually), directly into their contract and invoices, since courts enforce that agreed rate instead."
+      }
     },
     {
       "@type": "Question",
       "name": "How does Michigan's small claims limit compare to nearby states?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Michigan's Small Claims Court caps disputes at $7,000, higher than neighboring Ohio's $6,000 but below Indiana's statewide $10,000 limit. For amounts above $7,000, Michigan District Court still offers an accessible process for smaller disputes before Circuit Court becomes necessary above $25,000." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Michigan's Small Claims Court caps disputes at $7,000, higher than neighboring Ohio's $6,000 but below Indiana's statewide $10,000 limit. For amounts above $7,000, Michigan District Court still offers an accessible process for smaller disputes before Circuit Court becomes necessary above $25,000."
+      }
     }
   ]
 }
@@ -91,10 +114,48 @@
     <a href="/blog/index.html" class="back-link">← Back to Blog</a>
     <span class="article-tag">Getting Paid</span>
     <h1>Late Fee Laws for Freelancers in Michigan</h1>
-    <p class="article-meta">June 1, 2026 · Updated Oct 26, 2026 · 6 min read</p>
+    <p class="article-meta">June 1, 2026 · Updated Dec 28, 2026 · 6 min read</p>
 
     <div class="article-body">
       <p>Michigan's legal interest rate is one of the lower defaults in the country, which makes it especially important for freelancers to specify their own rate in writing. Without a written late fee clause, you're leaving money on the table — and giving slow-paying clients very little incentive to pay on time. Here's what Michigan freelancers need to know.</p>
+
+      <div class="mini-calc" id="miniCalc" data-state="MI">
+        <h2>Michigan Late Fee Calculator</h2>
+        <p class="mini-calc-sub">Works out interest at 1.5% a month, the common written rate for business clients in Michigan. For compounding, grace periods and a PDF invoice, use the <a href="/late-payment-fee.html" style="color:var(--accent);">full late fee calculator</a>.</p>
+        <div class="mini-calc-row">
+          <div class="mini-calc-field">
+            <label for="lfAmount">Invoice amount ($)</label>
+            <input type="number" id="lfAmount" value="1000" min="0" step="0.01">
+          </div>
+          <div class="mini-calc-field">
+            <label for="lfDue">Invoice due date</label>
+            <input type="date" id="lfDue">
+          </div>
+          <div class="mini-calc-field">
+            <label for="lfAsOf">Calculate up to</label>
+            <input type="date" id="lfAsOf">
+          </div>
+        </div>
+        <div class="mini-calc-row">
+          <div class="mini-calc-field">
+            <label for="lfDays">Days overdue</label>
+            <input type="number" id="lfDays" value="30" min="0" step="1">
+          </div>
+          <div class="mini-calc-field">
+            <label for="lfRate">Monthly rate (%)</label>
+            <input type="number" id="lfRate" value="1.5" min="0" step="0.01">
+          </div>
+          <div class="mini-calc-field">
+            <label for="lfFlat">Flat late fee ($, optional)</label>
+            <input type="number" id="lfFlat" value="0" min="0" step="1">
+          </div>
+        </div>
+        <div class="mini-calc-result" id="lfResult">Late fee: <strong>$15.00</strong> · Total owed: <strong>$1,015.00</strong></div>
+        <div class="lf-check" id="lfCheck">25%/yr criminal usury line (MCL 438.41); the 7% written cap in MCL 438.31 is for loans.</div>
+        <div class="lf-line"><span id="lfLine">Late fee: 30 days past due, 1.5% per month on $1,000.00 = $15.00. Total now due: $1,015.00.</span><button type="button" id="lfCopy">Copy line</button></div>
+      </div>
+      <script src="/state-rules.js" defer></script>
+      <script src="/late-fee-calc.js" defer></script>
 
       <h2>Michigan's Legal Interest Rate</h2>
       <p>Michigan's legal interest rate is set at <strong>5% per year</strong> (MCL 438.31) when no other rate is agreed to in writing. That's less than 0.42% per month — low enough that a client who pays 60 days late on a $5,000 invoice would owe you about $42 in interest at the statutory default rate.</p>

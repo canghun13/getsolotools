@@ -55,6 +55,15 @@
     .mini-calc-field input { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.95rem; font-family: 'DM Sans', sans-serif; }
     .mini-calc-result { font-size: 1rem; padding-top: 12px; border-top: 1px solid var(--border); }
     @media (max-width: 500px) { .mini-calc-row { grid-template-columns: 1fr; } }
+    .mini-calc-field { min-width: 0; }
+    .mini-calc-field input { box-sizing: border-box; min-width: 0; background: #fff; }
+    .lf-check { margin-top: 12px; padding: 10px 14px; background: #edfaf3; border-radius: 6px; font-size: 0.86rem; line-height: 1.6; color: #333; }
+    .lf-check.lf-warn { background: #fffbeb; }
+    .lf-line { display: flex; gap: 12px; align-items: flex-start; margin-top: 12px; font-size: 0.86rem; line-height: 1.6; color: #444; }
+    .lf-line span { flex: 1; min-width: 0; }
+    .lf-line button { flex-shrink: 0; padding: 7px 12px; border: 1px solid var(--border); border-radius: 6px; background: #fff; color: #2d5be3; font: 600 0.8rem 'DM Sans', sans-serif; cursor: pointer; }
+    .lf-check a { color: #2d5be3; }
+    @media (max-width: 500px) { .mini-calc { padding: 20px 18px; } .mini-calc .mini-calc-row { grid-template-columns: 1fr 1fr; gap: 10px; } .mini-calc-row:nth-of-type(1) .mini-calc-field:first-child, .mini-calc-row:nth-of-type(2) .mini-calc-field:last-child { grid-column: 1 / -1; } .lf-line { flex-direction: column; } }
   </style>
 
 <script type="application/ld+json">
@@ -65,7 +74,7 @@
   "description": "Free Florida late fee calculator, plus the rules Florida freelancers need: the 18% usury line (Fla. Stat. § 687.03), whether a 5% or $25 late charge can be added, and where to sue.",
   "url": "https://getsolotools.com/blog/late-fee-laws-freelancers-florida.html",
   "datePublished": "2026-05-19",
-  "dateModified": "2026-11-02",
+  "dateModified": "2026-12-28",
   "author": {
     "@type": "Organization",
     "name": "GetSoloTools",
@@ -133,47 +142,48 @@
     <a href="/blog/index.html" class="back-link">← Back to Blog</a>
     <span class="article-tag">Getting Paid</span>
     <h1>Late Fee Laws for Freelancers in Florida</h1>
-    <p class="article-meta">May 19, 2026 · Updated Nov 2, 2026 · 6 min read</p>
+    <p class="article-meta">May 19, 2026 · Updated Dec 28, 2026 · 6 min read</p>
 
     <div class="article-body">
       <p>Florida has no law written specifically about late fees on business invoices, but it does have a firm interest ceiling: its usury statute makes it unlawful to charge more than the equivalent of <strong>18% per year simple interest</strong> on a loan, a forbearance to collect a debt, "or other obligation" (Fla. Stat. § 687.03). That puts the common 1.5%-per-month freelance rate right at the line, not comfortably under it. A separate flat late charge is a different question, and courts also test any fee for reasonableness. Here's how to set up late fees that hold up in Florida.</p>
 
-            <div class="mini-calc" id="miniCalc">
+            <div class="mini-calc" id="miniCalc" data-state="FL">
         <h2>Florida Late Fee Calculator</h2>
-        <p class="mini-calc-sub">Quick estimate at the standard 1.5%/month rate. For grace periods, flat fees, and a PDF invoice, use the <a href="/late-payment-fee.html" style="color:var(--accent);">full late fee calculator</a>.</p>
+        <p class="mini-calc-sub">Quick estimate at the standard 1.5%/month rate. For compounding, grace periods and a PDF invoice, use the <a href="/late-payment-fee.html" style="color:var(--accent);">full late fee calculator</a>.</p>
         <div class="mini-calc-row">
           <div class="mini-calc-field">
-            <label for="mcFLAmount">Invoice amount ($)</label>
-            <input type="number" id="mcFLAmount" value="1000" min="0" step="0.01">
+            <label for="lfAmount">Invoice amount ($)</label>
+            <input type="number" id="lfAmount" value="1000" min="0" step="0.01">
           </div>
           <div class="mini-calc-field">
-            <label for="mcFLDays">Days overdue</label>
-            <input type="number" id="mcFLDays" value="30" min="0" step="1">
+            <label for="lfDue">Invoice due date</label>
+            <input type="date" id="lfDue">
           </div>
           <div class="mini-calc-field">
-            <label for="mcFLRate">Monthly rate (%)</label>
-            <input type="number" id="mcFLRate" value="1.5" min="0" step="0.1">
+            <label for="lfAsOf">Calculate up to</label>
+            <input type="date" id="lfAsOf">
           </div>
         </div>
-        <div class="mini-calc-result" id="mcFLResult">Late fee: <strong>$0.00</strong> · Total owed: <strong>$0.00</strong></div>
+        <div class="mini-calc-row">
+          <div class="mini-calc-field">
+            <label for="lfDays">Days overdue</label>
+            <input type="number" id="lfDays" value="30" min="0" step="1">
+          </div>
+          <div class="mini-calc-field">
+            <label for="lfRate">Monthly rate (%)</label>
+            <input type="number" id="lfRate" value="1.5" min="0" step="0.01">
+          </div>
+          <div class="mini-calc-field">
+            <label for="lfFlat">Flat late fee ($, optional)</label>
+            <input type="number" id="lfFlat" value="0" min="0" step="1">
+          </div>
+        </div>
+        <div class="mini-calc-result" id="lfResult">Late fee: <strong>$15.00</strong> · Total owed: <strong>$1,015.00</strong></div>
+        <div class="lf-check" id="lfCheck">Fla. Stat. § 687.03 caps interest at 18%/yr simple on loans, forbearances and other obligations; above 25%/yr can be criminal (§ 687.071).</div>
+        <div class="lf-line"><span id="lfLine">Late fee: 30 days past due, 1.5% per month on $1,000.00 = $15.00. Total now due: $1,015.00.</span><button type="button" id="lfCopy">Copy line</button></div>
       </div>
-      <script>
-      (function() {
-        function calc() {
-          var amt = parseFloat(document.getElementById('mcFLAmount').value) || 0;
-          var days = parseFloat(document.getElementById('mcFLDays').value) || 0;
-          var rate = parseFloat(document.getElementById('mcFLRate').value) || 0;
-          var dailyRate = (rate / 100) / 30;
-          var fee = amt * dailyRate * days;
-          var total = amt + fee;
-          document.getElementById('mcFLResult').innerHTML = 'Late fee: <strong>$' + fee.toFixed(2) + '</strong> · Total owed: <strong>$' + total.toFixed(2) + '</strong>';
-        }
-        ['mcFLAmount', 'mcFLDays', 'mcFLRate'].forEach(function(id) {
-          document.getElementById(id).addEventListener('input', calc);
-        });
-        calc();
-      })();
-      </script>
+      <script src="/state-rules.js" defer></script>
+      <script src="/late-fee-calc.js" defer></script>
 
 <h2>Does Florida Have a Late Fee Cap for Freelancers?</h2>
       <p>Yes, for interest. Florida's general usury statute covers far more than bank loans: § 687.03(1) applies to "any loan, advance of money, line of credit, forbearance to enforce the collection of any sum of money, or other obligation," and sets the limit at the equivalent of 18% per year simple interest. Charging more than 25% per year on an extension of credit can be a crime under § 687.071. Whether a particular unpaid service invoice counts as an "other obligation" can be argued, but there is no reason to test it: a written rate of 1.5% per month or less stays inside the line either way.</p>
@@ -187,7 +197,7 @@
       <h2>Can You Add a 5% or $25 Late Charge in Florida?</h2>
       <p>Usually yes, if the contract says so. A flat late charge (say 5% of the invoice once, or $25) compensates for the cost of chasing the payment; interest compensates for the time the money is outstanding. A Florida collections attorney notes that a 5% late charge can be collected <a href="https://www.kirschenbaumesq.com/article/late-charges-and-interest-on-whats-owed-to-you-march-11-2015" rel="nofollow noopener" target="_blank">in addition to 18% interest</a> when both are in the agreement. Two cautions: keep the flat charge modest relative to the invoice (a $25 fee on a $150 bookkeeping invoice is about 17%, which invites a penalty argument), and charge it once rather than every month. If you want to stack both, see <a href="/blog/flat-late-fee-and-interest.html">charging a flat late fee and interest together</a>.</p>
 
-      <p>With no rate written into the contract at all, Florida's statutory interest rate applies to money that is due. The state's Chief Financial Officer resets that rate every quarter under Fla. Stat. § 55.03; it is <strong>7.87% per year from October 1, 2026</strong>, down from 8.44% in January. The same rate applies to judgments.</p>
+      <p>With no rate written into the contract at all, Florida's statutory interest rate applies to money that is due. The state's Chief Financial Officer resets that rate every quarter under Fla. Stat. § 55.03; it is <strong>7.81% per year from January 1, 2027</strong>, down from 7.87% in the last quarter of 2026 and 8.44% in January. The same rate applies to judgments.</p>
 
       <h2>What Rate Should Florida Freelancers Charge?</h2>
       <p>The standard freelance late fee rate is <strong>1.5% per month on the outstanding balance</strong>, which works out to 18% per year. This rate is widely recognized, easy to explain to clients, and at the top of what Florida's 18% simple-interest ceiling allows, so don't go above it.</p>

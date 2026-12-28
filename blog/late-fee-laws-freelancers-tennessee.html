@@ -59,6 +59,16 @@
     .mini-calc-field input { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.95rem; font-family: 'DM Sans', sans-serif; }
     .mini-calc-result { font-size: 1rem; padding-top: 12px; border-top: 1px solid var(--border); }
     @media (max-width: 500px) { .mini-calc-row { grid-template-columns: 1fr; } .compare-table { font-size: 0.8rem; } }
+  
+    .mini-calc-field { min-width: 0; }
+    .mini-calc-field input { box-sizing: border-box; min-width: 0; background: #fff; }
+    .lf-check { margin-top: 12px; padding: 10px 14px; background: #edfaf3; border-radius: 6px; font-size: 0.86rem; line-height: 1.6; color: #333; }
+    .lf-check.lf-warn { background: #fffbeb; }
+    .lf-line { display: flex; gap: 12px; align-items: flex-start; margin-top: 12px; font-size: 0.86rem; line-height: 1.6; color: #444; }
+    .lf-line span { flex: 1; min-width: 0; }
+    .lf-line button { flex-shrink: 0; padding: 7px 12px; border: 1px solid var(--border); border-radius: 6px; background: #fff; color: #2d5be3; font: 600 0.8rem 'DM Sans', sans-serif; cursor: pointer; }
+    .lf-check a { color: #2d5be3; }
+    @media (max-width: 500px) { .mini-calc { padding: 20px 18px; } .mini-calc .mini-calc-row { grid-template-columns: 1fr 1fr; gap: 10px; } .mini-calc-row:nth-of-type(1) .mini-calc-field:first-child, .mini-calc-row:nth-of-type(2) .mini-calc-field:last-child { grid-column: 1 / -1; } .lf-line { flex-direction: column; } }
   </style>
 <script type="application/ld+json">
 {
@@ -68,7 +78,7 @@
   "description": "Free Tennessee late fee calculator, plus what TN freelancers need to know about the 10% default rate, the formula rate for written contracts, and the $25,000 small claims limit — one of the highest in the country.",
   "url": "https://getsolotools.com/blog/late-fee-laws-freelancers-tennessee.html",
   "datePublished": "2026-07-18",
-  "dateModified": "2026-11-23",
+  "dateModified": "2026-12-28",
   "author": { "@type": "Organization", "name": "GetSoloTools", "url": "https://getsolotools.com" },
   "publisher": { "@type": "Organization", "name": "GetSoloTools", "url": "https://getsolotools.com" }
 }
@@ -81,17 +91,26 @@
     {
       "@type": "Question",
       "name": "Is there a free Tennessee late fee calculator?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Yes — use the quick calculator above for an instant estimate at 0.9% per month (under Tennessee's formula rate), or GetSoloTools' full late fee calculator for grace periods, flat fees, compounding, and a downloadable PDF." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — use the quick calculator above for an instant estimate at 0.9% per month (under Tennessee's formula rate), or GetSoloTools' full late fee calculator for grace periods, flat fees, compounding, and a downloadable PDF."
+      }
     },
     {
       "@type": "Question",
       "name": "What late fee rate is enforceable in Tennessee?",
-      "acceptedAnswer": { "@type": "Answer", "text": "A written contract is capped at Tennessee's applicable formula rate — 4 points above the average prime rate, published weekly (Tenn. Code § 47-14-102, -103). In October 2026 that was 11.00% a year, so the common 1.5% per month (18%) is over the line; about 0.9% per month is safe. Without a written contract the maximum is 10% a year." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A written contract is capped at Tennessee's applicable formula rate — 4 points above the average prime rate, published weekly (Tenn. Code § 47-14-102, -103). In the week of December 22, 2026 that was 11.25% a year, so the common 1.5% per month (18%) is over the line; about 0.9% per month is safe. Without a written contract the maximum is 10% a year."
+      }
     },
     {
       "@type": "Question",
       "name": "How does Tennessee's small claims limit compare to nearby states?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Tennessee's General Sessions Court handles claims up to $25,000 (Tenn. Code § 16-15-501) — tied with Delaware for the highest small claims limit in the U.S. That's five times Virginia's $5,000 cap and two and a half times North Carolina's $10,000 cap, so far more Tennessee freelance disputes can stay in the cheap, informal small claims process without needing a lawyer." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tennessee's General Sessions Court handles claims up to $25,000 (Tenn. Code § 16-15-501) — tied with Delaware for the highest small claims limit in the U.S. That's five times Virginia's $5,000 cap and two and a half times North Carolina's $10,000 cap, so far more Tennessee freelance disputes can stay in the cheap, informal small claims process without needing a lawyer."
+      }
     }
   ]
 }
@@ -103,50 +122,51 @@
     <a href="/blog/index.html" class="back-link">← Back to Blog</a>
     <span class="article-tag">Getting Paid</span>
     <h1>Late Fee Laws for Freelancers in Tennessee</h1>
-    <p class="article-meta">July 18, 2026 · Updated Nov 23, 2026 · 7 min read</p>
+    <p class="article-meta">July 18, 2026 · Updated Dec 28, 2026 · 7 min read</p>
 
     <div class="article-body">
       <p>Tennessee freelancers have an underrated advantage most don't realize until they need it: the state's small claims court can hear disputes up to $25,000 — tied for the highest limit in the entire country. Here's what Tennessee freelancers need to know about late fees, from the default interest rate to collecting through General Sessions Court.</p>
 
-      <div class="mini-calc" id="miniCalc">
+      <div class="mini-calc" id="miniCalc" data-state="TN">
         <h2>Tennessee Late Fee Calculator</h2>
-        <p class="mini-calc-sub">Quick estimate at 0.9%/month — under Tennessee's 11% formula rate (Oct 2026). For grace periods, flat fees, and a PDF invoice, use the <a href="/late-payment-fee.html" style="color:var(--accent);">full late fee calculator</a>.</p>
+        <p class="mini-calc-sub">Quick estimate at 0.9%/month — under Tennessee's 11.25% formula rate (Dec 2026). For compounding, grace periods and a PDF invoice, use the <a href="/late-payment-fee.html" style="color:var(--accent);">full late fee calculator</a>.</p>
         <div class="mini-calc-row">
           <div class="mini-calc-field">
-            <label for="mcTNAmount">Invoice amount ($)</label>
-            <input type="number" id="mcTNAmount" value="1000" min="0" step="0.01">
+            <label for="lfAmount">Invoice amount ($)</label>
+            <input type="number" id="lfAmount" value="1000" min="0" step="0.01">
           </div>
           <div class="mini-calc-field">
-            <label for="mcTNDays">Days overdue</label>
-            <input type="number" id="mcTNDays" value="30" min="0" step="1">
+            <label for="lfDue">Invoice due date</label>
+            <input type="date" id="lfDue">
           </div>
           <div class="mini-calc-field">
-            <label for="mcTNRate">Monthly rate (%)</label>
-            <input type="number" id="mcTNRate" value="0.9" min="0" step="0.1">
+            <label for="lfAsOf">Calculate up to</label>
+            <input type="date" id="lfAsOf">
           </div>
         </div>
-        <div class="mini-calc-result" id="mcTNResult">Late fee: <strong>$0.00</strong> · Total owed: <strong>$0.00</strong></div>
+        <div class="mini-calc-row">
+          <div class="mini-calc-field">
+            <label for="lfDays">Days overdue</label>
+            <input type="number" id="lfDays" value="30" min="0" step="1">
+          </div>
+          <div class="mini-calc-field">
+            <label for="lfRate">Monthly rate (%)</label>
+            <input type="number" id="lfRate" value="0.9" min="0" step="0.01">
+          </div>
+          <div class="mini-calc-field">
+            <label for="lfFlat">Flat late fee ($, optional)</label>
+            <input type="number" id="lfFlat" value="0" min="0" step="1">
+          </div>
+        </div>
+        <div class="mini-calc-result" id="lfResult">Late fee: <strong>$9.00</strong> · Total owed: <strong>$1,009.00</strong></div>
+        <div class="lf-check" id="lfCheck">Written contracts are capped at the weekly formula rate (prime + 4; 11.25% in Dec 2026, Tenn. Code § 47-14-103).</div>
+        <div class="lf-line"><span id="lfLine">Late fee: 30 days past due, 0.9% per month on $1,000.00 = $9.00. Total now due: $1,009.00.</span><button type="button" id="lfCopy">Copy line</button></div>
       </div>
-      <script>
-      (function() {
-        function calc() {
-          var amt = parseFloat(document.getElementById('mcTNAmount').value) || 0;
-          var days = parseFloat(document.getElementById('mcTNDays').value) || 0;
-          var rate = parseFloat(document.getElementById('mcTNRate').value) || 0;
-          var dailyRate = (rate / 100) / 30;
-          var fee = amt * dailyRate * days;
-          var total = amt + fee;
-          document.getElementById('mcTNResult').innerHTML = 'Late fee: <strong>$' + fee.toFixed(2) + '</strong> · Total owed: <strong>$' + total.toFixed(2) + '</strong>';
-        }
-        ['mcTNAmount', 'mcTNDays', 'mcTNRate'].forEach(function(id) {
-          document.getElementById(id).addEventListener('input', calc);
-        });
-        calc();
-      })();
-      </script>
+      <script src="/state-rules.js" defer></script>
+      <script src="/late-fee-calc.js" defer></script>
 
       <h2>Tennessee's Default Rate: 10% — But Written Contracts Can Set Their Own</h2>
-      <p>Tennessee caps interest by statute, and the ceiling for a written contract is lower than most freelancers assume. Under Tenn. Code § 47-14-103, a written contract signed by the party to be charged is limited to the <strong>applicable formula rate</strong> — 4 percentage points above the average prime rate, capped at 24% (§ 47-14-102). The Department of Financial Institutions publishes it weekly; in October 2026 it was <strong>11.00% a year</strong> (prime 7.00% + 4). So the common 1.5% per month (18% a year) is <em>over</em> Tennessee's ceiling for a written contract. A safe written rate is about <strong>0.9% per month</strong> (10.8% a year) — check the current formula rate before you set it. For transactions not covered by a written contract, the maximum is 10% a year (§ 47-14-103(3)).</p>
+      <p>Tennessee caps interest by statute, and the ceiling for a written contract is lower than most freelancers assume. Under Tenn. Code § 47-14-103, a written contract signed by the party to be charged is limited to the <strong>applicable formula rate</strong> — 4 percentage points above the average prime rate, capped at 24% (§ 47-14-102). The Department of Financial Institutions publishes it weekly; on December 22, 2026 it was <strong>11.25% a year</strong> (prime 7.25% + 4). So the common 1.5% per month (18% a year) is <em>over</em> Tennessee's ceiling for a written contract. A safe written rate is about <strong>0.9% per month</strong> (10.8% a year) — check the current formula rate before you set it. For transactions not covered by a written contract, the maximum is 10% a year (§ 47-14-103(3)).</p>
       <p>Non-consumer parties with a reasonable connection to another state can agree in writing which state's interest law governs (§ 47-14-119), which is one way multi-state business contracts end up outside Tennessee's formula rate. A modest one-time late charge for collection costs is a separate question from interest, but keep it proportionate.</p>
 
       <h2>How Tennessee Compares to Nearby States</h2>
@@ -195,7 +215,7 @@
         </details>
         <details style="border-bottom:1px solid #e5e5e2;padding:1rem 0;">
           <summary style="font-weight:600;font-size:1rem;cursor:pointer;color:#1a1a1a;list-style:none;display:flex;justify-content:space-between;align-items:center;">What late fee rate is enforceable in Tennessee? <span style="color:#2d5be3;font-size:1.2rem;">+</span></summary>
-          <p style="margin:0.75rem 0 0;font-size:0.95rem;line-height:1.75;color:#444;">A written contract is capped at Tennessee's applicable formula rate — 4 points above the average prime rate, published weekly (Tenn. Code § 47-14-102, -103). In October 2026 that was 11.00% a year, so the common 1.5% per month (18%) is over the line; about 0.9% per month is safe. Without a written contract the maximum is 10% a year.</p>
+          <p style="margin:0.75rem 0 0;font-size:0.95rem;line-height:1.75;color:#444;">A written contract is capped at Tennessee's applicable formula rate — 4 points above the average prime rate, published weekly (Tenn. Code § 47-14-102, -103). In the week of December 22, 2026 that was 11.25% a year, so the common 1.5% per month (18%) is over the line; about 0.9% per month is safe. Without a written contract the maximum is 10% a year.</p>
         </details>
         <details style="border-bottom:1px solid #e5e5e2;padding:1rem 0;">
           <summary style="font-weight:600;font-size:1rem;cursor:pointer;color:#1a1a1a;list-style:none;display:flex;justify-content:space-between;align-items:center;">How does Tennessee's small claims limit compare to nearby states? <span style="color:#2d5be3;font-size:1.2rem;">+</span></summary>

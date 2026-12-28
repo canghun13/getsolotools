@@ -59,6 +59,16 @@
     .mini-calc-field input { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.95rem; font-family: 'DM Sans', sans-serif; }
     .mini-calc-result { font-size: 1rem; padding-top: 12px; border-top: 1px solid var(--border); }
     @media (max-width: 500px) { .mini-calc-row { grid-template-columns: 1fr; } .compare-table { font-size: 0.8rem; } }
+  
+    .mini-calc-field { min-width: 0; }
+    .mini-calc-field input { box-sizing: border-box; min-width: 0; background: #fff; }
+    .lf-check { margin-top: 12px; padding: 10px 14px; background: #edfaf3; border-radius: 6px; font-size: 0.86rem; line-height: 1.6; color: #333; }
+    .lf-check.lf-warn { background: #fffbeb; }
+    .lf-line { display: flex; gap: 12px; align-items: flex-start; margin-top: 12px; font-size: 0.86rem; line-height: 1.6; color: #444; }
+    .lf-line span { flex: 1; min-width: 0; }
+    .lf-line button { flex-shrink: 0; padding: 7px 12px; border: 1px solid var(--border); border-radius: 6px; background: #fff; color: #2d5be3; font: 600 0.8rem 'DM Sans', sans-serif; cursor: pointer; }
+    .lf-check a { color: #2d5be3; }
+    @media (max-width: 500px) { .mini-calc { padding: 20px 18px; } .mini-calc .mini-calc-row { grid-template-columns: 1fr 1fr; gap: 10px; } .mini-calc-row:nth-of-type(1) .mini-calc-field:first-child, .mini-calc-row:nth-of-type(2) .mini-calc-field:last-child { grid-column: 1 / -1; } .lf-line { flex-direction: column; } }
   </style>
 <script type="application/ld+json">
 {
@@ -68,7 +78,7 @@
   "description": "Free Oklahoma late fee calculator, plus what OK freelancers need to know about the 6% default interest rate, the $10,000 small claims limit, and a 5-year window to sue on written contracts.",
   "url": "https://getsolotools.com/blog/late-fee-laws-freelancers-oklahoma.html",
   "datePublished": "2026-07-20",
-  "dateModified": "2026-11-23",
+  "dateModified": "2026-12-28",
   "author": { "@type": "Organization", "name": "GetSoloTools", "url": "https://getsolotools.com" },
   "publisher": { "@type": "Organization", "name": "GetSoloTools", "url": "https://getsolotools.com" }
 }
@@ -81,17 +91,26 @@
     {
       "@type": "Question",
       "name": "Is there a free Oklahoma late fee calculator?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Yes — use the quick calculator above for an instant estimate at the standard 1.5% monthly rate, or GetSoloTools' full late fee calculator for grace periods, flat fees, compounding, and a downloadable PDF." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — use the quick calculator above for an instant estimate at the standard 1.5% monthly rate, or GetSoloTools' full late fee calculator for grace periods, flat fees, compounding, and a downloadable PDF."
+      }
     },
     {
       "@type": "Question",
       "name": "What late fee rate is enforceable in Oklahoma?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Oklahoma's legal interest rate is 6% per year when a contract doesn't specify one (15 O.S. § 266). There's no statutory cap on the rate parties can agree to in writing, so the standard 1.5% per month (18% annually) most freelancers charge is fully enforceable as long as it's stated clearly in the contract." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oklahoma's legal interest rate is 6% per year when a contract doesn't specify one (15 O.S. § 266). There's no statutory cap on the rate parties can agree to in writing, so the standard 1.5% per month (18% annually) most freelancers charge is fully enforceable as long as it's stated clearly in the contract."
+      }
     },
     {
       "@type": "Question",
       "name": "How does Oklahoma's small claims limit compare to nearby states?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Oklahoma's $10,000 small claims ceiling is exactly double Missouri's $5,000 cap, but half of Texas's $20,000 Justice Court limit. An Oklahoma freelancer with an invoice between $10,000 and $20,000 would need Oklahoma's regular civil docket, while the same amount could stay in small claims across the Texas border." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oklahoma's $10,000 small claims ceiling is exactly double Missouri's $5,000 cap, but half of Texas's $20,000 Justice Court limit. An Oklahoma freelancer with an invoice between $10,000 and $20,000 would need Oklahoma's regular civil docket, while the same amount could stay in small claims across the Texas border."
+      }
     }
   ]
 }
@@ -103,47 +122,48 @@
     <a href="/blog/index.html" class="back-link">← Back to Blog</a>
     <span class="article-tag">Getting Paid</span>
     <h1>Late Fee Laws for Freelancers in Oklahoma</h1>
-    <p class="article-meta">July 20, 2026 · Updated Nov 23, 2026 · 7 min read</p>
+    <p class="article-meta">July 20, 2026 · Updated Dec 28, 2026 · 7 min read</p>
 
     <div class="article-body">
       <p>Oklahoma keeps its late fee rules relatively simple: a modest 6% default rate, no statutory ceiling once you put a rate in writing, and a $10,000 small claims limit that sits squarely between its neighbors. Here's what Oklahoma freelancers need to know about setting and enforcing late fees.</p>
 
-      <div class="mini-calc" id="miniCalc">
+      <div class="mini-calc" id="miniCalc" data-state="OK">
         <h2>Oklahoma Late Fee Calculator</h2>
-        <p class="mini-calc-sub">Quick estimate at the standard 1.5%/month rate. For grace periods, flat fees, and a PDF invoice, use the <a href="/late-payment-fee.html" style="color:var(--accent);">full late fee calculator</a>.</p>
+        <p class="mini-calc-sub">Quick estimate at the standard 1.5%/month rate. For compounding, grace periods and a PDF invoice, use the <a href="/late-payment-fee.html" style="color:var(--accent);">full late fee calculator</a>.</p>
         <div class="mini-calc-row">
           <div class="mini-calc-field">
-            <label for="mcOKAmount">Invoice amount ($)</label>
-            <input type="number" id="mcOKAmount" value="1000" min="0" step="0.01">
+            <label for="lfAmount">Invoice amount ($)</label>
+            <input type="number" id="lfAmount" value="1000" min="0" step="0.01">
           </div>
           <div class="mini-calc-field">
-            <label for="mcOKDays">Days overdue</label>
-            <input type="number" id="mcOKDays" value="30" min="0" step="1">
+            <label for="lfDue">Invoice due date</label>
+            <input type="date" id="lfDue">
           </div>
           <div class="mini-calc-field">
-            <label for="mcOKRate">Monthly rate (%)</label>
-            <input type="number" id="mcOKRate" value="1.5" min="0" step="0.1">
+            <label for="lfAsOf">Calculate up to</label>
+            <input type="date" id="lfAsOf">
           </div>
         </div>
-        <div class="mini-calc-result" id="mcOKResult">Late fee: <strong>$0.00</strong> · Total owed: <strong>$0.00</strong></div>
+        <div class="mini-calc-row">
+          <div class="mini-calc-field">
+            <label for="lfDays">Days overdue</label>
+            <input type="number" id="lfDays" value="30" min="0" step="1">
+          </div>
+          <div class="mini-calc-field">
+            <label for="lfRate">Monthly rate (%)</label>
+            <input type="number" id="lfRate" value="1.5" min="0" step="0.01">
+          </div>
+          <div class="mini-calc-field">
+            <label for="lfFlat">Flat late fee ($, optional)</label>
+            <input type="number" id="lfFlat" value="0" min="0" step="1">
+          </div>
+        </div>
+        <div class="mini-calc-result" id="lfResult">Late fee: <strong>$15.00</strong> · Total owed: <strong>$1,015.00</strong></div>
+        <div class="lf-check" id="lfCheck">No cap once the rate is written in.</div>
+        <div class="lf-line"><span id="lfLine">Late fee: 30 days past due, 1.5% per month on $1,000.00 = $15.00. Total now due: $1,015.00.</span><button type="button" id="lfCopy">Copy line</button></div>
       </div>
-      <script>
-      (function() {
-        function calc() {
-          var amt = parseFloat(document.getElementById('mcOKAmount').value) || 0;
-          var days = parseFloat(document.getElementById('mcOKDays').value) || 0;
-          var rate = parseFloat(document.getElementById('mcOKRate').value) || 0;
-          var dailyRate = (rate / 100) / 30;
-          var fee = amt * dailyRate * days;
-          var total = amt + fee;
-          document.getElementById('mcOKResult').innerHTML = 'Late fee: <strong>$' + fee.toFixed(2) + '</strong> · Total owed: <strong>$' + total.toFixed(2) + '</strong>';
-        }
-        ['mcOKAmount', 'mcOKDays', 'mcOKRate'].forEach(function(id) {
-          document.getElementById(id).addEventListener('input', calc);
-        });
-        calc();
-      })();
-      </script>
+      <script src="/state-rules.js" defer></script>
+      <script src="/late-fee-calc.js" defer></script>
 
       <h2>Oklahoma's 6% Default Rate, No Cap in Writing</h2>
       <p>Under 15 O.S. § 266, Oklahoma's legal rate of interest is <strong>6% per year</strong> when a contract is silent on the subject — modest compared to the 1.5% monthly (18% annually) most freelancers actually charge. The good news for Oklahoma freelancers: once you put a rate in writing, the statute allows parties to <strong>"agree to any rate as may be authorized by law,"</strong> and for non-consumer transactions Oklahoma's Uniform Consumer Credit Code lets the parties set the finance charge (14A O.S. § 3-605). The Oklahoma Constitution's 10% limit applies only where the legislature hasn't fixed a rate, and the state Supreme Court has treated the UCCC as displacing it (Barnes v. Helfenbein, 1976). So there's no hard ceiling standing in the way of a standard commercial late fee clause with a business client. As with every state in this series, the requirement is the same — get it in writing. A verbal understanding about a late fee rate defaults back to Oklahoma's 6% floor if it's ever disputed.</p>

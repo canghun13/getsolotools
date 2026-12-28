@@ -55,6 +55,15 @@
     .mini-calc-field input { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.95rem; font-family: 'DM Sans', sans-serif; }
     .mini-calc-result { font-size: 1rem; padding-top: 12px; border-top: 1px solid var(--border); }
     @media (max-width: 500px) { .mini-calc-row { grid-template-columns: 1fr; } }
+    .mini-calc-field { min-width: 0; }
+    .mini-calc-field input { box-sizing: border-box; min-width: 0; background: #fff; }
+    .lf-check { margin-top: 12px; padding: 10px 14px; background: #edfaf3; border-radius: 6px; font-size: 0.86rem; line-height: 1.6; color: #333; }
+    .lf-check.lf-warn { background: #fffbeb; }
+    .lf-line { display: flex; gap: 12px; align-items: flex-start; margin-top: 12px; font-size: 0.86rem; line-height: 1.6; color: #444; }
+    .lf-line span { flex: 1; min-width: 0; }
+    .lf-line button { flex-shrink: 0; padding: 7px 12px; border: 1px solid var(--border); border-radius: 6px; background: #fff; color: #2d5be3; font: 600 0.8rem 'DM Sans', sans-serif; cursor: pointer; }
+    .lf-check a { color: #2d5be3; }
+    @media (max-width: 500px) { .mini-calc { padding: 20px 18px; } .mini-calc .mini-calc-row { grid-template-columns: 1fr 1fr; gap: 10px; } .mini-calc-row:nth-of-type(1) .mini-calc-field:first-child, .mini-calc-row:nth-of-type(2) .mini-calc-field:last-child { grid-column: 1 / -1; } .lf-line { flex-direction: column; } }
   </style>
 
 <script type="application/ld+json">
@@ -65,7 +74,7 @@
   "description": "Free New York late fee calculator, plus what New York freelancers need to know — including the statewide Freelance Isn't Free Act (since Aug 2024), legal limits, how to calculate interest, and how to protect yourself from non-payment.",
   "url": "https://getsolotools.com/blog/late-fee-laws-freelancers-new-york.html",
   "datePublished": "2026-05-13",
-  "dateModified": "2026-12-08",
+  "dateModified": "2026-12-28",
   "author": {
     "@type": "Organization",
     "name": "GetSoloTools",
@@ -141,49 +150,50 @@
     <a href="/blog/index.html" class="back-link">← Back to Blog</a>
     <span class="article-tag">Getting Paid</span>
     <h1>Late Fee Laws for Freelancers in New York</h1>
-    <p class="article-meta">May 13, 2026 · Updated Dec 8, 2026 · 7 min read</p>
+    <p class="article-meta">May 13, 2026 · Updated Dec 28, 2026 · 7 min read</p>
 
     <div class="article-body">
       <p>New York is one of the strongest states in the country for freelancer protections — and since August 2024, that protection extends to the entire state, not just New York City. Between the statewide Freelance Isn't Free Act and general contract law, you have real legal tools to enforce late fees — but only if you set things up correctly from the start.</p>
 
       <p>Here's what every New York freelancer needs to know about charging interest on overdue invoices, what the law says, and how to actually collect.</p>
 
-            <div class="mini-calc" id="miniCalc">
+            <div class="mini-calc" id="miniCalc" data-state="NY">
         <h2>New York Late Fee Calculator</h2>
-        <p class="mini-calc-sub">Quick estimate at the standard 1.5%/month rate. For grace periods, flat fees, and a PDF invoice, use the <a href="/late-payment-fee.html" style="color:var(--accent);">full late fee calculator</a>.</p>
+        <p class="mini-calc-sub">Quick estimate at the standard 1.5%/month rate. For compounding, grace periods and a PDF invoice, use the <a href="/late-payment-fee.html" style="color:var(--accent);">full late fee calculator</a>.</p>
         <div class="mini-calc-row">
           <div class="mini-calc-field">
-            <label for="mcNYAmount">Invoice amount ($)</label>
-            <input type="number" id="mcNYAmount" value="1000" min="0" step="0.01">
+            <label for="lfAmount">Invoice amount ($)</label>
+            <input type="number" id="lfAmount" value="1000" min="0" step="0.01">
           </div>
           <div class="mini-calc-field">
-            <label for="mcNYDays">Days overdue</label>
-            <input type="number" id="mcNYDays" value="30" min="0" step="1">
+            <label for="lfDue">Invoice due date</label>
+            <input type="date" id="lfDue">
           </div>
           <div class="mini-calc-field">
-            <label for="mcNYRate">Monthly rate (%)</label>
-            <input type="number" id="mcNYRate" value="1.5" min="0" step="0.1">
+            <label for="lfAsOf">Calculate up to</label>
+            <input type="date" id="lfAsOf">
           </div>
         </div>
-        <div class="mini-calc-result" id="mcNYResult">Late fee: <strong>$0.00</strong> · Total owed: <strong>$0.00</strong></div>
+        <div class="mini-calc-row">
+          <div class="mini-calc-field">
+            <label for="lfDays">Days overdue</label>
+            <input type="number" id="lfDays" value="30" min="0" step="1">
+          </div>
+          <div class="mini-calc-field">
+            <label for="lfRate">Monthly rate (%)</label>
+            <input type="number" id="lfRate" value="1.5" min="0" step="0.01">
+          </div>
+          <div class="mini-calc-field">
+            <label for="lfFlat">Flat late fee ($, optional)</label>
+            <input type="number" id="lfFlat" value="0" min="0" step="1">
+          </div>
+        </div>
+        <div class="mini-calc-result" id="lfResult">Late fee: <strong>$15.00</strong> · Total owed: <strong>$1,015.00</strong></div>
+        <div class="lf-check" id="lfCheck">Criminal usury line of 25%/yr (N.Y. Penal Law § 190.40) applies to everyone; the 16% civil limit is for loans and corporations cannot raise it.</div>
+        <div class="lf-line"><span id="lfLine">Late fee: 30 days past due, 1.5% per month on $1,000.00 = $15.00. Total now due: $1,015.00.</span><button type="button" id="lfCopy">Copy line</button></div>
       </div>
-      <script>
-      (function() {
-        function calc() {
-          var amt = parseFloat(document.getElementById('mcNYAmount').value) || 0;
-          var days = parseFloat(document.getElementById('mcNYDays').value) || 0;
-          var rate = parseFloat(document.getElementById('mcNYRate').value) || 0;
-          var dailyRate = (rate / 100) / 30;
-          var fee = amt * dailyRate * days;
-          var total = amt + fee;
-          document.getElementById('mcNYResult').innerHTML = 'Late fee: <strong>$' + fee.toFixed(2) + '</strong> · Total owed: <strong>$' + total.toFixed(2) + '</strong>';
-        }
-        ['mcNYAmount', 'mcNYDays', 'mcNYRate'].forEach(function(id) {
-          document.getElementById(id).addEventListener('input', calc);
-        });
-        calc();
-      })();
-      </script>
+      <script src="/state-rules.js" defer></script>
+      <script src="/late-fee-calc.js" defer></script>
 
 <h2>The Freelance Isn't Free Act: Now Statewide, Not Just NYC</h2>
       <p>If your late-paying client is in New York, you have more legal leverage than a standard contract dispute — and this applies whether you're in Manhattan or Buffalo. New York City's original Freelance Isn't Free Act (FIFA) took effect in 2017, but on <strong>August 28, 2024</strong>, New York State extended nearly identical protections to freelancers <strong>statewide</strong> under a new Article 44-A of the General Business Law. If your contract was signed on or after that date, you're covered no matter where in New York you work.</p>

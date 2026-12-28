@@ -63,6 +63,15 @@
     .mini-calc-field input { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.95rem; font-family: 'DM Sans', sans-serif; }
     .mini-calc-result { font-size: 1rem; padding-top: 12px; border-top: 1px solid var(--border); }
     @media (max-width: 500px) { .mini-calc-row { grid-template-columns: 1fr; } .compare-table { font-size: 0.8rem; } }
+    .mini-calc-field { min-width: 0; }
+    .mini-calc-field input { box-sizing: border-box; min-width: 0; background: #fff; }
+    .lf-check { margin-top: 12px; padding: 10px 14px; background: #edfaf3; border-radius: 6px; font-size: 0.86rem; line-height: 1.6; color: #333; }
+    .lf-check.lf-warn { background: #fffbeb; }
+    .lf-line { display: flex; gap: 12px; align-items: flex-start; margin-top: 12px; font-size: 0.86rem; line-height: 1.6; color: #444; }
+    .lf-line span { flex: 1; min-width: 0; }
+    .lf-line button { flex-shrink: 0; padding: 7px 12px; border: 1px solid var(--border); border-radius: 6px; background: #fff; color: #2d5be3; font: 600 0.8rem 'DM Sans', sans-serif; cursor: pointer; }
+    .lf-check a { color: #2d5be3; }
+    @media (max-width: 500px) { .mini-calc { padding: 20px 18px; } .mini-calc .mini-calc-row { grid-template-columns: 1fr 1fr; gap: 10px; } .mini-calc-row:nth-of-type(1) .mini-calc-field:first-child, .mini-calc-row:nth-of-type(2) .mini-calc-field:last-child { grid-column: 1 / -1; } .lf-line { flex-direction: column; } }
   </style>
 <script type="application/ld+json">
 {
@@ -72,7 +81,7 @@
   "description": "Kansas gives 10% a year on an overdue invoice even with no clause, caps written rates at 15% with a business-transaction exclusion, and raised small claims to $10,000 in 2024.",
   "url": "https://getsolotools.com/blog/late-fee-laws-freelancers-kansas.html",
   "datePublished": "2026-09-28",
-  "dateModified": "2026-11-09",
+  "dateModified": "2026-12-28",
   "author": {
     "@type": "Organization",
     "name": "GetSoloTools",
@@ -140,47 +149,48 @@
     <a href="/blog/index.html" class="back-link">← Back to Blog</a>
     <span class="article-tag">Getting Paid</span>
     <h1>Late Fee Laws for Freelancers &amp; Small Businesses in Kansas</h1>
-    <p class="article-meta">September 28, 2026 · Updated Nov 9, 2026 · 7 min read</p>
+    <p class="article-meta">September 28, 2026 · Updated Dec 28, 2026 · 7 min read</p>
 
     <div class="article-body">
       <p>Kansas quietly changed two numbers that matter to anyone sending invoices: small claims jumped from $4,000 to $10,000 in 2024, and the state's default interest rate is higher than most of its neighbors'. Its 15% written-rate cap also comes with an exclusion for business transactions that most guides leave out. Here's what Kansas freelancers and small businesses need to know.</p>
 
-      <div class="mini-calc" id="miniCalc">
+      <div class="mini-calc" id="miniCalc" data-state="KS">
         <h2>Kansas Late Fee Calculator</h2>
-        <p class="mini-calc-sub">Quick estimate at 1.25%/month — 15% a year, the rate that holds under every reading of Kansas law. For grace periods, flat fees, and a PDF invoice, use the <a href="/late-payment-fee.html">full late fee calculator</a>.</p>
+        <p class="mini-calc-sub">Quick estimate at 1.25%/month — 15% a year, the rate that holds under every reading of Kansas law. For compounding, grace periods and a PDF invoice, use the <a href="/late-payment-fee.html" style="color:var(--accent);">full late fee calculator</a>.</p>
         <div class="mini-calc-row">
           <div class="mini-calc-field">
-            <label for="mcKSAmount">Invoice amount ($)</label>
-            <input type="number" id="mcKSAmount" value="1000" min="0" step="0.01">
+            <label for="lfAmount">Invoice amount ($)</label>
+            <input type="number" id="lfAmount" value="1000" min="0" step="0.01">
           </div>
           <div class="mini-calc-field">
-            <label for="mcKSDays">Days overdue</label>
-            <input type="number" id="mcKSDays" value="30" min="0" step="1">
+            <label for="lfDue">Invoice due date</label>
+            <input type="date" id="lfDue">
           </div>
           <div class="mini-calc-field">
-            <label for="mcKSRate">Monthly rate (%)</label>
-            <input type="number" id="mcKSRate" value="1.25" min="0" step="0.05">
+            <label for="lfAsOf">Calculate up to</label>
+            <input type="date" id="lfAsOf">
           </div>
         </div>
-        <div class="mini-calc-result" id="mcKSResult">Late fee: <strong>$0.00</strong> · Total owed: <strong>$0.00</strong></div>
+        <div class="mini-calc-row">
+          <div class="mini-calc-field">
+            <label for="lfDays">Days overdue</label>
+            <input type="number" id="lfDays" value="30" min="0" step="1">
+          </div>
+          <div class="mini-calc-field">
+            <label for="lfRate">Monthly rate (%)</label>
+            <input type="number" id="lfRate" value="1.25" min="0" step="0.01">
+          </div>
+          <div class="mini-calc-field">
+            <label for="lfFlat">Flat late fee ($, optional)</label>
+            <input type="number" id="lfFlat" value="0" min="0" step="1">
+          </div>
+        </div>
+        <div class="mini-calc-result" id="lfResult">Late fee: <strong>$12.50</strong> · Total owed: <strong>$1,012.50</strong></div>
+        <div class="lf-check" id="lfCheck">15%/yr written cap (K.S.A. 16-207), which excludes business transactions — conservative line for a service invoice.</div>
+        <div class="lf-line"><span id="lfLine">Late fee: 30 days past due, 1.25% per month on $1,000.00 = $12.50. Total now due: $1,012.50.</span><button type="button" id="lfCopy">Copy line</button></div>
       </div>
-      <script>
-      (function() {
-        function calc() {
-          var amt = parseFloat(document.getElementById('mcKSAmount').value) || 0;
-          var days = parseFloat(document.getElementById('mcKSDays').value) || 0;
-          var rate = parseFloat(document.getElementById('mcKSRate').value) || 0;
-          var dailyRate = (rate / 100) / 30;
-          var fee = amt * dailyRate * days;
-          var total = amt + fee;
-          document.getElementById('mcKSResult').innerHTML = 'Late fee: <strong>$' + fee.toFixed(2) + '</strong> · Total owed: <strong>$' + total.toFixed(2) + '</strong>';
-        }
-        ['mcKSAmount', 'mcKSDays', 'mcKSRate'].forEach(function(id) {
-          document.getElementById(id).addEventListener('input', calc);
-        });
-        calc();
-      })();
-      </script>
+      <script src="/state-rules.js" defer></script>
+      <script src="/late-fee-calc.js" defer></script>
 
       <h2>No Late Fee Clause? Kansas Still Gives You 10% a Year</h2>
       <p>Under <strong>K.S.A. 16-201</strong>, creditors may receive interest at <strong>10% per annum</strong> when no other rate is agreed, on any money <strong>after it becomes due</strong>. An invoice with a due date is money that became due. So even if your contract never mentions a late fee, Kansas law attaches a 10% annual rate from the day the invoice went overdue.</p>

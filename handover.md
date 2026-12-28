@@ -1,6 +1,6 @@
 # GetSoloTools 인수인계 문서 (handover.md)
 
-**최종 갱신**: 2026-12-21 (⚠️ **애드센스 제거 상태 — 사용자 결정 대기, 수익화 정책 상단 참고** / 인보이스 소프트웨어 페이지에 자동 리마인더 10개 도구 비교 추가(1차 출처 검증) + 예산 가이드 보강. 커버리지는 12-15와 완전히 동일(재크롤 0건). 상세는 "2026-12-21 세션")
+**최종 갱신**: 2026-12-28 (⚠️ **애드센스 제거 상태 — 사용자 결정 대기, 수익화 정책 상단 참고** / **재크롤 시작 확인: AZ·KY·NC 색인 복귀(누적 6건)** / 50개 주 페이지 계산기 고도화(공용 `late-fee-calc.js`+`state-rules.js`) / 신규 도구 `payment-plan-calculator.html` / 2027년 이율·세금 날짜 갱신 / CA usury 근거 정정. 상세는 "2026-12-28 세션")
 **갱신 방식이 v12까지와 다름**: 이제부터 이 문서는 새 채팅에 붙여넣는 방식이 아니라, **저장소에 직접 보관하고 계속 업데이트**하는 방식으로 운영한다. 새 세션에서는 이 파일(`handover.md`)을 clone 직후 가장 먼저 읽을 것.
 
 ---
@@ -1262,6 +1262,41 @@ Bing NJ/PA 쿼리(`pennsylvania's 1.5% per month ... does nj have a similar stat
 **4. 다음**
 - **12-28**: 재크롤 진행 여부(38개 최종 크롤 날짜), invoicing-software 제목 변경 후 "late fee software" 순위, budget guide CTR.
 - 애드센스 복원 여부는 사용자 결정 대기(위 수익화 정책 참고). 요청 없으면 손대지 않음.
+
+### 2026-12-28 세션 — 주별 계산기 고도화 + 분할상환 계산기 신규 + 2027년 전환
+
+**1. 데이터**
+- **Coverage: 크롤링됨-미색인 37 → 34. AZ·KY·NC 빠짐(= 색인 복귀)**. 셋 다 10~12월에 감사·보강한 페이지로, 복귀 누적 6건(sending-nda, MI, send-quote, AZ, KY, NC). 새로 빠진 페이지 0. 발견됨-미색인 17 → 16(MS 빠짐). 나머지 34개는 최종 크롤 날짜 변화 없음 → 아직 보강 전 버전으로 평가된 상태. (12-21 기록의 "38·18"은 헤더 포함 행수 차이, 실제 URL 수는 37·17.)
+- **GSC 3개월 클릭 68 → 62, 노출 9,265 → 9,421.** 주간 12-13~19 7클릭/820 → **12-20~26 2클릭/582**(크리스마스 주간). kill-fee-calculator 1,057노출 11.3위(클릭 9).
+- **"{주} late fee calculator" 쿼리가 계속 성장**: IN 73 → 90노출(23.7 → 21.5위), MD 56 → 62(18.3위), GA 52 → 57(21.8위), NY 35(16.2위). 합계 약 244노출 0클릭 → 이번 주 1순위 근거.
+- "budgeting tips for freelancers" 55노출 4.5위 0클릭, "late fee software" 31위 변화 없음(12-21 수정본 미재크롤로 추정).
+- **Bing 노출 909 → 878, 클릭 45 → 43.** sending-nda 72 → 81(3클릭), kill-fee-clause 2클릭.
+- **GA4 (11-30~12-27)**: MAU 405, direct 357(Singapore 170) 봇 추정. organic bing 27·google 10·duckduckgo 1. **제휴 → 구간 A 유지.**
+
+**2. 주별 계산기 고도화 (50개 전부)**
+- 공용 파일 2개 신설: **`state-rules.js`**(50개 주 상한·근거, `window.GST_STATES`) + **`late-fee-calc.js`**(계산 로직). 각 주 페이지는 `<div id="miniCalc" data-state="XX">` 정적 HTML만 가짐. 기능: 만기일/기준일 ↔ 연체일수 동기화, 정액 연체료, **주 상한 초과 경고**, 인보이스에 붙일 문장 복사.
+- **계산기가 없던 6개 주(CA·CO·MI·NJ·OH·TX)에 신설.** title은 클릭 자산이라 그대로 둠.
+- KY 계산기 기본값이 1.5%로 본문 감사 결과(0.6~0.7%)와 어긋나 있어 0.65%로 정정. AL 기본 금액 $2,500(1.5% 허용 구간).
+- **이율 갱신 시 `state-rules.js`도 같이 고칠 것**(TN·ND·KY cap). 값은 daily 위젯 데이터에서 생성했고 KY·AK·AL·VA·MS만 별도 규칙(over/under/flat). `pcap`/`pnote`는 분할상환(forbearance)용.
+
+**3. 신규 도구 — `payment-plan-calculator.html`**
+- 근거: Bing "in minnesota for four months can i do 1.5% intrest since my client cant pay me so im offereing her a plan". 중복 확인: 분할상환 전용 페이지·템플릿 없었음(MN FAQ, OR 문단뿐).
+- 경쟁: Bonsai·PayRequest·ustax.tools·Business in a Box 등 **합의서 양식은 포화**. 확인한 상위 결과에 **주별 이자 상한 점검을 붙인 것은 없음** → 그 점이 차별화. 일정표 + 주 상한 체크 + 합의서 문구 + 이메일 복사. 기본값 이자 0%.
+- 연결: nav.js(Payment Plan), sitemap, 허브 카드, 연체 대응 가이드 일정표(+21–30일), 템플릿 3개, CA·MN·OR 페이지.
+
+**4. 2027년 갱신 (1차 출처)**
+- **FL 7.81%**(2027-01-01, FL CFO 2026-12-10 메모), **OH 2027년 7%**(Tax Commissioner 2026-10-15), **TN 11.25%**(TDFI 2026-12-22; prime 7.25%). 연준 12-09 인상으로 discount rate 4.25% → KY 상한 8.25%.
+- **`freelance-quarterly-tax-deadlines-penalty`를 2027년판으로 전환**: 2027 납부일(4-15·6-15·9-15·2028-01-18) + 2026 마지막 2027-01-15, **IRS 이율 2027 Q1 8%**(Rev. Rul. 2026-25), 계산기에 과세연도 선택·분기별 이율 반영. title/desc 변경.
+- 세금 가이드 표 2027년으로 갱신(기존 **"June 16, 2026" 오류** 정정 — 실제 6-15), common-mistakes 날짜·이율 갱신.
+
+**5. 정정**
+- **CA usury 근거 오류**: "법인 고객이면 usury 적용 안 됨" → 틀림. Cal. Const. art. XV § 1은 법인 여부와 무관하게 **대출·forbearance**에 적용(비소비자: 10% 또는 SF Fed+5 중 높은 쪽)되고, 일반 용역 인보이스는 credit sale이라 대상이 아님(Ghirardo v. Antonioli, 1994). CA 본문·FAQ, 허브, negotiate 표·위젯, daily 위젯, OR 비교 문단, blog index 정정. 1.5%/월 권장 결론은 동일.
+- **템플릿 13개의 `copyTpl`이 여전히 "Subject: SUBJECT: …"를 복사**하던 버그 수정(11월 수정이 메인 버튼에만 적용됐음). 25개 템플릿 전 버튼 재검증.
+
+**6. 다음**
+- **2027-01-04**: 34개 재크롤·복귀 수. ND 2027-01 이율(미고시 상태였음; ND 페이지·허브·위젯 2개·SD 비교표·`state-rules.js`), NV prime(2027-01-01 고시), TN 주간 이율.
+- **01-05 전후** rush-fee 4주 판정. **01-18~25**: "{주} late fee calculator" 순위·클릭(계산기 고도화 효과), payment-plan-calculator Bing 진입.
+- FL 다음 고시는 2027-04-01분(3월).
 
 ---
 

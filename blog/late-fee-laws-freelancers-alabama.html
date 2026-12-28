@@ -59,6 +59,15 @@
     .mini-calc-field input { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.95rem; font-family: 'DM Sans', sans-serif; }
     .mini-calc-result { font-size: 1rem; padding-top: 12px; border-top: 1px solid var(--border); }
     @media (max-width: 500px) { .mini-calc-row { grid-template-columns: 1fr; } .compare-table { font-size: 0.8rem; } }
+    .mini-calc-field { min-width: 0; }
+    .mini-calc-field input { box-sizing: border-box; min-width: 0; background: #fff; }
+    .lf-check { margin-top: 12px; padding: 10px 14px; background: #edfaf3; border-radius: 6px; font-size: 0.86rem; line-height: 1.6; color: #333; }
+    .lf-check.lf-warn { background: #fffbeb; }
+    .lf-line { display: flex; gap: 12px; align-items: flex-start; margin-top: 12px; font-size: 0.86rem; line-height: 1.6; color: #444; }
+    .lf-line span { flex: 1; min-width: 0; }
+    .lf-line button { flex-shrink: 0; padding: 7px 12px; border: 1px solid var(--border); border-radius: 6px; background: #fff; color: #2d5be3; font: 600 0.8rem 'DM Sans', sans-serif; cursor: pointer; }
+    .lf-check a { color: #2d5be3; }
+    @media (max-width: 500px) { .mini-calc { padding: 20px 18px; } .mini-calc .mini-calc-row { grid-template-columns: 1fr 1fr; gap: 10px; } .mini-calc-row:nth-of-type(1) .mini-calc-field:first-child, .mini-calc-row:nth-of-type(2) .mini-calc-field:last-child { grid-column: 1 / -1; } .lf-line { flex-direction: column; } }
   </style>
 <script type="application/ld+json">
 {
@@ -68,7 +77,7 @@
   "description": "Free Alabama late fee calculator, plus what AL freelancers need to know about the 6%/8% default-vs-written interest split, the $6,000 small claims ceiling, and a 6-year window to sue on written contracts.",
   "url": "https://getsolotools.com/blog/late-fee-laws-freelancers-alabama.html",
   "datePublished": "2026-07-20",
-  "dateModified": "2026-12-08",
+  "dateModified": "2026-12-28",
   "author": { "@type": "Organization", "name": "GetSoloTools", "url": "https://getsolotools.com" },
   "publisher": { "@type": "Organization", "name": "GetSoloTools", "url": "https://getsolotools.com" }
 }
@@ -120,47 +129,48 @@
     <a href="/blog/index.html" class="back-link">← Back to Blog</a>
     <span class="article-tag">Getting Paid</span>
     <h1>Late Fee Laws for Freelancers in Alabama</h1>
-    <p class="article-meta">July 20, 2026 · Updated Dec 8, 2026 · 7 min read</p>
+    <p class="article-meta">July 20, 2026 · Updated Dec 28, 2026 · 7 min read</p>
 
     <div class="article-body">
       <p>Alabama is one of the few states where the legal interest rate literally depends on whether you bothered to put anything in writing — 6% if you didn't, 8% if you did. Here's what Alabama freelancers need to know about late fees, from that written-vs-verbal split to the state's $6,000 small claims ceiling.</p>
 
-      <div class="mini-calc" id="miniCalc">
+      <div class="mini-calc" id="miniCalc" data-state="AL">
         <h2>Alabama Late Fee Calculator</h2>
-        <p class="mini-calc-sub">Quick estimate at 1.5%/month — allowed in Alabama on invoices of $2,000 or more (Ala. Code § 8-8-5); below that, use 0.66%. For grace periods, flat fees, and a PDF invoice, use the <a href="/late-payment-fee.html" style="color:var(--accent);">full late fee calculator</a>.</p>
+        <p class="mini-calc-sub">Quick estimate at 1.5%/month — allowed in Alabama on invoices of $2,000 or more (Ala. Code § 8-8-5); below that, use 0.66%. For compounding, grace periods and a PDF invoice, use the <a href="/late-payment-fee.html" style="color:var(--accent);">full late fee calculator</a>.</p>
         <div class="mini-calc-row">
           <div class="mini-calc-field">
-            <label for="mcALAmount">Invoice amount ($)</label>
-            <input type="number" id="mcALAmount" value="2500" min="0" step="0.01">
+            <label for="lfAmount">Invoice amount ($)</label>
+            <input type="number" id="lfAmount" value="2500" min="0" step="0.01">
           </div>
           <div class="mini-calc-field">
-            <label for="mcALDays">Days overdue</label>
-            <input type="number" id="mcALDays" value="30" min="0" step="1">
+            <label for="lfDue">Invoice due date</label>
+            <input type="date" id="lfDue">
           </div>
           <div class="mini-calc-field">
-            <label for="mcALRate">Monthly rate (%)</label>
-            <input type="number" id="mcALRate" value="1.5" min="0" step="0.1">
+            <label for="lfAsOf">Calculate up to</label>
+            <input type="date" id="lfAsOf">
           </div>
         </div>
-        <div class="mini-calc-result" id="mcALResult">Late fee: <strong>$0.00</strong> · Total owed: <strong>$0.00</strong></div>
+        <div class="mini-calc-row">
+          <div class="mini-calc-field">
+            <label for="lfDays">Days overdue</label>
+            <input type="number" id="lfDays" value="30" min="0" step="1">
+          </div>
+          <div class="mini-calc-field">
+            <label for="lfRate">Monthly rate (%)</label>
+            <input type="number" id="lfRate" value="1.5" min="0" step="0.01">
+          </div>
+          <div class="mini-calc-field">
+            <label for="lfFlat">Flat late fee ($, optional)</label>
+            <input type="number" id="lfFlat" value="0" min="0" step="1">
+          </div>
+        </div>
+        <div class="mini-calc-result" id="lfResult">Late fee: <strong>$37.50</strong> · Total owed: <strong>$2,537.50</strong></div>
+        <div class="lf-check" id="lfCheck">Any agreed rate on credit of $2,000 or more (Ala. Code § 8-8-5); under $2,000 the written cap is 8%/yr (§ 8-8-1).</div>
+        <div class="lf-line"><span id="lfLine">Late fee: 30 days past due, 1.5% per month on $2,500.00 = $37.50. Total now due: $2,537.50.</span><button type="button" id="lfCopy">Copy line</button></div>
       </div>
-      <script>
-      (function() {
-        function calc() {
-          var amt = parseFloat(document.getElementById('mcALAmount').value) || 0;
-          var days = parseFloat(document.getElementById('mcALDays').value) || 0;
-          var rate = parseFloat(document.getElementById('mcALRate').value) || 0;
-          var dailyRate = (rate / 100) / 30;
-          var fee = amt * dailyRate * days;
-          var total = amt + fee;
-          document.getElementById('mcALResult').innerHTML = 'Late fee: <strong>$' + fee.toFixed(2) + '</strong> · Total owed: <strong>$' + total.toFixed(2) + '</strong>';
-        }
-        ['mcALAmount', 'mcALDays', 'mcALRate'].forEach(function(id) {
-          document.getElementById(id).addEventListener('input', calc);
-        });
-        calc();
-      })();
-      </script>
+      <script src="/state-rules.js" defer></script>
+      <script src="/late-fee-calc.js" defer></script>
 
       <h2>Alabama's Written-vs-Verbal Interest Rate Split</h2>
       <p>Ala. Code § 8-8-1 sets Alabama's legal rate at 6% a year when nothing was agreed, and allows up to 8% a year by written contract — that's the general ceiling. The exception that matters for freelancers is <strong>Ala. Code § 8-8-5</strong>: when the original principal of a loan, forbearance <em>or credit sale</em> is <strong>$2,000 or more</strong>, the parties may agree to any rate, subject to Alabama's unconscionability rules in consumer transactions. So on an invoice of $2,000 or more, a written 1.5%-per-month clause is fine. On smaller invoices, the 8% written-contract ceiling is the conservative line — about 0.66% per month — or use a modest one-time flat late fee.</p>
@@ -176,7 +186,7 @@
         <tr><td>Georgia</td><td>7%/year</td><td>$15,000</td></tr>
         <tr><td>Florida</td><td>7.87%/year (set quarterly)</td><td>$8,000</td></tr>
       </table></div>
-      <p>Alabama's $6,000 small claims cap is noticeably tighter than both of its eastern neighbors — less than half of Georgia's $15,000 and 25% below Florida's $8,000. A freelancer invoicing a $10,000 project would be stuck outside small claims in Alabama but comfortably inside it in Georgia. On interest rates, Alabama's default figures (6–8%) are in line with Georgia's 7% and Florida's 7.87%, so the rate itself isn't the disadvantage — it's the venue for collecting when a client won't pay.</p>
+      <p>Alabama's $6,000 small claims cap is noticeably tighter than both of its eastern neighbors — less than half of Georgia's $15,000 and 25% below Florida's $8,000. A freelancer invoicing a $10,000 project would be stuck outside small claims in Alabama but comfortably inside it in Georgia. On interest rates, Alabama's default figures (6–8%) are in line with Georgia's 7% and Florida's 7.81%, so the rate itself isn't the disadvantage — it's the venue for collecting when a client won't pay.</p>
 
       <h2>Setting Up Enforceable Late Fees in Alabama</h2>
       <ul>

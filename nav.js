@@ -6,6 +6,7 @@
     { label: 'Hourly Rate', href: '/hourly-rate.html' },
     { label: 'Tax', href: '/tax-estimator.html' },
     { label: 'Late Fee', href: '/late-payment-fee.html' },
+    { label: 'Payment Plan', href: '/payment-plan-calculator.html' },
     { label: 'Profit', href: '/project-profit.html' },
     { label: 'Budget', href: '/budget-planner.html' },
     { label: 'Contract', href: '/contract-generator.html' },

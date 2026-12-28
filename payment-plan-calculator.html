@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment Plan Calculator for Overdue Invoices + Agreement Text | GetSoloTools</title>
+<meta name="description" content="Split an overdue invoice into installments: free payment plan calculator with a due-date schedule, a state interest-limit check, and agreement and email text to copy. No sign-up.">
+<link rel="canonical" href="https://getsolotools.com/payment-plan-calculator.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-728DGKLSE6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-728DGKLSE6');
+</script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ink: #1a1a1a; --ink-2: #555; --ink-3: #999;
+    --paper: #fafaf8; --white: #ffffff;
+    --accent: #2d5be3; --accent-light: #eef1fd;
+    --border: #e8e6e0;
+    --green: #1a8a4a; --green-bg: #edfaf3;
+    --warn: #d97706; --warn-bg: #fffbeb;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 4px 16px rgba(0,0,0,0.06);
+  }
+  body { font-family: 'DM Sans', sans-serif; background: var(--paper); color: var(--ink); min-height: 100vh; font-size: 15px; }
+
+  .hero { text-align: center; padding: 3.5rem 1rem 2.5rem; max-width: 640px; margin: 0 auto; }
+  .hero-badge { display: inline-block; background: var(--accent-light); color: var(--accent); font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 12px; border-radius: 20px; margin-bottom: 1rem; }
+  .hero h1 { font-family: 'DM Serif Display', serif; font-size: clamp(2rem, 5vw, 2.8rem); line-height: 1.15; letter-spacing: -0.03em; margin-bottom: 0.75rem; }
+  .hero p { color: var(--ink-2); font-size: 1rem; max-width: 480px; margin: 0 auto; }
+
+  .main-wrap { max-width: 900px; margin: 0 auto; padding: 0 1rem 4rem; }
+
+  /* Project Setup */
+  .setup-card { background: var(--white); border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow); overflow: hidden; margin-bottom: 1.5rem; }
+  .card-header { background: var(--ink); padding: 0.85rem 1.5rem; color: rgba(255,255,255,0.5); font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; }
+  .card-body { padding: 1.5rem; }
+
+  .setup-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+  @media (max-width: 600px) { .setup-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 420px) { .setup-grid { grid-template-columns: 1fr; } }
+
+  .field-group { display: flex; flex-direction: column; gap: 4px; }
+  .field-group label { font-size: 12px; font-weight: 500; color: var(--ink-2); }
+  .input-wrap { position: relative; }
+  .input-prefix { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font-size: 14px; color: var(--ink-3); pointer-events: none; }
+  .has-prefix input { padding-left: 26px; }
+  input[type="text"], input[type="number"], input[type="date"], select {
+    width: 100%; padding: 9px 12px; border: 1px solid var(--border);
+    border-radius: 8px; font-size: 14px; font-family: 'DM Sans', sans-serif;
+    color: var(--ink); background: var(--white); outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s; appearance: none;
+  }
+  input:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(45,91,227,0.1); }
+
+  .setup-grid { margin-bottom: 1rem; }
+  .field-group { min-width: 0; }
+  .limit { border-radius: 10px; padding: 12px 16px; font-size: 14px; line-height: 1.6; background: var(--green-bg); color: #333; }
+  .limit.warn { background: var(--warn-bg); }
+  .totals { display: flex; flex-wrap: wrap; gap: 6px 28px; margin-bottom: 1rem; font-size: 14px; color: var(--ink-2); }
+  .totals strong { color: var(--ink); font-size: 1.05rem; }
+  .plan-scroll { overflow-x: auto; }
+  .plan-table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .plan-table th, .plan-table td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+  .plan-table th:first-child, .plan-table td:first-child { text-align: left; }
+  @media (max-width: 480px) { .plan-table { font-size: 12.5px; } .plan-table th:nth-child(4), .plan-table td:nth-child(4) { display: none; } .plan-table th, .plan-table td { padding: 8px 4px; } .card-body { padding: 1.25rem 1rem; } }
+  .plan-table th { font-size: 12px; font-weight: 600; color: var(--ink-2); }
+  .doc-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 0.9rem 1.5rem; border-bottom: 1px solid var(--border); font-weight: 600; }
+  .doc-text { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; line-height: 1.7; color: #333; padding: 1.25rem 1.5rem; }
+  .btn-copy { flex-shrink: 0; padding: 8px 16px; border-radius: 8px; border: none; background: var(--accent); color: #fff; font: 600 13px 'DM Sans', sans-serif; cursor: pointer; }
+  .text-wrap { max-width: 720px; margin: 0 auto; padding: 1rem 1.5rem 0; }
+  .text-wrap h2 { font-family: 'DM Serif Display', serif; font-weight: 400; font-size: 1.6rem; letter-spacing: -0.02em; margin: 2.2rem 0 0.8rem; }
+  .text-wrap p, .text-wrap li { font-size: 0.97rem; line-height: 1.8; color: #444; margin-bottom: 0.9rem; }
+  .text-wrap ul, .text-wrap ol { padding-left: 1.3rem; }
+  .text-wrap a { color: var(--accent); }
+  .next-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+  .next-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 1.1rem 1.25rem; text-decoration: none; }
+  .next-card strong { display: block; color: var(--ink); font-size: 0.98rem; margin-bottom: 4px; }
+  .next-card span { font-size: 0.85rem; color: var(--ink-2); line-height: 1.5; }
+  footer { border-top: 1px solid var(--border); text-align: center; padding: 2rem; font-size: 13px; color: var(--ink-3); margin-top: 2rem; }
+  footer a { color: var(--ink-2); text-decoration: none; margin: 0 0.4rem; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Payment Plan Calculator for Overdue Invoices",
+  "url": "https://getsolotools.com/payment-plan-calculator.html",
+  "description": "Split an overdue invoice into installments: free payment plan calculator with a due-date schedule, a state interest-limit check, and agreement and email text to copy. No sign-up.",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "provider": {
+    "@type": "Organization",
+    "name": "GetSoloTools",
+    "url": "https://getsolotools.com"
+  },
+  "datePublished": "2026-12-28",
+  "dateModified": "2026-12-28"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I set up a payment plan for an overdue invoice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Agree the exact balance, the number of installments, the due date of each one, and what happens if a payment is missed. Put it in writing and get a signature or a clear written acceptance before the first payment. This calculator builds the schedule and the wording."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I charge interest on a client's payment plan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Usually it's simpler not to. A plan with 0% interest avoids state lending limits and is easier for a struggling client to accept. If you do charge interest, stay under your state's limit for loans and forbearances, which can be lower than the limit for an ordinary late fee."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is a payment plan a loan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It can be treated like one. Agreeing to wait for money that's already due in exchange for interest is often called a forbearance, and several states apply their usury limits to forbearances. That's why the calculator checks plan interest separately from late fees."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if the client misses an installment?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on what you agreed. An acceleration clause lets you demand the whole remaining balance after a missed payment and a short cure period. Without one, you may only be able to chase the installments that have already come due."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need a new invoice for each installment?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Keep the original invoice open and record each payment against it. Issuing new invoices for the same work can double-count your income and confuse the client's accounts team. Send a short receipt showing the remaining balance after each payment."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many installments should I offer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "As few as the client can realistically manage — two to four monthly payments suits most freelance invoices. Ask for a meaningful first payment on signing: it shows the client intends to pay and reduces what you have at risk."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<script src="/nav.js"></script>
+<div class="hero">
+  <h1>Payment Plan Calculator for an Overdue Invoice</h1>
+  <p>Split what a client owes into installments, check the interest against your state's limit, and copy the agreement.</p>
+</div>
+<div class="main-wrap">
+  <div class="setup-card">
+    <div class="card-body">
+      <div class="setup-grid">
+        <div class="field-group"><label for="pBal">Balance owed ($)</label><input type="number" id="pBal" value="3600" min="0" step="0.01"></div>
+        <div class="field-group"><label for="pDown">First payment on signing ($)</label><input type="number" id="pDown" value="600" min="0" step="0.01"></div>
+        <div class="field-group"><label for="pN">Number of installments</label><input type="number" id="pN" value="3" min="1" max="36" step="1"></div>
+        <div class="field-group"><label for="pFreq">Paid every</label>
+          <select id="pFreq"><option value="m" selected>Month</option><option value="14">Two weeks</option><option value="7">Week</option></select></div>
+        <div class="field-group"><label for="pStart">Agreement date</label><input type="date" id="pStart"></div>
+        <div class="field-group"><label for="pFirst">First installment due</label><input type="date" id="pFirst"></div>
+        <div class="field-group"><label for="pRate">Interest (% a year)</label><input type="number" id="pRate" value="0" min="0" step="0.1"></div>
+        <div class="field-group"><label for="pState">State</label>
+          <select id="pState">
+            <option value="">Choose a state</option>
+            <option value="AL">Alabama</option>
+            <option value="AK">Alaska</option>
+            <option value="AZ">Arizona</option>
+            <option value="AR">Arkansas</option>
+            <option value="CA">California</option>
+            <option value="CO">Colorado</option>
+            <option value="CT">Connecticut</option>
+            <option value="DE">Delaware</option>
+            <option value="FL">Florida</option>
+            <option value="GA">Georgia</option>
+            <option value="HI">Hawaii</option>
+            <option value="ID">Idaho</option>
+            <option value="IL">Illinois</option>
+            <option value="IN">Indiana</option>
+            <option value="IA">Iowa</option>
+            <option value="KS">Kansas</option>
+            <option value="KY">Kentucky</option>
+            <option value="LA">Louisiana</option>
+            <option value="ME">Maine</option>
+            <option value="MD">Maryland</option>
+            <option value="MA">Massachusetts</option>
+            <option value="MI">Michigan</option>
+            <option value="MN">Minnesota</option>
+            <option value="MS">Mississippi</option>
+            <option value="MO">Missouri</option>
+            <option value="MT">Montana</option>
+            <option value="NE">Nebraska</option>
+            <option value="NV">Nevada</option>
+            <option value="NH">New Hampshire</option>
+            <option value="NJ">New Jersey</option>
+            <option value="NM">New Mexico</option>
+            <option value="NY">New York</option>
+            <option value="NC">North Carolina</option>
+            <option value="ND">North Dakota</option>
+            <option value="OH">Ohio</option>
+            <option value="OK">Oklahoma</option>
+            <option value="OR">Oregon</option>
+            <option value="PA">Pennsylvania</option>
+            <option value="RI">Rhode Island</option>
+            <option value="SC">South Carolina</option>
+            <option value="SD">South Dakota</option>
+            <option value="TN">Tennessee</option>
+            <option value="TX">Texas</option>
+            <option value="UT">Utah</option>
+            <option value="VT">Vermont</option>
+            <option value="VA">Virginia</option>
+            <option value="WA">Washington</option>
+            <option value="WV">West Virginia</option>
+            <option value="WI">Wisconsin</option>
+            <option value="WY">Wyoming</option>
+          </select></div>
+        <div class="field-group"><label for="pGrace">Days to fix a missed payment</label><input type="number" id="pGrace" value="7" min="0" max="60" step="1"></div>
+        <div class="field-group"><label for="pMe">Your name or business</label><input type="text" id="pMe" placeholder="Your name"></div>
+        <div class="field-group"><label for="pClient">Client</label><input type="text" id="pClient" placeholder="Client name"></div>
+        <div class="field-group"><label for="pInv">Invoice number</label><input type="text" id="pInv" placeholder="1042"></div>
+      </div>
+      <div class="limit" id="pLimit">0% interest: state interest limits aren't an issue.</div>
+    </div>
+  </div>
+  <div class="setup-card">
+    <div class="doc-head"><span>Payment schedule</span></div>
+    <div class="card-body">
+      <div class="totals" id="pTotals"></div>
+      <div class="plan-scroll"><table class="plan-table"><thead><tr><th>#</th><th>Due</th><th>Amount</th><th>Interest</th><th>Balance left</th></tr></thead><tbody id="pRows"></tbody></table></div>
+    </div>
+  </div>
+  <div class="setup-card">
+    <div class="doc-head"><span>Agreement text</span><button class="btn-copy" type="button" data-copy="pAgree">Copy agreement</button></div>
+    <div class="doc-text" id="pAgree"></div>
+  </div>
+  <div class="setup-card">
+    <div class="doc-head"><span>Email to the client</span><button class="btn-copy" type="button" data-copy="pEmail">Copy email</button></div>
+    <div class="doc-text" id="pEmail"></div>
+  </div>
+</div>
+<div class="text-wrap">
+  <h2>Why plan interest has a different limit from a late fee</h2>
+  <p>When a client misses a due date, the late fee in your contract is a charge for paying late. When you then agree to wait for the money in installments, and charge interest for waiting, some states see something closer to a loan. The legal word is <em>forbearance</em>, and it's written into many usury statutes.</p>
+  <p>The practical effect: a rate that's fine on an ordinary invoice can be too high on a payment plan.</p>
+  <ul>
+    <li><strong>California:</strong> the constitution's limit on forbearances is 10% a year, or 5 points over the San Francisco Fed's rate if that's higher. An ordinary service invoice isn't covered by it. See <a href="/blog/late-fee-laws-freelancers-california.html">California's late fee rules</a>.</li>
+    <li><strong>Oregon:</strong> an ordinary service invoice has no cap, but a payment plan of $50,000 or less is limited to the greater of 12% or 5 points over the Fed discount rate. See <a href="/blog/late-fee-laws-freelancers-oregon.html">Oregon</a>.</li>
+    <li><strong>North Carolina:</strong> plans or notes of $25,000 or less are capped at 16% a year. See <a href="/blog/late-fee-laws-freelancers-north-carolina.html">North Carolina</a>.</li>
+    <li><strong>Minnesota:</strong> the general written limit is 8% a year, so 1.5% a month on a four-month plan is more than double it. See <a href="/blog/late-fee-laws-freelancers-minnesota.html">Minnesota</a>.</li>
+  </ul>
+  <p>The simplest way around all of this is the default above: 0% interest, a real first payment, and an acceleration clause. You give up a small amount of interest and get an agreement that's hard to argue with. On $3,000 paid over three months, 10% a year is only about $50.</p>
+
+  <h2>What to settle before you send it</h2>
+  <ol>
+    <li><strong>The number.</strong> Reconcile the balance first, including any late fee already owed. If you're waiving the fee, say it's waived only if the plan is completed on time.</li>
+    <li><strong>No dispute.</strong> The agreement above has the client confirm the work was delivered and the balance is owed. That line is often worth more than the interest: it takes "we weren't happy with the work" off the table later.</li>
+    <li><strong>What happens to current work.</strong> Decide whether you'll pause until the plan is finished or work only on prepaid terms. <a href="/blog/retainer-client-not-paying.html">When to pause work for a client who isn't paying</a> covers the retainer version of this.</li>
+    <li><strong>Who signs.</strong> Have someone with authority to bind the business sign it, using the client's full legal name.</li>
+    <li><strong>The time limit for suing.</strong> In many states a signed, written acknowledgment of a debt restarts the statute of limitations, which works in your favor. Check your state before relying on it.</li>
+  </ol>
+
+  <h2>When a payment plan is the wrong move</h2>
+  <p>A plan makes sense when the client admits the debt and has a cash problem. It doesn't fix a client who disputes the invoice, has already broken a promise to pay, or won't put anything down on signing. In those cases go to a <a href="/email-templates/final-payment-demand.html">final payment demand</a> and use <a href="/blog/is-it-worth-suing-a-client-unpaid-invoice.html">is it worth suing over this invoice?</a> to compare small claims with writing it off. If you'd rather have cash now than installments later, see <a href="/blog/sell-overdue-invoice-collection-agency-factoring.html">selling an overdue invoice</a>.</p>
+  <p style="font-size:0.86rem;color:#777;">This page is general information, not legal advice. State rates were checked in December 2026. For a large balance or a consumer client, have a local attorney review the agreement.</p>
+
+  <h2>Frequently Asked Questions</h2>
+  <div style="border-top:1px solid #e8e4dd;">
+    <details style="border-bottom:1px solid #e8e4dd;padding:1rem 0;">
+      <summary style="font-weight:600;font-size:1rem;cursor:pointer;color:#1a1a1a;list-style:none;display:flex;justify-content:space-between;align-items:center;">How do I set up a payment plan for an overdue invoice? <span style="color:#2d5be3;font-size:1.2rem;">+</span></summary>
+      <p style="margin:0.75rem 0 0;font-size:0.95rem;line-height:1.75;color:#444;">Agree the exact balance, the number of installments, the due date of each one, and what happens if a payment is missed. Put it in writing and get a signature or a clear written acceptance before the first payment. This calculator builds the schedule and the wording.</p>
+    </details>
+    <details style="border-bottom:1px solid #e8e4dd;padding:1rem 0;">
+      <summary style="font-weight:600;font-size:1rem;cursor:pointer;color:#1a1a1a;list-style:none;display:flex;justify-content:space-between;align-items:center;">Should I charge interest on a client's payment plan? <span style="color:#2d5be3;font-size:1.2rem;">+</span></summary>
+      <p style="margin:0.75rem 0 0;font-size:0.95rem;line-height:1.75;color:#444;">Usually it's simpler not to. A plan with 0% interest avoids state lending limits and is easier for a struggling client to accept. If you do charge interest, stay under your state's limit for loans and forbearances, which can be lower than the limit for an ordinary late fee.</p>
+    </details>
+    <details style="border-bottom:1px solid #e8e4dd;padding:1rem 0;">
+      <summary style="font-weight:600;font-size:1rem;cursor:pointer;color:#1a1a1a;list-style:none;display:flex;justify-content:space-between;align-items:center;">Is a payment plan a loan? <span style="color:#2d5be3;font-size:1.2rem;">+</span></summary>
+      <p style="margin:0.75rem 0 0;font-size:0.95rem;line-height:1.75;color:#444;">It can be treated like one. Agreeing to wait for money that's already due in exchange for interest is often called a forbearance, and several states apply their usury limits to forbearances. That's why the calculator checks plan interest separately from late fees.</p>
+    </details>
+    <details style="border-bottom:1px solid #e8e4dd;padding:1rem 0;">
+      <summary style="font-weight:600;font-size:1rem;cursor:pointer;color:#1a1a1a;list-style:none;display:flex;justify-content:space-between;align-items:center;">What happens if the client misses an installment? <span style="color:#2d5be3;font-size:1.2rem;">+</span></summary>
+      <p style="margin:0.75rem 0 0;font-size:0.95rem;line-height:1.75;color:#444;">It depends on what you agreed. An acceleration clause lets you demand the whole remaining balance after a missed payment and a short cure period. Without one, you may only be able to chase the installments that have already come due.</p>
+    </details>
+    <details style="border-bottom:1px solid #e8e4dd;padding:1rem 0;">
+      <summary style="font-weight:600;font-size:1rem;cursor:pointer;color:#1a1a1a;list-style:none;display:flex;justify-content:space-between;align-items:center;">Do I need a new invoice for each installment? <span style="color:#2d5be3;font-size:1.2rem;">+</span></summary>
+      <p style="margin:0.75rem 0 0;font-size:0.95rem;line-height:1.75;color:#444;">No. Keep the original invoice open and record each payment against it. Issuing new invoices for the same work can double-count your income and confuse the client's accounts team. Send a short receipt showing the remaining balance after each payment.</p>
+    </details>
+    <details style="border-bottom:1px solid #e8e4dd;padding:1rem 0;">
+      <summary style="font-weight:600;font-size:1rem;cursor:pointer;color:#1a1a1a;list-style:none;display:flex;justify-content:space-between;align-items:center;">How many installments should I offer? <span style="color:#2d5be3;font-size:1.2rem;">+</span></summary>
+      <p style="margin:0.75rem 0 0;font-size:0.95rem;line-height:1.75;color:#444;">As few as the client can realistically manage — two to four monthly payments suits most freelance invoices. Ask for a meaningful first payment on signing: it shows the client intends to pay and reduces what you have at risk.</p>
+    </details>
+  </div>
+
+  <h2>What to Use Next</h2>
+  <div class="next-grid">
+      <a class="next-card" href="/late-payment-fee.html"><strong>Late Fee Calculator →</strong><span>Work out the balance before you split it, with limits for all 50 states</span></a>
+      <a class="next-card" href="/invoice-tracker.html"><strong>Invoice Tracker →</strong><span>Record each installment against the original invoice</span></a>
+      <a class="next-card" href="/email-templates/payment-received.html"><strong>Payment Received Emails →</strong><span>Confirm each installment and the balance left</span></a>
+      <a class="next-card" href="/email-templates/late-payment-notice.html"><strong>Late Payment Notice →</strong><span>If the client misses an installment</span></a>
+  </div>
+</div>
+<footer>
+  <p>© 2026 <a href="/">GetSoloTools</a> &nbsp;·&nbsp;
+    <a href="/about.html">About</a>
+    <a href="/blog/index.html" style="color:#1a9e6e;font-weight:600;">Blog</a>
+    <a href="/privacy.html">Privacy</a>
+    <a href="/contact.html">Contact</a>
+  </p>
+</footer>
+<script src="/state-rules.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var S = window.GST_STATES || {}, DAY = 86400000;
+  var ids = ['pBal','pDown','pN','pFreq','pStart','pFirst','pRate','pState','pGrace','pMe','pClient','pInv'];
+  function num(id) { var n = parseFloat($(id).value); return isFinite(n) && n > 0 ? n : 0; }
+  function parse(v) { var p = (v || '').split('-'); return p.length === 3 ? Date.UTC(+p[0], +p[1] - 1, +p[2]) : NaN; }
+  function iso(t) { return new Date(t).toISOString().slice(0, 10); }
+  function nice(t) { return new Date(t).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric' }); }
+  function shortDate(t) { return new Date(t).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric' }); }
+  function money(c) { return '$' + (c / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function pct(n) { return String(Math.round(n * 100) / 100); }
+  function addMonths(t, k) {
+    var d = new Date(t), y = d.getUTCFullYear(), m = d.getUTCMonth() + k;
+    return Date.UTC(y, m, Math.min(d.getUTCDate(), new Date(Date.UTC(y, m + 1, 0)).getUTCDate()));
+  }
+  function dueAt(first, k) { var f = $('pFreq').value; return f === 'm' ? addMonths(first, k) : first + k * (+f) * DAY; }
+
+  function limit(rate, bal) {
+    var el = $('pLimit'), st = S[$('pState').value];
+    el.className = 'limit';
+    if (!rate) { el.textContent = "0% interest: state interest limits aren't an issue."; return; }
+    if (!st) { el.className = 'limit warn'; el.textContent = "Choose a state to check " + pct(rate) + "% a year against its limit."; return; }
+    var cap = st.pcap !== undefined ? st.pcap : st.cap;
+    if (st.under && bal < st.under[0]) { cap = st.under[1]; }
+    if (st.over && bal > st.over) { cap = null; }
+    var note = st.pnote || st.note, head;
+    if (cap === null) { head = 'No fixed limit found for a written business plan in ' + st.n + '. '; if (rate > 12) { head += 'Even so, 12% a year or less is easier to defend. '; } }
+    else if (rate > cap) { el.className = 'limit warn'; head = pct(rate) + '% a year is over the ' + pct(cap) + '% line for ' + st.n + '. '; }
+    else { head = pct(rate) + '% a year is within the ' + pct(cap) + '% line for ' + st.n + '. '; }
+    el.textContent = head + note;
+  }
+
+  function render() {
+    var bal = Math.round(num('pBal') * 100), down = Math.min(Math.round(num('pDown') * 100), bal);
+    var n = Math.min(36, Math.max(1, Math.round(num('pN')) || 1)), rate = num('pRate');
+    var start = parse($('pStart').value), first = parse($('pFirst').value);
+    if (isNaN(start) || isNaN(first)) { return; }
+    limit(rate, bal / 100);
+    var rem = bal - down, base = Math.floor(rem / n), rows = [], prev = start, totalI = 0;
+    if (down > 0) { rows.push(['On signing', start, down, 0, rem]); }
+    if (rem > 0) {
+      for (var k = 0; k < n; k++) {
+        var due = dueAt(first, k), i = Math.round(rem * rate / 100 * Math.max(0, due - prev) / DAY / 365);
+        var p = k === n - 1 ? rem : base;
+        rem -= p; totalI += i; prev = due;
+        rows.push(['Payment ' + (k + 1), due, p + i, i, rem]);
+      }
+    }
+    $('pRows').innerHTML = rows.map(function (r) {
+      return '<tr><td>' + r[0] + '</td><td>' + shortDate(r[1]) + '</td><td>' + money(r[2]) + '</td><td>' + money(r[3]) + '</td><td>' + money(r[4]) + '</td></tr>';
+    }).join('');
+    var last = rows.length ? rows[rows.length - 1][1] : start;
+    $('pTotals').innerHTML = '<span>Total paid <strong>' + money(bal + totalI) + '</strong></span><span>Interest <strong>' + money(totalI) + '</strong></span><span>Paid off <strong>' + nice(last) + '</strong></span>';
+
+    var me = $('pMe').value.trim() || '[Your name]', cl = $('pClient').value.trim() || '[Client name]', inv = $('pInv').value.trim() || '[number]';
+    var st = S[$('pState').value], grace = Math.round(num('pGrace'));
+    var list = rows.map(function (r) { return '- ' + nice(r[1]) + ': ' + money(r[2]); }).join('\n');
+    $('pAgree').textContent = 'PAYMENT PLAN AGREEMENT\n\nDate: ' + nice(start) + '\nBetween: ' + me + ' ("Contractor") and ' + cl + ' ("Client")\n\n'
+      + '1. Balance owed. Client confirms that the services billed on Invoice #' + inv + ' were delivered and that ' + money(bal) + ' is owed, without dispute or set-off.\n\n'
+      + '2. Payment schedule. Client will pay:\n' + list + '\n\n'
+      + '3. Interest. ' + (rate ? 'Simple interest of ' + pct(rate) + '% per year accrues on the unpaid balance and is included in the amounts above.' : 'No interest is charged while Client makes each payment on time.') + '\n\n'
+      + '4. Missed payment. If a payment is not received within ' + grace + ' day' + (grace === 1 ? '' : 's') + ' after Contractor gives written notice that it is late, the full remaining balance becomes due immediately.\n\n'
+      + '5. Original terms. This agreement changes only the payment dates for Invoice #' + inv + '. All other terms of the original contract stay in effect. Accepting a late or partial payment does not waive any right.\n\n'
+      + '6. Early payment. Client may pay the balance early at any time without penalty.\n\n'
+      + (st ? '7. Governing law. ' + st.n + ' law applies to this agreement.\n\n' : '')
+      + 'Contractor: ______________________  Date: __________\nClient: __________________________  Date: __________\nName and title: ___________________';
+    $('pEmail').textContent = 'Subject: Payment plan for Invoice #' + inv + '\n\nHi ' + (cl === '[Client name]' ? '[Client name]' : cl) + ',\n\nThanks for being open about the cash flow on your side. I can split the ' + money(bal) + ' on Invoice #' + inv + ' into these payments:\n\n' + list + '\n\n'
+      + (rate ? 'That includes simple interest at ' + pct(rate) + '% a year. ' : "I won't charge interest as long as each payment arrives on time. ")
+      + 'The attached agreement sets this out on one page. Please sign and return it by [date], and ' + (down > 0 ? 'send the first payment of ' + money(down) + ' the same day.' : 'the first payment will be due on ' + nice(rows.length ? rows[0][1] : first) + '.')
+      + '\n\nIf any of these dates won\u2019t work, tell me now and we can adjust them before you sign.\n\nBest,\n' + me;
+  }
+
+  var now = new Date(), t0 = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  $('pStart').value = iso(t0); $('pFirst').value = iso(addMonths(t0, 1));
+  ids.forEach(function (id) { $(id).addEventListener('input', render); $(id).addEventListener('change', render); });
+  document.querySelectorAll('[data-copy]').forEach(function (b) {
+    var label = b.textContent;
+    b.addEventListener('click', function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText($(b.getAttribute('data-copy')).textContent).then(function () {
+          b.textContent = 'Copied!'; setTimeout(function () { b.textContent = label; }, 1800);
+        }, function () {});
+      }
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

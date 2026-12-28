@@ -66,7 +66,7 @@
     "description": "Late payment notice email templates for overdue freelance invoices — formal notice, applying the agreed late fee, pausing work, offering a payment plan, and handling a partly disputed invoice.",
     "url": "https://getsolotools.com/email-templates/late-payment-notice.html",
     "datePublished": "2026-06-25",
-    "dateModified": "2026-11-16",
+    "dateModified": "2026-12-28",
     "author": {
       "@type": "Organization",
       "name": "GetSoloTools",
@@ -301,6 +301,7 @@ Regards,
     <div class="related">
       <h2>Related Tools</h2>
       <div class="related-links">
+        <a href="/payment-plan-calculator.html">Payment Plan Calculator + Agreement</a>
         <a href="/late-payment-fee.html">Late Payment Fee Calculator</a>
         <a href="/invoice-tracker.html">Invoice Tracker</a>
       </div>
@@ -328,7 +329,7 @@ Regards,
   <script>
     function copyTpl(btn) {
       var box = btn.closest('.template-box');
-      var subject = box.querySelector('.subject-line').innerText.replace('Subject:', '').trim();
+      var subject = box.querySelector('.subject-line').innerText.replace(/^\s*subject:\s*/i, '').trim();
       var body = box.querySelector('.template-body').innerText.trim();
       var full = 'Subject: ' + subject + '\n\n' + body;
       var done = function () {

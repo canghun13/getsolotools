@@ -62,6 +62,15 @@
     .mini-calc-field input { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.95rem; font-family: 'DM Sans', sans-serif; }
     .mini-calc-result { font-size: 1rem; padding-top: 12px; border-top: 1px solid var(--border); }
     @media (max-width: 500px) { .mini-calc-row { grid-template-columns: 1fr; } .compare-table { font-size: 0.8rem; } }
+    .mini-calc-field { min-width: 0; }
+    .mini-calc-field input { box-sizing: border-box; min-width: 0; background: #fff; }
+    .lf-check { margin-top: 12px; padding: 10px 14px; background: #edfaf3; border-radius: 6px; font-size: 0.86rem; line-height: 1.6; color: #333; }
+    .lf-check.lf-warn { background: #fffbeb; }
+    .lf-line { display: flex; gap: 12px; align-items: flex-start; margin-top: 12px; font-size: 0.86rem; line-height: 1.6; color: #444; }
+    .lf-line span { flex: 1; min-width: 0; }
+    .lf-line button { flex-shrink: 0; padding: 7px 12px; border: 1px solid var(--border); border-radius: 6px; background: #fff; color: #2d5be3; font: 600 0.8rem 'DM Sans', sans-serif; cursor: pointer; }
+    .lf-check a { color: #2d5be3; }
+    @media (max-width: 500px) { .mini-calc { padding: 20px 18px; } .mini-calc .mini-calc-row { grid-template-columns: 1fr 1fr; gap: 10px; } .mini-calc-row:nth-of-type(1) .mini-calc-field:first-child, .mini-calc-row:nth-of-type(2) .mini-calc-field:last-child { grid-column: 1 / -1; } .lf-line { flex-direction: column; } }
   </style>
 <script type="application/ld+json">
 {
@@ -71,7 +80,7 @@
   "description": "Connecticut's 12% usury cap is written for loans rather than service invoices, a court can award up to 10% interest even without a late fee clause, and small claims stops at $5,000.",
   "url": "https://getsolotools.com/blog/late-fee-laws-freelancers-connecticut.html",
   "datePublished": "2026-09-22",
-  "dateModified": "2026-10-12",
+  "dateModified": "2026-12-28",
   "author": { "@type": "Organization", "name": "GetSoloTools", "url": "https://getsolotools.com" },
   "publisher": { "@type": "Organization", "name": "GetSoloTools", "url": "https://getsolotools.com" }
 }
@@ -84,22 +93,34 @@
     {
       "@type": "Question",
       "name": "Is there a free Connecticut late fee calculator?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Yes — use the quick calculator above for an instant estimate. It defaults to 1% per month (12% a year), the conservative choice under Connecticut's usury statute. For grace periods, flat fees and a downloadable PDF, use GetSoloTools' full late fee calculator." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — use the quick calculator above for an instant estimate. It defaults to 1% per month (12% a year), the conservative choice under Connecticut's usury statute. For grace periods, flat fees and a downloadable PDF, use GetSoloTools' full late fee calculator."
+      }
     },
     {
       "@type": "Question",
       "name": "What late fee rate is enforceable in Connecticut?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Connecticut's usury statute, Conn. Gen. Stat. § 37-4, caps interest at 12% a year, and charging more on a covered loan can be a criminal offence. But the statute is written for loans of money, and Connecticut courts have held that it does not apply to sales on credit (3 Conn. App. 306) or to debts arising from the purchase of services rather than a loan (53 Conn. App. 455). A freelance invoice for services is therefore on stronger ground than the headline 12% suggests. Because that protection comes from case law rather than a clear statutory exemption, the conservative practice is still to write a rate at or below 1% per month (12% a year) into your contract." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Connecticut's usury statute, Conn. Gen. Stat. § 37-4, caps interest at 12% a year, and charging more on a covered loan can be a criminal offence. But the statute is written for loans of money, and Connecticut courts have held that it does not apply to sales on credit (3 Conn. App. 306) or to debts arising from the purchase of services rather than a loan (53 Conn. App. 455). A freelance invoice for services is therefore on stronger ground than the headline 12% suggests. Because that protection comes from case law rather than a clear statutory exemption, the conservative practice is still to write a rate at or below 1% per month (12% a year) into your contract."
+      }
     },
     {
       "@type": "Question",
       "name": "Can I get interest on a Connecticut invoice if my contract has no late fee clause?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Potentially, yes. Conn. Gen. Stat. § 37-3a allows a court to award interest of up to 10% a year as damages for the detention of money after it becomes payable, and it applies to obligations other than a loan of money, which is exactly what an unpaid invoice is. The award is discretionary rather than automatic, but the Connecticut Supreme Court held in DiLieto v. County Obstetrics & Gynecology Group that a wrongful detention of money is established by a favourable judgment on the underlying claim. Separately, § 37-1 sets 8% a year as the legal rate that applies when a debt matures and no rate was agreed." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Potentially, yes. Conn. Gen. Stat. § 37-3a allows a court to award interest of up to 10% a year as damages for the detention of money after it becomes payable, and it applies to obligations other than a loan of money — which is exactly what an unpaid invoice is. The award is discretionary rather than automatic, but the Connecticut Supreme Court held in DiLieto v. County Obstetrics & Gynecology Group that a wrongful detention of money is established by a favourable judgment on the underlying claim. Separately, § 37-1 sets 8% a year as the legal rate that applies when a debt matures and no rate was agreed."
+      }
     },
     {
       "@type": "Question",
       "name": "What is the small claims limit in Connecticut?",
-      "acceptedAnswer": { "@type": "Answer", "text": "$5,000 for most claims under Conn. Gen. Stat. § 51-15(d), rising to $15,000 only for home improvement contracts with registered contractors and new home construction contracts. The filing fee is $95, and the court handles service by mail in routine cases, so there is usually no separate sheriff fee. Claims above $5,000 go to the regular Superior Court civil docket." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "$5,000 for most claims under Conn. Gen. Stat. § 51-15(d), rising to $15,000 only for home improvement contracts with registered contractors and new home construction contracts. The filing fee is $95, and the court handles service by mail in routine cases, so there is usually no separate sheriff fee. Claims above $5,000 go to the regular Superior Court civil docket."
+      }
     }
   ]
 }
@@ -111,47 +132,48 @@
     <a href="/blog/index.html" class="back-link">← Back to Blog</a>
     <span class="article-tag">Getting Paid</span>
     <h1>Late Fee Laws for Freelancers in Connecticut</h1>
-    <p class="article-meta">September 22, 2026 · 7 min read</p>
+    <p class="article-meta">September 22, 2026 · Updated Dec 28, 2026 · 7 min read</p>
 
     <div class="article-body">
       <p>Connecticut looks strict on paper — a 12% usury cap that carries criminal penalties. But that statute is written for loans, and a freelance invoice for services isn't one. Connecticut also has something most states don't: a statute that lets a court award interest on an unpaid invoice even if your contract never mentioned a late fee. Here's what CT freelancers need to know.</p>
 
-      <div class="mini-calc" id="miniCalc">
+      <div class="mini-calc" id="miniCalc" data-state="CT">
         <h2>Connecticut Late Fee Calculator</h2>
-        <p class="mini-calc-sub">Defaults to 1%/month (12%/year), the conservative rate under Connecticut's usury statute. For grace periods, flat fees, and a PDF invoice, use the <a href="/late-payment-fee.html">full late fee calculator</a>.</p>
+        <p class="mini-calc-sub">Defaults to 1%/month (12%/year), the conservative rate under Connecticut's usury statute. For compounding, grace periods and a PDF invoice, use the <a href="/late-payment-fee.html" style="color:var(--accent);">full late fee calculator</a>.</p>
         <div class="mini-calc-row">
           <div class="mini-calc-field">
-            <label for="mcCTAmount">Invoice amount ($)</label>
-            <input type="number" id="mcCTAmount" value="1000" min="0" step="0.01">
+            <label for="lfAmount">Invoice amount ($)</label>
+            <input type="number" id="lfAmount" value="1000" min="0" step="0.01">
           </div>
           <div class="mini-calc-field">
-            <label for="mcCTDays">Days overdue</label>
-            <input type="number" id="mcCTDays" value="30" min="0" step="1">
+            <label for="lfDue">Invoice due date</label>
+            <input type="date" id="lfDue">
           </div>
           <div class="mini-calc-field">
-            <label for="mcCTRate">Monthly rate (%)</label>
-            <input type="number" id="mcCTRate" value="1" min="0" step="0.1">
+            <label for="lfAsOf">Calculate up to</label>
+            <input type="date" id="lfAsOf">
           </div>
         </div>
-        <div class="mini-calc-result" id="mcCTResult">Late fee: <strong>$0.00</strong> · Total owed: <strong>$0.00</strong></div>
+        <div class="mini-calc-row">
+          <div class="mini-calc-field">
+            <label for="lfDays">Days overdue</label>
+            <input type="number" id="lfDays" value="30" min="0" step="1">
+          </div>
+          <div class="mini-calc-field">
+            <label for="lfRate">Monthly rate (%)</label>
+            <input type="number" id="lfRate" value="1" min="0" step="0.01">
+          </div>
+          <div class="mini-calc-field">
+            <label for="lfFlat">Flat late fee ($, optional)</label>
+            <input type="number" id="lfFlat" value="0" min="0" step="1">
+          </div>
+        </div>
+        <div class="mini-calc-result" id="lfResult">Late fee: <strong>$10.00</strong> · Total owed: <strong>$1,010.00</strong></div>
+        <div class="lf-check" id="lfCheck">12%/yr usury cap (Conn. Gen. Stat. § 37-4) — written for loans; case law excludes sales on credit and service debts, but 12% is the conservative line.</div>
+        <div class="lf-line"><span id="lfLine">Late fee: 30 days past due, 1% per month on $1,000.00 = $10.00. Total now due: $1,010.00.</span><button type="button" id="lfCopy">Copy line</button></div>
       </div>
-      <script>
-      (function() {
-        function calc() {
-          var amt = parseFloat(document.getElementById('mcCTAmount').value) || 0;
-          var days = parseFloat(document.getElementById('mcCTDays').value) || 0;
-          var rate = parseFloat(document.getElementById('mcCTRate').value) || 0;
-          var dailyRate = (rate / 100) / 30;
-          var fee = amt * dailyRate * days;
-          var total = amt + fee;
-          document.getElementById('mcCTResult').innerHTML = 'Late fee: <strong>$' + fee.toFixed(2) + '</strong> · Total owed: <strong>$' + total.toFixed(2) + '</strong>';
-        }
-        ['mcCTAmount', 'mcCTDays', 'mcCTRate'].forEach(function(id) {
-          document.getElementById(id).addEventListener('input', calc);
-        });
-        calc();
-      })();
-      </script>
+      <script src="/state-rules.js" defer></script>
+      <script src="/late-fee-calc.js" defer></script>
 
       <h2>The 12% Usury Cap Is Written for Loans — Not Your Invoice</h2>
       <p>Connecticut's usury statute, <strong>Conn. Gen. Stat. § 37-4</strong>, prohibits interest above <strong>12% a year</strong>, and charging more on a covered loan can be prosecuted as a crime. That's the number most Connecticut freelancers have heard, and it's why many assume the national-standard 18% (1.5%/month) is off limits.</p>

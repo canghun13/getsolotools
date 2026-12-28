@@ -47,6 +47,23 @@
     .footer-links a:hover { color: var(--ink); }
     .footer-links .footer-blog { color: var(--blog); font-weight: 600; }
     .footer-copy { font-size: 0.78rem; color: #aaa; }
+    .mini-calc { background: #fff; border: 1px solid var(--border); border-left: 4px solid var(--blog, #2d5be3); border-radius: 8px; padding: 24px 28px; margin: 28px 0 40px; }
+    .mini-calc h2 { font-family: 'DM Serif Display', serif; font-size: 1.3rem; margin: 0 0 8px; }
+    .mini-calc-sub { font-size: 0.9rem; color: #666; margin-bottom: 16px; }
+    .mini-calc-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+    .mini-calc-field label { display: block; font-size: 0.78rem; color: var(--muted, #666); margin-bottom: 4px; font-weight: 600; }
+    .mini-calc-field input { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.95rem; font-family: 'DM Sans', sans-serif; }
+    .mini-calc-result { font-size: 1rem; padding-top: 12px; border-top: 1px solid var(--border); }
+    @media (max-width: 500px) { .mini-calc-row { grid-template-columns: 1fr; } }
+    .mini-calc-field { min-width: 0; }
+    .mini-calc-field input { box-sizing: border-box; min-width: 0; background: #fff; }
+    .lf-check { margin-top: 12px; padding: 10px 14px; background: #edfaf3; border-radius: 6px; font-size: 0.86rem; line-height: 1.6; color: #333; }
+    .lf-check.lf-warn { background: #fffbeb; }
+    .lf-line { display: flex; gap: 12px; align-items: flex-start; margin-top: 12px; font-size: 0.86rem; line-height: 1.6; color: #444; }
+    .lf-line span { flex: 1; min-width: 0; }
+    .lf-line button { flex-shrink: 0; padding: 7px 12px; border: 1px solid var(--border); border-radius: 6px; background: #fff; color: #2d5be3; font: 600 0.8rem 'DM Sans', sans-serif; cursor: pointer; }
+    .lf-check a { color: #2d5be3; }
+    @media (max-width: 500px) { .mini-calc { padding: 20px 18px; } .mini-calc .mini-calc-row { grid-template-columns: 1fr 1fr; gap: 10px; } .mini-calc-row:nth-of-type(1) .mini-calc-field:first-child, .mini-calc-row:nth-of-type(2) .mini-calc-field:last-child { grid-column: 1 / -1; } .lf-line { flex-direction: column; } }
   </style>
 
 <script type="application/ld+json">
@@ -57,7 +74,7 @@
   "description": "California freelancers: here's what you need to know about charging late fees, interest rate limits, and how to collect overdue invoices legally.",
   "url": "https://getsolotools.com/blog/late-fee-laws-freelancers-california.html",
   "datePublished": "2026-05-13",
-  "dateModified": "2026-12-08",
+  "dateModified": "2026-12-28",
   "author": {
     "@type": "Organization",
     "name": "GetSoloTools",
@@ -80,7 +97,7 @@
       "name": "What interest rate can I charge on late invoices in California?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "It depends on your client. For business entities (LLCs, corporations), California's usury law generally doesn't apply, so you can charge whatever late fee rate you and the client agreed to in writing — 1.5% to 2% per month is standard. For individual consumer clients, California caps interest at 10% per year under Article XV of the state constitution."
+        "text": "For a business invoice there is no fixed percentage: California's usury limit (Article XV of the state constitution) covers loans and forbearances, while an agreed late charge on services is tested for reasonableness under Civil Code § 1671(b). 1.5% per month in a signed contract is the common rate. For individual consumer clients, and for any loan or written payment plan, stay at or under 10% a year."
       }
     },
     {
@@ -141,20 +158,58 @@
     <a href="/blog/index.html" class="back-link">← Back to Blog</a>
     <span class="article-tag">Getting Paid</span>
     <h1>Late Fee Laws for Freelancers in California</h1>
-    <p class="article-meta">May 13, 2026 · Updated Dec 8, 2026 · 9 min read</p>
+    <p class="article-meta">May 13, 2026 · Updated Dec 28, 2026 · 9 min read</p>
 
     <div class="article-body">
       <p>California has a massive freelance economy — and also some of the most specific rules around late fees and interest charges. If you're a freelancer based in California or working with California clients, here's what you need to know to charge late fees legally and actually collect them.</p>
 
+      <div class="mini-calc" id="miniCalc" data-state="CA">
+        <h2>California Late Fee Calculator</h2>
+        <p class="mini-calc-sub">Works out interest at 1.5% a month, the common rate in a signed contract with a business client. For an individual client, use 0.83% (10% a year). For compounding, grace periods and a PDF invoice, use the <a href="/late-payment-fee.html" style="color:var(--accent);">full late fee calculator</a>.</p>
+        <div class="mini-calc-row">
+          <div class="mini-calc-field">
+            <label for="lfAmount">Invoice amount ($)</label>
+            <input type="number" id="lfAmount" value="1000" min="0" step="0.01">
+          </div>
+          <div class="mini-calc-field">
+            <label for="lfDue">Invoice due date</label>
+            <input type="date" id="lfDue">
+          </div>
+          <div class="mini-calc-field">
+            <label for="lfAsOf">Calculate up to</label>
+            <input type="date" id="lfAsOf">
+          </div>
+        </div>
+        <div class="mini-calc-row">
+          <div class="mini-calc-field">
+            <label for="lfDays">Days overdue</label>
+            <input type="number" id="lfDays" value="30" min="0" step="1">
+          </div>
+          <div class="mini-calc-field">
+            <label for="lfRate">Monthly rate (%)</label>
+            <input type="number" id="lfRate" value="1.5" min="0" step="0.01">
+          </div>
+          <div class="mini-calc-field">
+            <label for="lfFlat">Flat late fee ($, optional)</label>
+            <input type="number" id="lfFlat" value="0" min="0" step="1">
+          </div>
+        </div>
+        <div class="mini-calc-result" id="lfResult">Late fee: <strong>$15.00</strong> · Total owed: <strong>$1,015.00</strong></div>
+        <div class="lf-check" id="lfCheck">The usury limit covers loans and forbearances, not ordinary service invoices; a late charge is tested for reasonableness under Civ. Code § 1671. Stay at or under 10%/yr for individuals.</div>
+        <div class="lf-line"><span id="lfLine">Late fee: 30 days past due, 1.5% per month on $1,000.00 = $15.00. Total now due: $1,015.00.</span><button type="button" id="lfCopy">Copy line</button></div>
+      </div>
+      <script src="/state-rules.js" defer></script>
+      <script src="/late-fee-calc.js" defer></script>
+
       <h2>California's Interest Rate Limits</h2>
-      <p>California has strict usury laws that cap interest rates — but they apply differently depending on who your client is.</p>
+      <p>California's constitution does limit interest rates, but the limit is written for loans and forbearances of money (Cal. Const. art. XV, § 1), not for every overdue bill. That distinction decides how much you can charge.</p>
 
-      <p>If your client is a <strong>business entity</strong> (LLC, corporation, or other commercial entity), California's usury law generally does not apply to your invoice. You can charge whatever late fee rate you and the client agreed to in writing — and 1.5% per month is the common, widely accepted rate. Use our <a href="/late-payment-fee.html" style="color:var(--accent);">Late Payment Fee Calculator</a> to see exactly what your client owes at any rate you set.</p>
+      <p><strong>An ordinary service invoice is a sale on credit, not a loan.</strong> California courts have long kept credit sales outside the usury rules, and the state Supreme Court applied that reasoning again in <em>Ghirardo v. Antonioli</em> (1994). What limits an agreed late charge on a business invoice is reasonableness under Civil Code § 1671(b) — and 1.5% per month is the common, widely accepted rate. Use our <a href="/late-payment-fee.html" style="color:var(--accent);">Late Payment Fee Calculator</a> to see exactly what your client owes at any rate you set.</p>
 
-      <p>If your client is an <strong>individual consumer</strong>, California caps interest at 10% per year in most situations under Article XV of the California Constitution. This matters if you're freelancing directly for individuals — photographers working with couples, designers working with individual clients, and so on.</p>
+      <p><strong>A loan or a true forbearance is different.</strong> For personal, family or household purposes the cap is 10% a year; for anything else it's the higher of 10% or 5 points over the San Francisco Fed's rate. That second rule doesn't disappear because the client is an LLC or a corporation. So if you lend a client money, or sign a separate note for an old balance, keep the interest at or under 10% a year. If you work directly for <strong>individual consumers</strong> — wedding photography, a personal website — 10% a year is the conservative line for late fees too.</p>
 
       <div class="highlight-box">
-        <p><strong>The practical rule:</strong> For business clients, 1.5%–2% per month is fine. For individual consumers in California, stay at or below 10% annually to be safe. When in doubt, consult a California-licensed attorney.</p>
+        <p><strong>The practical rule:</strong> For business clients, 1.5% per month in a signed contract is the standard, defensible rate. For individual consumers, and for any payment plan you put in writing, stay at or below 10% a year. The <a href="/payment-plan-calculator.html" style="color:var(--accent);">payment plan calculator</a> builds the schedule and the agreement text. When in doubt, consult a California-licensed attorney.</p>
       </div>
 
       <h2>California AB 5 and Freelancer Classification</h2>
@@ -232,7 +287,7 @@
       <div style="border-top:1px solid #e5e5e2;">
         <details style="border-bottom:1px solid #e5e5e2;padding:1rem 0;">
           <summary style="font-weight:600;font-size:1rem;cursor:pointer;color:#1a1a1a;list-style:none;display:flex;justify-content:space-between;align-items:center;">What interest rate can I charge on late invoices in California? <span style="color:#2d5be3;font-size:1.2rem;">+</span></summary>
-          <p style="margin:0.75rem 0 0;font-size:0.95rem;line-height:1.75;color:#444;">It depends on your client. For business entities (LLCs, corporations), California's usury law generally doesn't apply, so you can charge whatever late fee rate you and the client agreed to in writing — 1.5% to 2% per month is standard. For individual consumer clients, California caps interest at 10% per year under Article XV of the state constitution.</p>
+          <p style="margin:0.75rem 0 0;font-size:0.95rem;line-height:1.75;color:#444;">For a business invoice there is no fixed percentage: California's usury limit (Article XV of the state constitution) covers loans and forbearances, while an agreed late charge on services is tested for reasonableness under Civil Code § 1671(b). 1.5% per month in a signed contract is the common rate. For individual consumer clients, and for any loan or written payment plan, stay at or under 10% a year.</p>
         </details>
         <details style="border-bottom:1px solid #e5e5e2;padding:1rem 0;">
           <summary style="font-weight:600;font-size:1rem;cursor:pointer;color:#1a1a1a;list-style:none;display:flex;justify-content:space-between;align-items:center;">How does California's small claims limit compare to nearby states? <span style="color:#2d5be3;font-size:1.2rem;">+</span></summary>

@@ -63,6 +63,16 @@
     .mini-calc-field input { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.95rem; font-family: 'DM Sans', sans-serif; }
     .mini-calc-result { font-size: 1rem; padding-top: 12px; border-top: 1px solid var(--border); }
     @media (max-width: 500px) { .mini-calc-row { grid-template-columns: 1fr; } .compare-table { font-size: 0.8rem; } }
+  
+    .mini-calc-field { min-width: 0; }
+    .mini-calc-field input { box-sizing: border-box; min-width: 0; background: #fff; }
+    .lf-check { margin-top: 12px; padding: 10px 14px; background: #edfaf3; border-radius: 6px; font-size: 0.86rem; line-height: 1.6; color: #333; }
+    .lf-check.lf-warn { background: #fffbeb; }
+    .lf-line { display: flex; gap: 12px; align-items: flex-start; margin-top: 12px; font-size: 0.86rem; line-height: 1.6; color: #444; }
+    .lf-line span { flex: 1; min-width: 0; }
+    .lf-line button { flex-shrink: 0; padding: 7px 12px; border: 1px solid var(--border); border-radius: 6px; background: #fff; color: #2d5be3; font: 600 0.8rem 'DM Sans', sans-serif; cursor: pointer; }
+    .lf-check a { color: #2d5be3; }
+    @media (max-width: 500px) { .mini-calc { padding: 20px 18px; } .mini-calc .mini-calc-row { grid-template-columns: 1fr 1fr; gap: 10px; } .mini-calc-row:nth-of-type(1) .mini-calc-field:first-child, .mini-calc-row:nth-of-type(2) .mini-calc-field:last-child { grid-column: 1 / -1; } .lf-line { flex-direction: column; } }
   </style>
 <script type="application/ld+json">
 {
@@ -72,7 +82,7 @@
   "description": "South Dakota has no usury limit on a rate agreed in writing, enforces an interest rate shown on an invoice up to 18%, applies the 15% Category F rate to money after it becomes due, hears small claims to $12,000, and allows 6 years to sue on a contract.",
   "url": "https://getsolotools.com/blog/late-fee-laws-freelancers-south-dakota.html",
   "datePublished": "2026-11-23",
-  "dateModified": "2026-12-08",
+  "dateModified": "2026-12-28",
   "author": {
     "@type": "Organization",
     "name": "GetSoloTools",
@@ -132,45 +142,48 @@
     <a href="/blog/index.html" class="back-link">← Back to Blog</a>
     <span class="article-tag">Getting Paid</span>
     <h1>Late Fee Laws for Freelancers &amp; Small Businesses in South Dakota</h1>
-    <p class="article-meta">November 23, 2026 · Updated Dec 8, 2026 · 7 min read</p>
+    <p class="article-meta">November 23, 2026 · Updated Dec 28, 2026 · 7 min read</p>
 
     <div class="article-body">
       <p>South Dakota is the easiest state in the country to charge a late fee in. There's no usury limit on a rate agreed in writing, an interest rate printed on your invoice can be enforced up to 18% even without a separate contract clause, and the statutory rate on money after it's due is 15% a year. Here's what South Dakota freelancers need to know.</p>
 
-      <div class="mini-calc" id="miniCalc">
+      <div class="mini-calc" id="miniCalc" data-state="SD">
         <h2>South Dakota Late Fee Calculator</h2>
-        <p class="mini-calc-sub">Quick estimate at 1.5%/month — the 18% a year South Dakota allows for a rate shown on an invoice. For grace periods, flat fees, and a PDF invoice, use the <a href="/late-payment-fee.html">full late fee calculator</a>.</p>
+        <p class="mini-calc-sub">Quick estimate at 1.5%/month — the 18% a year South Dakota allows for a rate shown on an invoice. For compounding, grace periods and a PDF invoice, use the <a href="/late-payment-fee.html" style="color:var(--accent);">full late fee calculator</a>.</p>
         <div class="mini-calc-row">
           <div class="mini-calc-field">
-            <label for="mcSDAmount">Invoice amount ($)</label>
-            <input type="number" id="mcSDAmount" value="1000" min="0" step="0.01">
+            <label for="lfAmount">Invoice amount ($)</label>
+            <input type="number" id="lfAmount" value="1000" min="0" step="0.01">
           </div>
           <div class="mini-calc-field">
-            <label for="mcSDDays">Days overdue</label>
-            <input type="number" id="mcSDDays" value="30" min="0" step="1">
+            <label for="lfDue">Invoice due date</label>
+            <input type="date" id="lfDue">
           </div>
           <div class="mini-calc-field">
-            <label for="mcSDRate">Monthly rate (%)</label>
-            <input type="number" id="mcSDRate" value="1.5" min="0" step="0.05">
+            <label for="lfAsOf">Calculate up to</label>
+            <input type="date" id="lfAsOf">
           </div>
         </div>
-        <div class="mini-calc-result" id="mcSDResult">Late fee: <strong>$0.00</strong> · Total owed: <strong>$0.00</strong></div>
+        <div class="mini-calc-row">
+          <div class="mini-calc-field">
+            <label for="lfDays">Days overdue</label>
+            <input type="number" id="lfDays" value="30" min="0" step="1">
+          </div>
+          <div class="mini-calc-field">
+            <label for="lfRate">Monthly rate (%)</label>
+            <input type="number" id="lfRate" value="1.5" min="0" step="0.01">
+          </div>
+          <div class="mini-calc-field">
+            <label for="lfFlat">Flat late fee ($, optional)</label>
+            <input type="number" id="lfFlat" value="0" min="0" step="1">
+          </div>
+        </div>
+        <div class="mini-calc-result" id="lfResult">Late fee: <strong>$15.00</strong> · Total owed: <strong>$1,015.00</strong></div>
+        <div class="lf-check" id="lfCheck">No usury limit on a written rate (SDCL 54-3-1.1); 18% cap on a rate shown only on an invoice.</div>
+        <div class="lf-line"><span id="lfLine">Late fee: 30 days past due, 1.5% per month on $1,000.00 = $15.00. Total now due: $1,015.00.</span><button type="button" id="lfCopy">Copy line</button></div>
       </div>
-      <script>
-      (function() {
-        function calc() {
-          var amt = parseFloat(document.getElementById('mcSDAmount').value) || 0;
-          var days = parseFloat(document.getElementById('mcSDDays').value) || 0;
-          var rate = parseFloat(document.getElementById('mcSDRate').value) || 0;
-          var fee = amt * ((rate / 100) / 30) * days;
-          document.getElementById('mcSDResult').innerHTML = 'Late fee: <strong>$' + fee.toFixed(2) + '</strong> · Total owed: <strong>$' + (amt + fee).toFixed(2) + '</strong>';
-        }
-        ['mcSDAmount', 'mcSDDays', 'mcSDRate'].forEach(function(id) {
-          document.getElementById(id).addEventListener('input', calc);
-        });
-        calc();
-      })();
-      </script>
+      <script src="/state-rules.js" defer></script>
+      <script src="/late-fee-calc.js" defer></script>
 
       <h2>No Usury Limit on a Written Rate</h2>
       <p><strong>SDCL § 54-3-1.1</strong> is titled exactly what it does: a rate of interest set by written agreement has <strong>no maximum and no usury restriction</strong>. That's why South Dakota is home to so many credit card banks — and why a freelancer's written late fee clause can't be attacked as usurious. A rate that functions as a penalty can still be challenged, so keep it in the normal commercial range.</p>

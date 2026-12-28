@@ -320,7 +320,7 @@ I'd love to learn more about the project before applying. Would you have 15 minu
   <script>
     function copyTpl(btn) {
       var box = btn.closest('.template-box');
-      var subject = box.querySelector('.subject-line').innerText.replace('Subject:', '').trim();
+      var subject = box.querySelector('.subject-line').innerText.replace(/^\s*subject:\s*/i, '').trim();
       var body = box.querySelector('.template-body').innerText.trim();
       var full = 'Subject: ' + subject + '\n\n' + body;
       var done = function () {
